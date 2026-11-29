@@ -2,33 +2,33 @@
  *  test_thresholding.py) — the expected values below are copied from there. */
 import { describe, expect, it } from 'vitest'
 
+import { applyCurveFdr, curveCuratorFdr, curveGroupKey } from './curveFdr'
 import {
-  applyCurveFdr,
-  interpolationGrid,
+  curveDescribed,
+  curveDofs,
+  curveLackOfFit,
+  fitCurve,
+  fSurvival,
+  interpolationGrid
+} from './curveFit'
+import {
   boundsFor,
+  curveSampleX,
+  fitLogistic,
+  logistic,
+  type LogisticParams,
+  startGuesses
+} from './curveLogistic'
+import {
   classifyCompareRow,
-  curveCuratorFdr,
-  curveGroupKey,
   curveCuratorBoundary,
   curveCuratorWall,
-  curveSampleX,
-  curveResidualPoints,
-  curveMetrics,
-  curveDescribed,
   curveIsFlat,
-  curveLackOfFit,
-  curveResidualMad,
-  curveDofs,
   fQuantile,
-  relevanceScore,
-  fitCurve,
-  fitLogistic,
-  fSurvival,
-  logistic,
-  startGuesses,
-  type LogisticParams
-} from './curveFit'
-import { runCurveFit } from '../compare/direct'
+  relevanceScore
+} from './curveRelevance'
+import { curveMetrics, curveResidualMad, curveResidualPoints } from './curveMetrics'
+import { runCurveFit } from '../compare/curveFitRun'
 import { DEFAULT_THRESHOLD, normalPpf, type ThresholdConfig } from '../stats/stats'
 import type { StandardRow } from '../types'
 

@@ -3,14 +3,9 @@ import { useGraph } from '../../graph/store'
 import { DR_DETAIL_CAP, type DRConfig, drYScale } from '../../graph/config/dr'
 import { isComparisonKind, isStep } from '../../graph/types'
 import { CapRow, Field, QuickToggle, Select } from '../kit/settings/controls'
-import {
-  CategoricalSelect,
-  ColourRows,
-  DRStyleSection,
-  Ec50LineField,
-  type PlotPanelProps,
-  PlotSections
-} from '../kit/settings/plotSections'
+import { CategoricalSelect, ColourRows } from '../kit/settings/colourSections'
+import { DRStyleSection, Ec50LineField } from '../kit/settings/drSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { type PlotSettingsProps } from '../settings'
 
 export function DRPanel({ config, update, edgeNodeId }: PlotPanelProps<DRConfig>) {

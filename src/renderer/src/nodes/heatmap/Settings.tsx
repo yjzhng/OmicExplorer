@@ -27,13 +27,8 @@ import {
   Select
 } from '../kit/settings/controls'
 import { autoOf } from '../kit/settings/plotHooks'
-import {
-  CategoricalSelect,
-  ColourRows,
-  PanelPaletteSelect,
-  type PlotPanelProps,
-  PlotSections
-} from '../kit/settings/plotSections'
+import { CategoricalSelect, ColourRows, PanelPaletteSelect } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { styles } from '../kit/settings/styles'
 import { type PlotSettingsProps } from '../settings'
 

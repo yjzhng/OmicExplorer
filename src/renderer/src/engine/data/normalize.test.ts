@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { cleanupRuleOf } from './cleanup'
-import { previewProteins, standardize } from './ingest'
+import { previewProteins } from './ingestPreview'
+import { standardize } from './ingest'
 import { MIN_SHARED_GENES, normalizeSamples } from './normalize'
 import { buildMA } from '../plot/ma'
 import { buildQc } from '../plot/qc'

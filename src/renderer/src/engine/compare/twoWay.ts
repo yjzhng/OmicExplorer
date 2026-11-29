@@ -23,20 +23,18 @@
  * the classic vehicle-norm "dose excluded on the vehicle side"; nothing is keyed on the compound's
  * name or on dose specifically.
  */
+import { anovaLayout, termDf } from './anovaSlices'
+import { anovaResult, runAnova } from './anovaRun'
 import {
-  anovaLayout,
-  anovaResult,
-  anovaTerms,
-  contrastRuns,
-  factorWidth,
-  runAnova,
-  termDf,
   type AnovaContrast,
   type AnovaFactor,
+  anovaTerms,
   type AnovaVariance,
   type ContrastSide,
+  factorWidth,
   type SharedBaseline
 } from './anova'
+import { contrastRuns } from './anovaContrasts'
 import type { AxisScale } from '../curves/axisModel'
 import type { CompareTableResult } from './direct'
 import {

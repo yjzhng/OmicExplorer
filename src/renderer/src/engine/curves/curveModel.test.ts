@@ -4,7 +4,9 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { classifyCompareRow, curveM0, curveModel, fitCurve, logistic } from './curveFit'
+import { classifyCompareRow, curveModel } from './curveRelevance'
+import { curveM0, fitCurve } from './curveFit'
+import { logistic } from './curveLogistic'
 import type { ThresholdConfig } from '../stats/stats'
 
 const T = {

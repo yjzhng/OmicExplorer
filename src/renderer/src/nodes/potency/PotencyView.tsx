@@ -128,7 +128,7 @@ export function PotencyView({
   )
   // Kept app-wide by the rows (ui/plot/plotCache): the tab shown again, or the tile remounted, takes
   // them rather than placing every curve again.
-  const { points, offBound } = usePlotCached(
+  const { points } = usePlotCached(
     'potencyPoints',
     [rows, displayMap, show, dose.scale, forcePEC50, linear],
     () => {
@@ -332,25 +332,7 @@ export function PotencyView({
         range: [yLo - yPad, yHi + yPad],
         autorange: false
       },
-      shapes,
-      // the dose curves left out for running into a fitting bound, said in a corner
-      ...(offBound
-        ? {
-            annotations: [
-              {
-                xref: 'paper',
-                yref: 'paper',
-                x: 1,
-                y: 0,
-                xanchor: 'right',
-                yanchor: 'bottom',
-                showarrow: false,
-                text: `${offBound.toLocaleString()} curve${offBound === 1 ? '' : 's'} at a fitting bound (no midpoint found) not shown`,
-                font: { size: PLOT_TEXT.label, color: p.textMuted }
-              }
-            ]
-          }
-        : null)
+      shapes
     }
     // Labels for the groups whose label switch is on, the largest responses first.
     let lab = points
@@ -368,7 +350,6 @@ export function PotencyView({
     return { data: traces, layout: lay, labels: lab }
   }, [
     points,
-    offBound,
     rows,
     linear,
     show,

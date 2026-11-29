@@ -27,7 +27,7 @@
  * of a grid of starts (A solved by least squares for each).
  */
 import { toX, type AxisBaseline } from './axisModel'
-import { PEC50_DELTA, Y_LIMITS_LOG2 } from './curveFit'
+import { PEC50_DELTA, Y_LIMITS_LOG2 } from './curveLogistic'
 import { type SplineCurve, surfaceMaps } from './splineCurve'
 
 /** One axis's shape in the joint model. */

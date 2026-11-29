@@ -5,7 +5,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { curveBand, fitCurve, fitLogistic, logistic } from './curveFit'
+import { curveBand, fitCurve } from './curveFit'
+import { fitLogistic, logistic } from './curveLogistic'
 
 const x = [0.477, 1, 1.477, 2, 2.477, 3, 3.477, 4.477]
 const y = [0.834, 0.6024, 0.2372, 0.0298, 0.00679, 0.0022, 0.00169, 0.002]

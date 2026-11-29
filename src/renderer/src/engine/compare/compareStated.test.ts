@@ -9,7 +9,9 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { classifyConditions, compareSlices, previewCompare } from './direct'
+import { classifyConditions } from './compareSelectors'
+import { compareSlices } from './compareExplicit'
+import { previewCompare } from './comparePreview'
 import type { CompareInput, StandardRow } from '../types'
 
 // cmpd A, B at doses 1, 10; DMSO only at dose 0 — × cell M, W × time 0, 8; two replicates, two genes.

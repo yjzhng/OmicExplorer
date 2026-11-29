@@ -201,7 +201,7 @@ export const clusterByCluster = (c: Pick<ClusterConfig, 'colorBy'>): boolean =>
   c.colorBy === CLUSTER_COLOR
 
 /** A cluster coloured by two conditions (`colorConds`: a colour and a shade): the scheme its
- *  multi-condition drawing takes (ClusterView's complex build) — the colour by the one, the shade
+ *  multi-condition drawing takes (nodes/pca/clusterComplex.ts) — the colour by the one, the shade
  *  by the other, no arrows. Null for one condition (colorBy alone) or the cluster colouring. */
 export function clusterTwoConds(
   c: ClusterConfig,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { runCompare } from './direct'
+import { runCompare } from './compareExplicit'
 import { samBoundary, samTest, type SamValue } from './sam'
 import { DEFAULT_THRESHOLD, studentTTwoSided } from '../stats/stats'
 import type { StandardRow } from '../types'

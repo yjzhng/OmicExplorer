@@ -2,12 +2,9 @@ import type { ReactNode } from 'react'
 import type { MAConfig } from '../../graph/config/pointPlots'
 import { CapRow } from '../kit/settings/controls'
 import { legendShown, useEffectColors, useEffectNames } from '../kit/settings/plotHooks'
-import {
-  ColourRows,
-  type PlotPanelProps,
-  PlotSections,
-  PointStyleSections
-} from '../kit/settings/plotSections'
+import { ColourRows } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PointStyleSections } from '../kit/settings/pointSections'
 import { styles } from '../kit/settings/styles'
 import { type PlotSettingsProps } from '../settings'
 

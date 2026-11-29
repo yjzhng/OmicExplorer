@@ -2,8 +2,9 @@
  *  log — and Clean data analysing raw and already-logged input identically. */
 import { describe, expect, it } from 'vitest'
 
-import { previewScale, standardize } from './ingest'
-import { quantityOnScale, type ContrastResultRow } from '../compare/contrast'
+import { previewScale } from './ingestPreview'
+import { standardize } from './ingest'
+import { type ContrastResultRow, quantityOnScale } from '../compare/contrast'
 import { compactRows, holderTable, rowCount } from '../columns/lazyRows'
 import type { StandardizeResult } from '../types'
 import {

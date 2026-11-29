@@ -48,7 +48,8 @@ export async function connect(port) {
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 export const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
 
-/** The app's own module instances (the URLs its graph imported them by). */
-export const MODS = `const urlOf = (p) => performance.getEntriesByType('resource').map((e) => e.name).find((n) => n.includes(p)) || p;
+/** The app's own module instances (the URLs its graph imported them by; a module's path before
+ *  the 2026-11 regroup is the fallback, so a reference copy from before it still resolves). */
+export const MODS = `const urlOf = (...ps) => { const ns = performance.getEntriesByType('resource').map((e) => e.name); for (const p of ps) { const n = ns.find((x) => x.includes(p)); if (n) return n } return ps[0] };
   const S = (await import(urlOf('/src/graph/store.ts'))).useGraph;
-  const V = (await import(urlOf('/src/ui/useAppView.ts'))).useAppView;`
+  const V = (await import(urlOf('/src/ui/app/useAppView.ts', '/src/ui/useAppView.ts'))).useAppView;`

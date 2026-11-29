@@ -14,7 +14,7 @@ import { Section } from '../nodes/kit/settings/controls'
 import { useGroupFacets } from '../dashboard/facet'
 import { FacetContextBar } from '../dashboard/FacetContextBar'
 import { PanelTile } from '../dashboard/PanelTile'
-import { TileBody } from '../graph/canvas/GraphNode'
+import { TileBody } from '../graph/canvas/TileBody'
 import { deriveTabs, parsePanelId } from '../graph/results/groups'
 import {
   accentOf,

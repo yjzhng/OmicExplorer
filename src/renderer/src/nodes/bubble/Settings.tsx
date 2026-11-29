@@ -9,7 +9,8 @@ import { OnOffSwitch, ToggleSwitch } from '../../ui/controls/ToggleSwitch'
 import { useRolePalette } from '../../ui/app/useAppSettings'
 import { CapRow, ColorChip, Field, QuickToggle, Section, Select } from '../kit/settings/controls'
 import { autoOf, useEffectColors } from '../kit/settings/plotHooks'
-import { PanelPaletteSelect, type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PanelPaletteSelect } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { type PlotSettingsProps } from '../settings'
 
 /** The bubbles' look: what their size, colour and outline width show — |log₂FC| or −log₁₀ of the

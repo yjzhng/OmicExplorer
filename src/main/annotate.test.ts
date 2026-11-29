@@ -39,7 +39,8 @@ vi.mock('./cache', () => ({
   writeJson: async (_p: string, v: unknown) => void (written = v as typeof written)
 }))
 
-const { registerAnnotate, RESOLVER_TOKEN, keggPathwayNames } = await import('./annotate')
+const { registerAnnotate, RESOLVER_TOKEN } = await import('./annotate')
+const { keggPathwayNames } = await import('./annotateKegg')
 
 // Stand-in rows, one per case the resolver has to handle: a prokaryote with a COG, a eukaryote with
 // a KOG (what UniProt hands out there instead), and a protein whose only group is an eggNOG-native

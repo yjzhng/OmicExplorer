@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import {
-  buildMap,
-  edgeOrder,
-  inversions,
-  layoutMap,
-  moduleNodeId,
-  termNodeId,
-  type MapTermIn
-} from './layout'
+import { buildMap, type MapTermIn, moduleNodeId, termNodeId } from './layout'
+import { edgeOrder, inversions } from './layoutEdges'
+import { layoutMap } from './layoutGeometry'
 
 const t = (term: string, genes: string, category?: string): MapTermIn => ({
   term,

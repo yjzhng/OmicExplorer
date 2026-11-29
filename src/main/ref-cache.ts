@@ -11,10 +11,10 @@ import {
   annotateAccessions,
   CACHE_SOURCES,
   CACHE_TAXON_COL,
-  uniprotRelease,
   uniprotStorePath,
   type UniStore
 } from './annotate'
+import { uniprotRelease } from './annotateUniprot'
 import { cacheRoot, readJson, writeJson } from './cache'
 import { forgetStringOrg, stringVersion } from './string-net'
 

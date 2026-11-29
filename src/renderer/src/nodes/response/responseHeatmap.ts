@@ -3,7 +3,7 @@
  * on the value colour scale.
  */
 import { tooltip } from '../../ui/plot/condTooltip'
-import { axisBase } from '../../ui/app/theme'
+import { axisBase, PLOT_TEXT } from '../../ui/app/theme'
 
 import type { ResponseContext, ResponsePlot } from './responseContext'
 
@@ -35,7 +35,7 @@ export function heatmapPlot(ctx: ResponseContext): ResponsePlot {
     traces,
     base,
     scale,
-    valueName,
+    colorTitle,
     pointLabel,
     flat,
     what,
@@ -119,7 +119,11 @@ export function heatmapPlot(ctx: ResponseContext): ResponsePlot {
         : zAbs
       return { zmin: -m, zmax: m }
     })(),
-    colorbar: { title: { text: shift ? shiftName : valueName }, thickness: 12 },
+    colorbar: {
+      title: { text: colorTitle, side: 'right', font: { size: PLOT_TEXT.label } },
+      tickfont: { size: PLOT_TEXT.label },
+      thickness: 12
+    },
     hovertemplate: '%{text}<extra></extra>'
   })
   return {

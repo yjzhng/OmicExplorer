@@ -9,7 +9,7 @@
  * compute in place.
  */
 import type { CurveFit } from '../curves/curveFit'
-import { fitBatch, type FitBatch } from '../compare/direct'
+import { fitBatch, type FitBatch } from '../compare/curveFitRun'
 import { EngineError } from '../engineError'
 import type { EnrichData } from '../enrich/ora'
 import type { EnrichJob } from '../enrich/terms'

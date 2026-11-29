@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { RESPONSE_THRESHOLD, responseMetrics, runResponseSurface } from './responseSurface'
+import { RESPONSE_THRESHOLD, runResponseSurface } from './responseSurface'
+import { responseMetrics } from './responseMetrics'
 import { rng } from '../compare/sam'
 import type { StandardRow } from '../types'
 

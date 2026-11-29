@@ -3,7 +3,7 @@
  * Plain data for the renderer to turn into Plotly traces (no Plotly dependency here).
  */
 import { xUnits } from '../curves/axisModel'
-import { curveSampleX, logistic } from '../curves/curveFit'
+import { curveSampleX, logistic } from '../curves/curveLogistic'
 import { descValue } from '../curves/splineDescribe'
 import { pickTop, type TopSplitSpec } from '../stats/topPick'
 import type { CompareResultRow, ConditionKey } from '../types'

@@ -18,12 +18,8 @@ import {
 } from '../kit/settings/controls'
 import { CONDS } from '../kit/settings/hooks'
 import { useCategoricalInk } from '../kit/settings/plotHooks'
-import {
-  CategoricalRows,
-  ColorFadeFields,
-  type PlotPanelProps,
-  PlotSections
-} from '../kit/settings/plotSections'
+import { CategoricalRows, ColorFadeFields } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { type PlotSettingsProps } from '../settings'
 
 export function GeneBarPanel({ config, update, edgeNodeId }: PlotPanelProps<BarConfig>): ReactNode {

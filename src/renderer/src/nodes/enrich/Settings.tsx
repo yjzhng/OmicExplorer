@@ -8,12 +8,8 @@ import {
 import { useGraph } from '../../graph/store'
 import type { EnrichConfig } from '../../graph/config/enrich'
 import { Field, NumberInput, QuickToggle, Select } from '../kit/settings/controls'
-import {
-  CategoricalSelect,
-  ColourRows,
-  type PlotPanelProps,
-  PlotSections
-} from '../kit/settings/plotSections'
+import { CategoricalSelect, ColourRows } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { styles } from '../kit/settings/styles'
 import { OnOffSwitch } from '../../ui/controls/ToggleSwitch'
 import { type PlotSettingsProps } from '../settings'

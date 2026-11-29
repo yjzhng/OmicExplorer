@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import Papa from 'papaparse'
 import { describe, expect, it } from 'vitest'
 
-import { runContrast } from './contrast'
+import { runContrast } from './contrastRun'
 import { runVehNorm } from './compare'
 import { standardize } from '../data/ingest'
 import { DEFAULT_THRESHOLD } from '../stats/stats'

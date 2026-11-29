@@ -20,7 +20,7 @@ import { ContrastStatPanel } from '../kit/settings/contrastSections'
 import { ConfigureButton, Section } from '../kit/settings/controls'
 import { styles } from '../kit/settings/styles'
 import { type StepSettingsProps } from '../settings'
-import { contrastSummary } from './ComparisonDialog'
+import { contrastSummary } from './comparison/model'
 import { ContrastDialog } from './ContrastDialog'
 import type { PairInput } from './PairContrastDialog'
 

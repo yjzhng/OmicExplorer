@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { classifyCompareRow } from '../curves/curveFit'
+import { classifyCompareRow } from '../curves/curveRelevance'
 import { attachLazyRows } from '../columns/lazyRows'
 import { recallTable } from './recall'
 import { thresholdLabel, type ThresholdConfig } from '../stats/stats'

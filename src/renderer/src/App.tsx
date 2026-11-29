@@ -2,19 +2,18 @@ import '@xyflow/react/dist/style.css'
 import { useEffect, useState } from 'react'
 import './app.css'
 
-import { FlowViews } from './app/Canvas'
+import { FlowViews } from './app/FlowViews'
 import { Home } from './app/Home'
 import { IconGuide, IconHome } from './app/icons'
 import {
   ControlChip,
-  FolderChip,
   FolderViewerButton,
-  LayoutToggle,
   NavGeneSelector,
   ProjectMenu,
-  RunButton,
-  WorkflowChip
+  RunButton
 } from './app/NavBar'
+import { FolderChip, WorkflowChip } from './app/NavChips'
+import { LayoutToggle } from './app/NavLayout'
 import { SettingsPopover } from './app/SettingsPopover'
 import { styles } from './app/styles'
 import { FormWorkflow } from './form/FormWorkflow'

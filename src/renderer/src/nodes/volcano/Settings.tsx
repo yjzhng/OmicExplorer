@@ -13,12 +13,9 @@ import {
   useEffectNames,
   useUpstreamNode
 } from '../kit/settings/plotHooks'
-import {
-  ColourRows,
-  type PlotPanelProps,
-  PlotSections,
-  PointStyleSections
-} from '../kit/settings/plotSections'
+import { ColourRows } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PointStyleSections } from '../kit/settings/pointSections'
 import { type PlotSettingsProps } from '../settings'
 
 /** The y-axis stat and guide lines come from the upstream Compare's threshold, so its Statistic

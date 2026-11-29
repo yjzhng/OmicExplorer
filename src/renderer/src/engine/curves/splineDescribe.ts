@@ -3,14 +3,8 @@
  * model fitted to detected curves and surfaces. Description never affects calls or q.
  */
 import { type AxisMap, type AxisShape, driftsByDefault, fromX, toX } from './axisModel'
-import {
-  fitLogistic,
-  interpolatedPoints,
-  interpolationGrid,
-  logistic,
-  type LogisticParams,
-  Y_LIMITS_LOG2
-} from './curveFit'
+import { fitLogistic, logistic, type LogisticParams, Y_LIMITS_LOG2 } from './curveLogistic'
+import { interpolatedPoints, interpolationGrid } from './curveFit'
 import { fitJointSurface, type JointFit, type JointParams, type JointSpec } from './surfaceJoint'
 import { type SplineCurve, type SurfaceDescribe, surfaceMaps } from './splineCurve'
 import { mean, type SplineRun } from './splineFit'

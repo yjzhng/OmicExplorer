@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { runContrast } from './contrast'
+import { runContrast } from './contrastRun'
 import type { CompareResultRow } from '../types'
 
 /** One veh_norm row: gene g in `cell` at `dose`, Amk-vs-H2O log2FC. */

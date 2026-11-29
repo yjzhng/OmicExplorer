@@ -12,7 +12,8 @@ import {
   Section,
   Select
 } from '../kit/settings/controls'
-import { ColourRows, type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { ColourRows } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { styles } from '../kit/settings/styles'
 import { type PlotSettingsProps } from '../settings'
 

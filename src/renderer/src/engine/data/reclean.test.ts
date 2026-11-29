@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { canConnect } from '../../graph/registry'
-import { previewOfResult, recleanStandardized } from './ingest'
+import { previewOfResult } from './ingestPreview'
+import { recleanStandardized } from './reclean'
 import type { StandardizeResult, StandardRow } from '../types'
 
 /** A Clean data result: genes g0…g9 in 4 samples (reps 1–4, cmpd A), sample 2 loaded 2×; g9

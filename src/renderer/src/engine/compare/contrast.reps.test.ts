@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { quantityOnScale, runContrastPair, type ContrastSideRow } from './contrast'
+import { quantityOnScale } from './contrast'
+import { type ContrastSideRow, runContrastPair } from './contrastPair'
 
 /** One sample's log10 abundance for gene g at `dose` (a sample row is its own replicate). */
 const sample = (dose: number, value: number): ContrastSideRow => ({

@@ -2,7 +2,8 @@
  *  contrasted alike and their rows stacked, each tagged with its feature — the results page's
  *  switcher picks one. Done here in the engine so the tagged rows go back as a table: tagging
  *  them on the UI thread built every row there and then packed them all again. */
-import { runContrastPair, type ContrastFeatureId, type ContrastPairInput } from './contrast'
+import { type ContrastPairInput, runContrastPair } from './contrastPair'
+import type { ContrastFeatureId } from './contrast'
 import type { ContrastResult } from './contrast'
 
 export interface ContrastStackPart {

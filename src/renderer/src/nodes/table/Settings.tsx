@@ -7,7 +7,8 @@ import { OnOffSwitch } from '../../ui/controls/ToggleSwitch'
 import { useRolePalette } from '../../ui/app/useAppSettings'
 import { Field, NumberInput, Select } from '../kit/settings/controls'
 import { autoOf } from '../kit/settings/plotHooks'
-import { PanelPaletteSelect, type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PanelPaletteSelect } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { type PlotSettingsProps } from '../settings'
 
 /** Data table: which view it opens in (the in-table switch still flips it live). */

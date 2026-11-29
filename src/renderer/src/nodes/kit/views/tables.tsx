@@ -29,19 +29,11 @@ import {
   compareMatrix,
   compareMatrixOver,
   compareTableData,
-  CONTRAST_FIELDS,
-  contrastColumns,
-  contrastMatrix,
-  longSource,
-  namedMeanFields,
-  presentFields,
-  presentFieldsBy,
-  presentFieldsOf,
-  sampleQcTable,
-  standardizeMatrix,
-  stdColumnsOf,
-  tableRows
-} from './tableData'
+  namedMeanFields
+} from './tableCompare'
+import { CONTRAST_FIELDS, contrastColumns, contrastMatrix } from './tableContrast'
+import { longSource, presentFields, presentFieldsBy, presentFieldsOf, tableRows } from './tableData'
+import { sampleQcTable, standardizeMatrix, stdColumnsOf } from './tableStd'
 
 /** A table's cell colouring when a Data table tile owns it (its settings): on / off, and the
  *  palette (unset = the table's default). Absent: the table keeps its own on/off switch. */

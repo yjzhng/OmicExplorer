@@ -8,9 +8,9 @@ import {
   manualSheetIssues,
   samplesheetIssues,
   sheetIssueLines,
-  sheetIssueText,
-  standardize
-} from './ingest'
+  sheetIssueText
+} from './samplesheet'
+import { standardize } from './ingest'
 
 const row = (
   sample: string,

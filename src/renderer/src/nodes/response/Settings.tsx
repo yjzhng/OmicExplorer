@@ -30,7 +30,8 @@ import {
   Select
 } from '../kit/settings/controls'
 import { autoOf, paletteInk, paletteLabel } from '../kit/settings/plotHooks'
-import { PanelPaletteSelect, type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PanelPaletteSelect } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { styles } from '../kit/settings/styles'
 import { type PlotSettingsProps } from '../settings'
 import { RESPONSE_LOOK_FIELDS } from './model'

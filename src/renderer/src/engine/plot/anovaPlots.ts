@@ -4,7 +4,8 @@
  * (the variance plot), and its fitted cell means with their replicates, on the plots' abundance
  * scale (the interaction plot).
  */
-import type { AnovaGene, AnovaResult } from '../compare/anova'
+import type { AnovaGene } from '../compare/anova'
+import type { AnovaResult } from '../compare/anovaRun'
 import { condValue, valEq } from '../compare/compare'
 import { type ContextRow, ctxValue } from './facet'
 import type { ValueScale } from '../data/scale'

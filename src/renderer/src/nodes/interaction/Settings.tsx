@@ -17,7 +17,8 @@ import {
 } from '../../graph/config/anovaPlots'
 import { ToggleSwitch } from '../../ui/controls/ToggleSwitch'
 import { Field, QuickToggle, Select } from '../kit/settings/controls'
-import { DRStyleSection, type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { DRStyleSection } from '../kit/settings/drSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { type PlotSettingsProps } from '../settings'
 
 /** An ANOVA's interaction plot: its two factors, the view (2D / 3D) and what it shows, and its

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { previewContrastPair, type ContrastSideRow } from './contrast'
+import { previewContrastPair } from './contrastPairPreview'
+import type { ContrastSideRow } from './contrastPair'
 
 const row = (uniqID: string, cell: string, dose: number | null, value = 1): ContrastSideRow => ({
   uniqID,

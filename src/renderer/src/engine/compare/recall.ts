@@ -2,7 +2,7 @@
  *  thrsh / signf / effect depend on the threshold, so on a columnar result (lazyRows.ts) those three
  *  columns are re-encoded and the rest of the table is kept as it is — no row built. The answer is
  *  the one re-calling each row gives (graph/state/shared.ts reclassify). */
-import { classifyCompareRow } from '../curves/curveFit'
+import { classifyCompareRow } from '../curves/curveRelevance'
 import { holderTable } from '../columns/lazyRows'
 import { thresholdLabel, type ThresholdConfig } from '../stats/stats'
 import { encodeColumn, tableColumn, type Pool, type Table } from '../columns/wire'

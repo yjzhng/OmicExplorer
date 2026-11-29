@@ -43,44 +43,7 @@ const VARIANTS: Record<string, string[]> = {
 }
 /** Past this many lines a file is doing too much: split it by what its parts do. */
 const MAX_LINES = 800
-/** The files already past it, each capped near its size today: they may shrink, not grow. Split
- *  one and take it off the list (the test below fails while a listed file is back under the cap). */
-const OVERSIZED: Record<string, number> = {
-  'app/Canvas.tsx': 1300,
-  'app/NavBar.tsx': 950,
-  'app/styles.ts': 1050,
-  'dashboard/PanelTile.tsx': 850,
-  'dashboard/ResultsView.tsx': 850,
-  'engine/compare/anova.ts': 950,
-  'engine/compare/contrast.ts': 1100,
-  'engine/compare/direct.ts': 1050,
-  'engine/curves/curveFit.ts': 1600,
-  'engine/curves/responseSurface.ts': 950,
-  'engine/data/ingest.ts': 1000,
-  'export/plotExport.tsx': 850,
-  'export/sceneVector.ts': 1050,
-  'form/FormWorkflow.tsx': 1050,
-  'graph/canvas/GraphNode.tsx': 1350,
-  'graph/dialogs/NodeConfigPanel.tsx': 1050,
-  'graph/state/canvas.ts': 1050,
-  'graph/state/project.ts': 850,
-  'nodes/compare/CurveDialog.tsx': 1200,
-  'nodes/contrast/ComparisonDialog.tsx': 1400,
-  'nodes/curveMad/CurveMadView.tsx': 1150,
-  'nodes/enrich/EnrichView.tsx': 1050,
-  'nodes/enrichMap/layout.ts': 1050,
-  'nodes/heatmap/FcHeatmapView.tsx': 850,
-  'nodes/kit/settings/plotSections.tsx': 1350,
-  'nodes/kit/views/tableData.tsx': 850,
-  'nodes/load/InteractiveImportDialog.tsx': 1000,
-  'nodes/load/import/styles.ts': 1000,
-  'nodes/pca/ClusterView.tsx': 850,
-  'nodes/standardize/Settings.tsx': 1050,
-  'nodes/string/StringView.tsx': 1350,
-  'ui/app/AnnotationCache.tsx': 1100,
-  'ui/plot/PlotlyChart.tsx': 1350,
-  'ui/table/DataTableView.tsx': 950
-}
+
 /** What the rest of the app may import from nodes/: the registries, the contract, the kit. */
 const NODES_PUBLIC = /^nodes\/(contract|specs|settings|views|tiles|runs|runContext|kit\/)/
 
@@ -244,7 +207,10 @@ describe('architecture', () => {
     // The legend, its spacing, the term labels, the term axis, the margins, the axis title and the
     // empty note: built by chrome.ts, so the dot, bar and ridge styles can't drift apart (each
     // building its own let their spacing, label colours and legend switch disagree).
-    const view = readFileSync(join(ROOT, 'nodes/enrich/EnrichView.tsx'), 'utf8')
+    // the view and the figure builders it hands the drawing to
+    const view = ['EnrichView.tsx', 'figure.ts', 'ridgeFigure.ts', 'termFigure.ts']
+      .map((f) => readFileSync(join(ROOT, 'nodes/enrich', f), 'utf8'))
+      .join('\n')
     const own = [
       'flowChips',
       'fitText',
@@ -258,22 +224,12 @@ describe('architecture', () => {
     expect(own).toEqual([])
   })
 
-  it(`no file grows past ${MAX_LINES} lines (the oversized ones only shrink)`, () => {
+  it(`no source file is longer than ${MAX_LINES} lines`, () => {
     const bad = sources(ROOT).flatMap((p) => {
-      const file = relative(ROOT, p)
       const lines = readFileSync(p, 'utf8').split('\n').length - 1
-      const cap = OVERSIZED[file] ?? MAX_LINES
-      return lines > cap ? [`${file}: ${lines} lines (cap ${cap})`] : []
+      return lines > MAX_LINES ? [`${relative(ROOT, p)}: ${lines} lines`] : []
     })
     expect(bad).toEqual([])
-    const stale = Object.keys(OVERSIZED).filter((file) => {
-      try {
-        return readFileSync(join(ROOT, file), 'utf8').split('\n').length - 1 <= MAX_LINES
-      } catch {
-        return true
-      }
-    })
-    expect(stale, 'split or gone: take these off OVERSIZED').toEqual([])
   })
 
   it("each spec's kind is its key", () => {

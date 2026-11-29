@@ -29,7 +29,7 @@ import {
   type GuideHit
 } from './guideMarkdown'
 import { GuideUi, TileRow } from './guideUi'
-import { LayoutPicker } from '../../app/NavBar'
+import { LayoutPicker } from '../../app/NavLayout'
 import { PlayTutorial } from '../tutorial/PlayTutorial'
 import { motion, UI } from '../app/theme'
 import guideMd from './user-guide.md?raw'

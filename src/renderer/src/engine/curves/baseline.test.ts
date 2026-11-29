@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { axisMapFor, axisModelFor, baseLevelOf, fromX } from './axisModel'
-import { runCurveFit } from '../compare/direct'
+import { runCurveFit } from '../compare/curveFitRun'
 import { RESPONSE_THRESHOLD, runResponseSurface } from './responseSurface'
 import { rng } from '../compare/sam'
 import type { CompareInput, CompareResultRow, ConditionKey, StandardRow } from '../types'

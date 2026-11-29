@@ -457,7 +457,7 @@ export interface ResponseFit {
   /** a 4PL surface's CurveCurator test, for its relevance score and target–decoy FDR (as a 4PL
    *  curve's `curve`): its F on CurveCurator's scale and n (see scoreJoint4pl), its decoy q and
    *  settled α */
-  cc?: import('./curves/curveFit').CcTest
+  cc?: import('./curves/curveRelevance').CcTest
   /** the moderated F-test of spline vs flat: statistic and its two df */
   F: number
   df1: number
@@ -514,9 +514,9 @@ export interface VehNormResult {
   threshold?: import('./stats/stats').ThresholdConfig
   /** curve fit only: decoy curves per comparison group, and the calls' estimated FDR (see
    *  CompareTableResult) */
-  decoys?: Record<string, import('./curves/curveFit').DecoyCurve[]>
+  decoys?: Record<string, import('./curves/curveFdr').DecoyCurve[]>
   curveFdr?: number
   ccAlpha?: Record<string, number>
   /** two-way ANOVA: the model behind the rows (see CompareTableResult) */
-  anova?: import('./compare/anova').AnovaResult
+  anova?: import('./compare/anovaRun').AnovaResult
 }

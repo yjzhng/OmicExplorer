@@ -11,12 +11,8 @@ import { QC_FILL } from '../../ui/app/theme'
 import { ToggleSwitch } from '../../ui/controls/ToggleSwitch'
 import { ColorChip, Field, QuickToggle, SampleOrderField, Select } from '../kit/settings/controls'
 import { CONDS } from '../kit/settings/hooks'
-import {
-  CategoricalRows,
-  ColorFadeFields,
-  type PlotPanelProps,
-  PlotSections
-} from '../kit/settings/plotSections'
+import { CategoricalRows, ColorFadeFields } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
 import { styles } from '../kit/settings/styles'
 import { type PlotSettingsProps } from '../settings'
 import { qcPlotOptions } from './model'

@@ -3,12 +3,9 @@ import type { PotencyConfig } from '../../graph/config/dr'
 import { OnOffSwitch } from '../../ui/controls/ToggleSwitch'
 import { CapRow, Field, QuickToggle, Select } from '../kit/settings/controls'
 import { legendShown, useEffectColors, useEffectNames } from '../kit/settings/plotHooks'
-import {
-  ColourRows,
-  type PlotPanelProps,
-  PlotSections,
-  PointStyleSections
-} from '../kit/settings/plotSections'
+import { ColourRows } from '../kit/settings/colourSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PointStyleSections } from '../kit/settings/pointSections'
 import { type PlotSettingsProps } from '../settings'
 
 export function PotencyPanel({

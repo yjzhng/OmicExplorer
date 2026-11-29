@@ -11,7 +11,7 @@ import { createPortal } from 'react-dom'
 
 import { Field, Section } from '../nodes/kit/settings/controls'
 import { ApplyStageContext, type ApplyStage } from '../graph/dialogs/applyStage'
-import { PlotConfig } from '../graph/dialogs/NodeConfigPanel'
+import { PlotConfig } from '../graph/dialogs/PlotConfig'
 import { plotLabel } from '../graph/registry'
 import { useGraph } from '../graph/store'
 import {

@@ -10,49 +10,50 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  filterOn,
   type FilterSpec,
-  groupMembers,
   type InteractiveRole,
   type InteractiveSampleCond,
   type MatrixPreset,
-  parseMatrix,
   RESERVED_COND_NAMES,
-  samplesheetIssues,
-  sheetIssueLines,
   validCondName
 } from '../../engine'
 import { cssVars, PALETTES } from '../../ui/app/theme'
 import { useUiTheme } from '../../ui/app/useUiTheme'
-import { HoverTip } from '../../ui/controls/InfoTip'
 import type { StatusKind } from '../../ui/controls/StatusNote'
 import { DOCKED_CARD, DOCKED_WRAP, useDialogDock } from '../../graph/dialogs/dialogDock'
 import { useGraph } from '../../graph/store'
 import { declaredNumeric, type LoadConfig, type LoadedSheet } from '../../graph/config/load'
 import { isStep } from '../../graph/types'
 import { applySheet, readSheet, sheetMatches } from '../../graph/models/sheetMap'
-import { stringTaxon } from '../kit/requirements'
 import { nextStage, prevStage, type Stage, STAGES } from './import/stages'
 import { Roadmap } from './import/Roadmap'
 import {
-  applyAnchor,
   condOf,
   DEFAULT_DELIM,
-  deriveAnchor,
   type Field,
   fieldColorIn,
   PRESET_FIELDS,
   type RowSpans,
-  spanValue,
   withCond,
   withEdited
 } from './import/fields'
 import { type CondCard, ConditionsStage } from './import/ConditionsStage'
-import { colsForIds, sourceIds } from './import/annotationFields'
+import { colsForIds } from './import/annotationFields'
 import { styles } from './import/styles'
 import { Step1Columns } from './import/ColumnsStage'
 import { FilterStage } from './import/FilterStage'
 import { Step4Metadata } from './import/MetadataStage'
+import {
+  blankCond,
+  paintedConditions,
+  renamedConditions,
+  withoutCustom
+} from './import/conditionEdits'
+import { keptRowsOf } from './import/keptRows'
+import { fetchAnnotations } from './import/fetchAnnotations'
+import { nextGateOf } from './import/nextGate'
+import { WizardFoot } from './import/WizardFoot'
+import { useMatrixRows } from './import/useMatrixRows'
 
 export function InteractiveImportDialog({
   id,
@@ -89,9 +90,6 @@ export function InteractiveImportDialog({
   // Conditions switched on with no values yet — shared by the Conditions and Samplesheet steps (a
   // condition holding values is on by its values). See Stage1 / Stage2.
   const [activated, setActivated] = useState<Set<Field>>(() => new Set())
-  // The parsed matrix rows, every one: the Columns step scrolls them all (windowed), the Filtering
-  // step computes distinct-value facets and kept-row counts over them. Set once per matrix load.
-  const [allRows, setAllRows] = useState<Record<string, string>[]>([])
   const [detecting, setDetecting] = useState(false)
   const [converting, setConverting] = useState(false)
   const [confirmedSheet, setConfirmedSheet] = useState(false)
@@ -132,27 +130,8 @@ export function InteractiveImportDialog({
   }, [preset])
 
   const matrix = cfg?.matrix ?? null
-  // Load the matrix once for previews: the data rows for step 1 and the DB rows for step 4.
-  useEffect(() => {
-    let cancelled = false
-    void (async () => {
-      if (!matrix || !dataDir) {
-        if (!cancelled) setAllRows([])
-        return
-      }
-      const text = await window.api.readDataFile(dataDir, matrix)
-      if (cancelled) return
-      try {
-        const info = text ? parseMatrix(text) : null
-        setAllRows(info?.rows ?? [])
-      } catch {
-        setAllRows([])
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [matrix, dataDir])
+  // The parsed matrix rows, every one (see useMatrixRows): read once per matrix load.
+  const allRows = useMatrixRows(matrix, dataDir)
 
   // Auto-read columns when the dialog opens with a matrix already chosen (from the tile) and
   // nothing classified yet — so step 1 is populated without a manual "Read columns" click. Only
@@ -208,16 +187,7 @@ export function InteractiveImportDialog({
   const setFilters = (next: Record<string, FilterSpec>): void => {
     setInteractive(id, { filters: next })
   }
-  const blank = (h: string): InteractiveSampleCond => ({
-    sample: h,
-    include: true,
-    cell: '',
-    cmpd: '',
-    dose: '',
-    time: '',
-    rep: ''
-  })
-  const samples: InteractiveSampleCond[] = sampleCols.map((sc) => conditions[sc] ?? blank(sc))
+  const samples: InteractiveSampleCond[] = sampleCols.map((sc) => conditions[sc] ?? blankCond(sc))
 
   // Assign a role to one or more columns in a single merge (so a drag over several headers
   // applies to all of them, rather than each write clobbering the previous).
@@ -269,22 +239,7 @@ export function InteractiveImportDialog({
   /** Drop a custom condition: the axis itself, every sample's value for it, and its painted spans
    *  (which are keyed by field name and would otherwise linger and re-highlight a stale region). */
   const removeCustomCondition = (name: string): void => {
-    const nextConditions: Record<string, InteractiveSampleCond> = {}
-    for (const [sc, c] of Object.entries(conditions)) {
-      if (c.extra?.[name] == null) {
-        nextConditions[sc] = c
-        continue
-      }
-      const extra = { ...c.extra }
-      delete extra[name]
-      nextConditions[sc] = { ...c, extra }
-    }
-    const nextSpans: Record<string, RowSpans> = {}
-    for (const [sc, rs] of Object.entries(spans)) {
-      const next = { ...rs }
-      delete next[name]
-      nextSpans[sc] = next
-    }
+    const { conditions: nextConditions, spans: nextSpans } = withoutCustom(conditions, spans, name)
     if (armed === name) setArmed(null)
     setLoadNumeric(id, name, false, { stale: false })
     const sheetMap = { ...(interactive?.sheet?.map ?? {}) }
@@ -300,7 +255,7 @@ export function InteractiveImportDialog({
 
   const setCell = (i: number, field: Field, value: string): void => {
     const h = sampleCols[i]
-    const cur = conditions[h] ?? blank(h)
+    const cur = conditions[h] ?? blankCond(h)
     setInteractive(id, {
       conditions: { ...conditions, [h]: withEdited(withCond(cur, field, value), field, true) }
     })
@@ -312,7 +267,7 @@ export function InteractiveImportDialog({
   const condSource = interactive?.condSource ?? 'names'
   const sheet = interactive?.sheet
   const setSheet = (next: LoadedSheet): void => {
-    const out = applySheet(conditions, spans, sampleCols, sheet, next, blank)
+    const out = applySheet(conditions, spans, sampleCols, sheet, next, blankCond)
     // A condition just mapped (or moved to another column) is in use: switched back on if it was
     // off. One mapped before and since switched off stays off — the switch is the user's.
     const fresh = Object.keys(next.map).filter((f) => sheet?.map[f] !== next.map[f])
@@ -349,23 +304,14 @@ export function InteractiveImportDialog({
 
   const setInclude = (i: number, on: boolean): void => {
     const h = sampleCols[i]
-    const cur = conditions[h] ?? blank(h)
+    const cur = conditions[h] ?? blankCond(h)
     setInteractive(id, { conditions: { ...conditions, [h]: { ...cur, include: on } } })
   }
 
-  // Refactor (bulk-rename) condition values across every sample that carries them, in one edit —
-  // `map` is old value → new value: e.g. "drugA" → "Drug A" in the cmpd column, or (the bar's text
-  // mode) every time value with "min" removed.
+  // Refactor (bulk-rename) condition values across every sample that carries them, in one edit
+  // (see renamedConditions).
   const renameConditionValue = (field: Field, map: Record<string, string>): void => {
-    const next: Record<string, InteractiveSampleCond> = { ...conditions }
-    for (const sc of sampleCols) {
-      const cur = conditions[sc] ?? blank(sc)
-      // Trimmed, as the rename bar lists values — so "(blank)" also takes whitespace-only cells.
-      const old = condOf(cur, field).trim()
-      if (Object.prototype.hasOwnProperty.call(map, old) && map[old] !== old)
-        next[sc] = withEdited(withCond(cur, field, map[old]), field, true)
-    }
-    setInteractive(id, { conditions: next })
+    setInteractive(id, { conditions: renamedConditions(conditions, sampleCols, field, map) })
   }
 
   // Tag the active field from a token range painted on `refName` (any active row). The region is
@@ -381,47 +327,20 @@ export function InteractiveImportDialog({
   ): void => {
     const field = armed
     if (!field || activeSamples.length === 0) return
-    // Placed among the conditions that are on: a switched-off one's spans aren't shown, so they
-    // neither anchor a paint nor block its tokens. Tags are exclusive, the last on top: a paint
-    // over a switched-off one's tokens takes them, and that tag (and its value on the row) goes.
-    const shown = (rs: RowSpans | undefined): RowSpans =>
-      Object.fromEntries(Object.entries(rs ?? {}).filter(([f]) => !hidden.has(f)))
-    const refSpans = shown(spans[refName])
-    // Re-painting a field's own current region (on the row it was derived from) clears it.
-    const existing = refSpans[field]
-    const same = !!existing && existing[0] === tokStart && existing[1] === tokEnd
-    const desc = deriveAnchor(refName, tokStart, tokEnd, refSpans, field, delims)
-    const nextConditions: Record<string, InteractiveSampleCond> = { ...conditions }
-    const nextSpans: Record<string, RowSpans> = { ...spans }
-    let hit = 0
-    for (const sc of activeSamples) {
-      const base = nextConditions[sc] ?? blank(sc)
-      const rowSpans: RowSpans = { ...(nextSpans[sc] ?? {}) }
-      if (same) {
-        delete rowSpans[field]
-        nextConditions[sc] = withEdited(withCond(base, field, ''), field, false)
-      } else {
-        const span = applyAnchor(sc, shown(rowSpans), desc, field, delims)
-        if (!span) continue
-        let next = base
-        for (const [f, sp] of Object.entries(rowSpans)) {
-          if (f === field || !sp || !hidden.has(f) || sp[1] <= span[0] || sp[0] >= span[1]) continue
-          delete rowSpans[f]
-          next = withEdited(withCond(next, f, ''), f, false)
-        }
-        rowSpans[field] = span
-        nextConditions[sc] = withEdited(
-          withCond(next, field, spanValue(sc, span, delims)),
-          field,
-          false
-        )
-        hit++
-      }
-      nextSpans[sc] = rowSpans
-    }
+    const { same, hit, ...next } = paintedConditions({
+      field,
+      refName,
+      tokStart,
+      tokEnd,
+      activeSamples,
+      conditions,
+      spans,
+      hidden,
+      delims
+    })
     setInteractive(id, {
-      conditions: nextConditions,
-      spans: nextSpans as Record<string, Partial<Record<string, [number, number]>>>
+      conditions: next.conditions,
+      spans: next.spans as Record<string, Partial<Record<string, [number, number]>>>
     })
     setMsg(
       same
@@ -488,111 +407,27 @@ export function InteractiveImportDialog({
     if (to === 3) setCondCard(1)
     setStage(to)
   }
-  // The numeric conditions carrying values with no unit picked yet — the Conditions and Samplesheet
-  // steps ask for one (a.u. counts) before going on, so every dose / time reaches the analyses with
-  // its unit. (The chips on both steps pick it.)
-  const unitsMissing = (['dose', 'time', ...numericConditions] as string[]).filter(
-    (f) =>
-      !hidden.has(f) &&
-      !(cfg?.units as Record<string, string | undefined> | undefined)?.[
-        f === 'dose' || f === 'time' ? f : `@${f}`
-      ] &&
-      samples.some((s) => {
-        const v = condOf(s, f).trim()
-        return s.include !== false && v !== '' && Number.isFinite(Number(v))
-      })
-  )
-  // What blocks the samplesheet (as the run would refuse it — samplesheetIssues): a condition in
-  // use left empty for an included sample, or a dose / time that isn't a number. A condition
-  // switched off isn't written, so isn't checked.
+  // Whether Next can go on, and why not (the samplesheet's issues and units missing included).
   // (one pass over the samples — cheap, so not memoised; this sits after the early return)
-  const sheetIssues = samplesheetIssues(
-    samples
-      .filter((s) => s.include !== false)
-      .map((s) => ({
-        sample: s.sample,
-        ...Object.fromEntries(fields.filter((f) => !hidden.has(f)).map((f) => [f, condOf(s, f)]))
-      })),
-    customConditions.filter((n) => !hidden.has(n)),
-    numericConditions.filter((n) => !hidden.has(n))
-  )
-  const canNext =
-    stage === 1
-      ? !!idCol && sampleCols.length > 0
-      : stage === 3
-        ? condCard === 0 ||
-          (confirmedSheet && unitsMissing.length === 0 && sheetIssues.length === 0)
-        : true
-  // Why Next is blocked (shown next to the button), so it's clear what's still needed.
-  const nextBlock =
-    canNext || stage >= 5
-      ? ''
-      : stage === 1
-        ? !idCol && sampleCols.length === 0
-          ? 'Mark an ID column and at least one Sample column'
-          : !idCol
-            ? 'Mark an ID column'
-            : 'Mark at least one Sample column'
-        : stage === 3 && condCard === 1 && sheetIssues.length
-          ? `Fix the samplesheet first (${sheetIssues.length} issue${sheetIssues.length === 1 ? '' : 's'})`
-          : unitsMissing.length
-            ? `Pick a unit for ${unitsMissing.join(' and ')}`
-            : stage === 3
-              ? 'Tick “Everything is correct” to continue'
-              : ''
-
-  // The samplesheet's blocking problems, as the import would refuse them — kept off the page and
-  // shown as the Next-block message's tooltip.
-  const nextBlockDetail =
-    stage === 3 && condCard === 1 && sheetIssues.length ? (
-      <>
-        Every condition in use needs a value for every sample, and dose, time and every condition
-        switched to num must be numbers (a vehicle’s dose is 0):
-        {sheetIssueLines(sheetIssues).map((line) => (
-          <div key={line}>• {line}</div>
-        ))}
-      </>
-    ) : null
+  const { canNext, nextBlock, sheetIssues } = nextGateOf({
+    stage,
+    condCard,
+    confirmedSheet,
+    idCol,
+    sampleCols,
+    samples,
+    fields,
+    hidden,
+    customConditions,
+    numericConditions,
+    units: cfg?.units as Record<string, string | undefined> | undefined
+  })
 
   // The Metadata step's rows must reflect the Filtering step — rows dropped by an active filter must
   // not appear in (or be counted for) the generated DB. EVERY kept row, not the preview's first
   // few, so its search finds any protein (the step renders only the first matches). Computed only
   // on the Metadata step (a single pass over the full matrix).
-  const metaPreview = ((): { rows: Record<string, string>[]; total: number } | null => {
-    if (stage !== 5) return null
-    const active = filterCols
-      .filter((c) => filters[c] && filterOn(filters[c]))
-      .map((c) => ({ col: c, drop: new Set(filters[c].drop ?? []), spec: filters[c] }))
-    if (active.length === 0) return { rows: allRows, total: allRows.length }
-    const rows: Record<string, string>[] = []
-    let total = 0
-    for (const r of allRows) {
-      let ok = true
-      for (const { col, drop, spec } of active) {
-        const raw = (r[col] ?? '').trim()
-        if (drop.size > 0 && drop.has(raw)) {
-          ok = false
-          break
-        }
-        if (spec.min != null || spec.max != null) {
-          const x = Number(raw)
-          if (
-            !Number.isFinite(x) ||
-            (spec.min != null && x < spec.min) ||
-            (spec.max != null && x > spec.max)
-          ) {
-            ok = false
-            break
-          }
-        }
-      }
-      if (ok) {
-        total++
-        rows.push(r)
-      }
-    }
-    return { rows, total }
-  })()
+  const metaPreview = stage !== 5 ? null : keptRowsOf(allRows, filterCols, filters)
 
   const annotations = interactive?.annotations
   // Toggling which annotation columns are shown just re-slices the cached data — no refetch.
@@ -610,136 +445,19 @@ export function InteractiveImportDialog({
   // a plain re-slice of already-fetched fields (see setAnnotationFields) never hits the network.
   const runFetchAnnotations = async (selectedIds: string[], refresh = false): Promise<void> => {
     if (!idCol || annBusy) return
-    const wantsString = selectedIds.includes('string')
     setAnnBusy(true)
-    setAnnMsg(
-      wantsString ? '1/3 Fetching annotations & STRING ids (UniProt)…' : 'Fetching from UniProt…'
-    )
     try {
-      const active = filterCols
-        .filter((c) => filters[c] && filterOn(filters[c]))
-        .map((c) => ({ col: c, drop: new Set(filters[c].drop ?? []), spec: filters[c] }))
-      const passes = (r: Record<string, string>): boolean => {
-        for (const { col, drop, spec } of active) {
-          const raw = (r[col] ?? '').trim()
-          if (drop.size > 0 && drop.has(raw)) return false
-          if (spec.min != null || spec.max != null) {
-            const x = Number(raw)
-            if (
-              !Number.isFinite(x) ||
-              (spec.min != null && x < spec.min) ||
-              (spec.max != null && x > spec.max)
-            )
-              return false
-          }
-        }
-        return true
-      }
-      // Every distinct protein the kept features name: each member of a `;`-group, unwrapped
-      // from `sp|ACC|NAME`, isoforms folded into their entry (accession.ts). Annotation is
-      // fetched and saved per protein; a group carries its members' union downstream.
-      const accSet = new Set<string>()
-      for (const r of allRows) {
-        if (active.length && !passes(r)) continue
-        for (const acc of groupMembers((r[idCol] ?? '').trim())) accSet.add(acc)
-      }
-      if (accSet.size === 0) {
-        setAnnMsg('No accessions found in the ID column.', 'warn')
-        return
-      }
-      const base = refresh
-        ? 'Re-querying UniProt (ignoring cache)…'
-        : wantsString
-          ? '1/3 Fetching annotations & STRING ids (UniProt)…'
-          : 'Fetching from UniProt…'
-      const offAnn = window.api.onAnnotProgress((p) => {
-        // A `stage` means the UniProt pass is done and a downstream source is resolving — those
-        // steps have no per-accession count, so show what they're doing instead of a stale 0/0.
-        if (p.stage) setAnnMsg(p.stage)
-        else setAnnMsg(p.total > 0 ? `${base} ${p.done}/${p.total}` : base)
+      await fetchAnnotations({
+        selectedIds,
+        refresh,
+        idCol,
+        allRows,
+        filterCols,
+        filters,
+        annotations,
+        save: (next) => setInteractive(id, { annotations: next }),
+        say: setAnnMsg
       })
-      let res: Awaited<ReturnType<typeof window.api.fetchUniprot>>
-      try {
-        res = await window.api.fetchUniprot([...accSet], sourceIds(selectedIds), { refresh })
-      } finally {
-        offAnn()
-      }
-      // Merge onto any previously-fetched columns so this fetch only adds/refreshes the selected
-      // ones instead of wiping the rest of the cache.
-      const prev = annotations?.byId ?? {}
-      const byId: Record<string, Record<string, string>> = {}
-      for (const acc of accSet) {
-        const rec = res.byId[acc]
-        if (prev[acc] || rec) byId[acc] = { ...(prev[acc] ?? {}), ...(rec ?? {}) }
-      }
-      // Keep any species / KEGG-org / categories already learned from a prior fetch if this one
-      // didn't resolve them (a fully-cached fetch returns no new categories).
-      const taxon = res.taxon && res.taxon > 0 ? res.taxon : annotations?.taxon
-      const keggOrg = res.keggOrg || annotations?.keggOrg
-      const keggCategories =
-        res.keggCategories && Object.keys(res.keggCategories).length
-          ? { ...annotations?.keggCategories, ...res.keggCategories }
-          : annotations?.keggCategories
-      setInteractive(id, {
-        annotations: {
-          source: 'uniprot',
-          fields: colsForIds(selectedIds),
-          byId,
-          taxon,
-          keggOrg,
-          keggCategories
-        }
-      })
-      const n = Object.keys(byId).length
-      const sp = taxon ? ` • species taxon ${taxon}` : ''
-      const catN = keggCategories ? Object.keys(keggCategories).length : 0
-      const cat = catN ? ` • ${catN} KEGG pathway categories` : ''
-      // A low match rate almost always means the ID column holds something other than UniProt
-      // accessions (gene symbols, say) — say so rather than report "1 of 2376" as a success.
-      const lowMatch = n < accSet.size * 0.5
-      const pct = (n / accSet.size) * 100
-      const idWarn = lowMatch
-        ? `ID column likely not UniProt IDs: ${n} of ${accSet.size} match only (${pct > 0 && pct < 1 ? '<1' : Math.round(pct)}%). `
-        : ''
-      // When STRING is selected, download the organism's interactome so the network builds offline
-      // — STRING's organism, from its ids, which can differ from UniProt's taxon (stringTaxon)
-      const stringOrg = stringTaxon(byId) || taxon
-      if (wantsString && stringOrg) {
-        setAnnMsg(`2/3 Resolving species — STRING taxon ${stringOrg}…`)
-        const stageLabel: Record<string, string> = {
-          links: 'interactome',
-          info: 'gene names',
-          aliases: 'gene-name map'
-        }
-        const off = window.api.onStringProgress((p) => {
-          const pct = p.total > 0 ? ` ${Math.round((p.loaded / p.total) * 100)}%` : ''
-          setAnnMsg(
-            `3/3 STRING data — ${stageLabel[p.stage] ?? p.stage} for taxon ${stringOrg}…${pct}`
-          )
-        })
-        try {
-          const r = await window.api.ensureStringOrg(stringOrg)
-          setAnnMsg(
-            r.error
-              ? `${idWarn}Annotated ${n} proteins${sp}${cat}. STRING download failed: ${r.error}`
-              : `${idWarn}Annotated ${n} proteins${sp}${cat}. STRING v${r.version} ${r.cached ? 'ready (cached)' : 'downloaded'}.`,
-            r.error || lowMatch ? 'warn' : 'ok'
-          )
-        } finally {
-          off()
-        }
-      } else {
-        setAnnMsg(
-          res.error
-            ? `${idWarn}Partial: ${n}/${accSet.size} proteins annotated (${res.error})${sp}${cat}`
-            : lowMatch
-              ? `${idWarn.trim()}${sp}${cat}`
-              : `Annotated ${n} of ${accSet.size} proteins.${sp}${cat}`,
-          res.error || lowMatch ? 'warn' : 'ok'
-        )
-      }
-    } catch (e) {
-      setAnnMsg(e instanceof Error ? e.message : 'Fetch failed.', 'error')
     } finally {
       setAnnBusy(false)
     }
@@ -872,77 +590,28 @@ export function InteractiveImportDialog({
           </div>
         </div>
 
-        <div style={styles.foot}>
-          {stage > 1 && (
-            <button style={styles.btn} onClick={goBack}>
-              ← Back
-            </button>
-          )}
-          <div style={{ flex: 1 }} />
-          {stage === 3 && condCard === 1 && (
-            <label style={styles.confirm}>
-              <input
-                type="checkbox"
-                checked={confirmedSheet}
-                onChange={(e) => setConfirmedSheet(e.target.checked)}
-              />
-              Everything is correct
-            </label>
-          )}
-          {stage === 3 && condCard === 0 ? null : stage < 5 ? (
-            // (On the Conditions step's first card, its own arrow over the parked card is Next.)
-            <>
-              {nextBlock &&
-                (nextBlockDetail ? (
-                  <HoverTip
-                    tip={nextBlockDetail}
-                    above
-                    style={{
-                      ...styles.nextBlock,
-                      cursor: 'help',
-                      textDecoration: 'underline dotted'
-                    }}
-                  >
-                    {nextBlock}
-                  </HoverTip>
-                ) : (
-                  <span style={styles.nextBlock}>{nextBlock}</span>
-                ))}
-              <button
-                style={{ ...styles.btnPrimary, opacity: canNext ? 1 : 0.5 }}
-                disabled={!canNext}
-                onClick={goNext}
-              >
-                Next →
-              </button>
-            </>
-          ) : (
-            <>
-              <label style={styles.confirm}>
-                <input
-                  type="checkbox"
-                  checked={confirmed}
-                  onChange={(e) => setConfirmed(e.target.checked)}
-                />
-                Everything is correct
-              </label>
-              <button
-                style={{ ...styles.btnPrimary, opacity: !confirmed || converting ? 0.5 : 1 }}
-                disabled={!confirmed || converting}
-                onClick={async () => {
-                  setConverting(true)
-                  setMsg(null)
-                  const res = await convertInteractive(id)
-                  setConverting(false)
-                  if (res.ok) onClose()
-                  else setMsg(`Error: ${res.error}`)
-                }}
-              >
-                {converting ? 'Saving…' : 'Confirm & save'}
-              </button>
-            </>
-          )}
-        </div>
+        <WizardFoot
+          stage={stage}
+          condCard={condCard}
+          canNext={canNext}
+          nextBlock={nextBlock}
+          sheetIssues={sheetIssues}
+          confirmedSheet={confirmedSheet}
+          onConfirmedSheet={setConfirmedSheet}
+          confirmed={confirmed}
+          onConfirmed={setConfirmed}
+          converting={converting}
+          onBack={goBack}
+          onNext={goNext}
+          onConvert={async () => {
+            setConverting(true)
+            setMsg(null)
+            const res = await convertInteractive(id)
+            setConverting(false)
+            if (res.ok) onClose()
+            else setMsg(`Error: ${res.error}`)
+          }}
+        />
       </div>
     </div>,
     dock ?? document.body

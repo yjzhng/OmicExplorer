@@ -37,7 +37,8 @@ import {
 import { condValue, numValue } from '../compare/compare'
 import { NO_PROGRESS, type ProgressTracker } from '../runtime/progress'
 import { fSurvival } from './curveFit'
-import { baselineText, compareSlices } from '../compare/direct'
+import { baselineText } from '../compare/compareSelectors'
+import { compareSlices } from '../compare/compareExplicit'
 import { benjaminiHochberg } from '../stats/stats'
 import { type CompareInput, type ConditionKey, numericConds, type StandardRow } from '../types'
 import {

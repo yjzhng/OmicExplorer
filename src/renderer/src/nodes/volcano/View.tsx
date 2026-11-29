@@ -18,7 +18,6 @@ import {
   normalizeCompareConfig
 } from '../../graph/config/compare'
 import { labelCapOn, type VolcanoConfig } from '../../graph/config/pointPlots'
-import { UI } from '../../ui/app/theme'
 import { Built, Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { curvePointCounts, facetAlpha } from '../kit/views/helpers'
@@ -112,18 +111,17 @@ export function volcanoView(v: ViewContext): ReactNode {
             ]}
           >
             {(volcano) => {
-              const na = descriptor ? undescribedIn(rows) : 0
               if (volcano.points.length === 0 && rows.length > 0)
                 return (
                   <Empty
                     text={
-                      na === rows.length
+                      descriptor && undescribedIn(rows) === rows.length
                         ? 'No gene here has a description — switch the model to detector.'
                         : untestedNote(upstream.cmp, rows, threshold.statType)
                     }
                   />
                 )
-              const plot = (
+              return (
                 <VolcanoView
                   volcano={volcano}
                   threshold={threshold}
@@ -152,17 +150,6 @@ export function volcanoView(v: ViewContext): ReactNode {
                   }
                 />
               )
-              return na ? (
-                <div style={styles.stack}>
-                  <div style={NA_NOTE}>
-                    {na.toLocaleString()} undescribed {na === 1 ? 'gene' : 'genes'} not shown
-                    (descriptor model)
-                  </div>
-                  <div style={styles.stackBody}>{plot}</div>
-                </div>
-              ) : (
-                plot
-              )
             }}
           </Built>
         )}
@@ -181,7 +168,6 @@ function undescribedIn(rows: CompareResultRow[]): number {
     return n
   })
 }
-const NA_NOTE = { fontSize: 11, color: UI.textMuted, padding: '2px 8px 0' } as const
 
 /** Why a volcano has nothing to draw: its genes carry a fold change but no p-value — a side with
  *  one replicate can't be tested, or (both sides replicated) the t-test blocks on Clean data's

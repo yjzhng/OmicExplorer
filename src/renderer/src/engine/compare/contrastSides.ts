@@ -8,10 +8,12 @@ import {
   type CompareResultRow,
   type StandardRow
 } from '../types'
-import { curveDescribed, curveIsFlat } from '../curves/curveFit'
+import { curveDescribed } from '../curves/curveFit'
+import { curveIsFlat } from '../curves/curveRelevance'
 import { xUnits } from '../curves/axisModel'
 import { rowView } from '../columns/rowView'
-import type { ContrastFeatureId, ContrastSideRow } from './contrast'
+import type { ContrastFeatureId } from './contrast'
+import type { ContrastSideRow } from './contrastPair'
 
 /** How a Compare side reads its features: its significance (p or q, as it calls by) and, for a
  *  curve fit over dose, the dose unit's size in molar (pEC50 in molar, as CurveCurator reports

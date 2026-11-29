@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { runCurveFit } from '../compare/direct'
+import { runCurveFit } from '../compare/curveFitRun'
 import { progressTracker, type Progress } from './progress'
 import { RESPONSE_THRESHOLD, runResponseSurface } from '../curves/responseSurface'
 import { rng } from '../compare/sam'

@@ -22,11 +22,12 @@ import {
   buildCluster,
   buildSampleCorrAll
 } from './index'
-import type { ContrastInput, ContrastPairInput } from './compare/contrast'
+import type { ContrastInput } from './compare/contrast'
+import type { ContrastPairInput } from './compare/contrastPair'
 import { stackContrasts, type ContrastStackPart } from './compare/contrastStack'
 import { contrastSelect, type ContrastSelectInput } from './compare/contrastSelect'
 import { failure } from './engineError'
-import type { RecleanInput } from './data/ingest'
+import type { RecleanInput } from './data/reclean'
 import type { DirectInput } from './compare/direct'
 import type { FactorAnovaInput } from './compare/twoWay'
 import type {
@@ -43,11 +44,11 @@ import type { ClusterOptions } from './plot/cluster'
 import type { ValueScale } from './data/scale'
 import { heatmapGroups } from './plot/heatmapGroups'
 import { tagBatch } from './data/batch'
-import { curveFitSteps, driveAsync } from './compare/direct'
+import { curveFitSteps, driveAsync } from './compare/curveFitRun'
 import {
+  type ResponseInput,
   responseSurfaceSteps,
-  runResponseSurface,
-  type ResponseInput
+  runResponseSurface
 } from './curves/responseSurface'
 import { buildFcHeatmap, type FcHeatmapOptions } from './plot/fcHeatmap'
 import { enrichmentAllSteps } from './enrich/terms'

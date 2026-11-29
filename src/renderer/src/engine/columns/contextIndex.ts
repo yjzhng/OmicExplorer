@@ -10,7 +10,7 @@
  * a large columnar result (lazyRows.ts), read straight from its columns, so a facet switcher never
  * builds the whole table.
  */
-import { contrastYRange, rowOnScale, type ContrastResultRow } from '../compare/contrast'
+import { type ContrastResultRow, contrastYRange, rowOnScale } from '../compare/contrast'
 import { type ContextRow, facetCompareRows, facetDims, type FacetGroup } from '../plot/facet'
 import type { ValueScale } from '../data/scale'
 import type { ConditionKey, NumericConds } from '../types'

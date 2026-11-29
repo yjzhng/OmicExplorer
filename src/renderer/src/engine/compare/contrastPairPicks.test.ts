@@ -3,7 +3,8 @@
  *  single-value pin keeps its old meaning. */
 import { describe, expect, it } from 'vitest'
 
-import { applyFix, previewContrastPair, type ContrastSideRow } from './contrast'
+import { applyFix, type ContrastSideRow } from './contrastPair'
+import { previewContrastPair } from './contrastPairPreview'
 
 const rows = (doses: number[]): ContrastSideRow[] =>
   doses.flatMap((dose) =>

@@ -7,7 +7,7 @@ import { plotResultKey } from '../../graph/types'
 import { toPaletteRef } from '../../ui/color/palettes'
 import { Empty } from '../kit/views/common'
 import { type ViewContext, cmpOfKind } from '../kit/views/context'
-import { contrastTableData } from '../kit/views/tableData'
+import { contrastTableData } from '../kit/views/tableContrast'
 import { CompareTable, ContrastTable, StdTable, type TableColour } from '../kit/views/tables'
 
 /** The table result body (nodes/views.ts). Plain render function: it runs inside

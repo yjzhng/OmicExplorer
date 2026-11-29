@@ -4,7 +4,7 @@
  * many jobs (a facet's rows, a source's annotation columns) arrive once as `put` and are referred
  * to by key.
  */
-import { fitBatch, type FitBatch } from '../compare/direct'
+import { fitBatch, type FitBatch } from '../compare/curveFitRun'
 import { failure } from '../engineError'
 import { enrichJob, type EnrichJob } from '../enrich/terms'
 import { fitJointBatch, type JointBatch } from '../curves/surfaceJoint'

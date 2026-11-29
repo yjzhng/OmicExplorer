@@ -12,15 +12,11 @@ import {
   toX
 } from './axisModel'
 import { numValue } from '../compare/compare'
-import { curveMetrics } from './curveFit'
-import { controlIsBaseline, runCurveFit } from '../compare/direct'
+import { curveMetrics } from './curveMetrics'
+import { controlIsBaseline, runCurveFit } from '../compare/curveFitRun'
 import { responseCurve } from '../plot/dr'
-import {
-  RESPONSE_THRESHOLD,
-  responseMetrics,
-  runResponseSurface,
-  type ResponseInput
-} from './responseSurface'
+import { RESPONSE_THRESHOLD, type ResponseInput, runResponseSurface } from './responseSurface'
+import { responseMetrics } from './responseMetrics'
 import { rng } from '../compare/sam'
 import type { CompareResultRow, ConditionKey, StandardRow } from '../types'
 

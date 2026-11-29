@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { numericOfResult, plotResultKey } from '../../graph/types'
 import { Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
-import { contrastTableData } from '../kit/views/tableData'
+import { contrastTableData } from '../kit/views/tableContrast'
 import { ContrastTable } from '../kit/views/tables'
 
 /** The contrast result body (nodes/views.ts). Plain render function: it runs inside

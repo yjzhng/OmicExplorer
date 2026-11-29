@@ -7,13 +7,11 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import {
-  classifyConditions,
-  controlIsBaseline,
-  previewCompare,
-  runCompare,
-  runDirect
-} from './direct'
+import { classifyConditions } from './compareSelectors'
+import { controlIsBaseline } from './curveFitRun'
+import { previewCompare } from './comparePreview'
+import { runCompare } from './compareExplicit'
+import { runDirect } from './direct'
 import { runVehNorm } from './compare'
 import type { CompareResultRow, StandardRow } from '../types'
 

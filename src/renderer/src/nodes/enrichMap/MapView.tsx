@@ -10,14 +10,8 @@ import { CATEGORICAL, PALETTES, PLOT_TEXT, plotBase, plotFontCss } from '../../u
 import { useUiTheme } from '../../ui/app/useUiTheme'
 import { emptyLayout, hexA, moduleColorStart } from '../enrich/chrome'
 import { groupIndexer } from '../enrich/groupOrder'
-import {
-  buildMap,
-  layoutMap,
-  type MapInput,
-  type MapLink,
-  type MapNode,
-  type OverlapFallback
-} from './layout'
+import { buildMap, type MapInput, type MapLink, type MapNode } from './layout'
+import { layoutMap, type OverlapFallback } from './layoutGeometry'
 
 /** The figure's inset, px, and the map's node width, gap and least slot (a label's line). */
 const PAD = 10

@@ -8,7 +8,8 @@
  *  mean log₁₀ abundance with the replicate SE (the plots' error band). */
 import { withBatchCond } from '../data/batch'
 import { combineStandardize } from '../data/combine'
-import type { ContrastFeatureId, ContrastPairInput, ContrastResult, ValueCutoffs } from './contrast'
+import type { ContrastFeatureId, ContrastResult, ValueCutoffs } from './contrast'
+import type { ContrastPairInput } from './contrastPair'
 import {
   compareFeatureValue,
   isSurfaceRow,
@@ -31,7 +32,7 @@ import {
 } from '../types'
 import { ctxValue } from '../plot/facet'
 import { decodeValue, type Table } from '../columns/wire'
-import type { ContrastSideRow } from './contrast'
+import type { ContrastSideRow } from './contrastPair'
 
 export interface ContrastSelectInput {
   /** Clean data inputs (an abundance contrast): their results */

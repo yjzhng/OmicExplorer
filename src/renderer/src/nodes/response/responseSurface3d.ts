@@ -2,6 +2,7 @@
  * The Response plot's surface view (ResponseSurfaceView): the model over a fine dose × time grid
  * in 3-D, with its curves in both directions, the hover's highlight lines and the points.
  */
+import { PLOT_TEXT } from '../../ui/app/theme'
 import { AUTO } from '../../ui/color/ColorPicker'
 import { tooltip } from '../../ui/plot/condTooltip'
 
@@ -34,7 +35,7 @@ export function surface3dPlot(ctx: ResponseContext): ResponsePlot {
     scale,
     pointSize,
     pointColor,
-    valueName,
+    colorTitle,
     pointLabel,
     tx,
     uOf,
@@ -130,9 +131,11 @@ export function surface3dPlot(ctx: ResponseContext): ResponsePlot {
     // inside the plot's right edge (see finish3's legend)
     colorbar: {
       // testing changes: the colour is the shift from the reference curve, not the value
-      title: { text: shift ? shiftName : valueName },
+      // small text, up the bar's side, so the key stays narrow beside the scene
+      title: { text: colorTitle, side: 'right', font: { size: PLOT_TEXT.label } },
+      tickfont: { size: PLOT_TEXT.label },
       thickness: 12,
-      len: 0.5,
+      len: 0.65,
       x: 1,
       xanchor: 'right'
     },

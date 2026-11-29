@@ -1,16 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  type ContrastResultRow,
+  type ContrastStat,
   cutoffLabel,
   cutoffsFromLabel,
-  runContrastPair,
   statTails,
   valueCutoffs,
-  type ContrastResultRow,
-  type ContrastSideRow,
-  type ContrastStat,
   type ValueCutoffs
 } from './contrast'
+import { type ContrastSideRow, runContrastPair } from './contrastPair'
 
 const side = (vals: number[], sig = true): ContrastSideRow[] =>
   vals.map((value, i) => ({

@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { curveBand, fitCurve, logistic } from './curveFit'
+import { curveBand, fitCurve } from './curveFit'
+import { logistic } from './curveLogistic'
 
 const TRUE = { pec50: 6, slope: 1, front: 1, back: 0.25 }
 /** log₁₀ doses −9 … −4, `reps` replicates each, with a fixed ± `noise` pattern on the ratio. */

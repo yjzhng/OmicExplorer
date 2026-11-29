@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 
 import { combineStandardize } from './combine'
 import { analysisUnmet, dataShape } from './dataShape'
-import { baselineText } from '../compare/direct'
+import { baselineText } from '../compare/compareSelectors'
 import { standardize } from './ingest'
 import { buildStandardInputs, type InteractiveSampleCond } from './interactive'
 import { facetCompareRows } from '../plot/facet'

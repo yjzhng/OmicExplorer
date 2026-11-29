@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { numericConds } from '../types'
 
-import { runCompare } from '../compare/direct'
+import { runCompare } from '../compare/compareExplicit'
 import { buildDR } from './dr'
 import { facetCompareRows, facetDims } from './facet'
 import type { StandardRow } from '../types'

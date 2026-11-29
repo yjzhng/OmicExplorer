@@ -212,9 +212,9 @@ export function responseContext(input: ResponsePlotInput) {
   const refDose = ref && shiftAlongB ? ref.level : doses[0]
   const refTime = ref && !shiftAlongB ? ref.level : times[0]
   const refAt = (c: { dose: number; time: number }): number | null => (ref ? ref.at(c) : null)
-  // named by the reference: the compared axis at its base level (dose 0)
+  // (a hover's) named by the reference: the compared axis at its base level (dose 0)
   const shiftName = shift
-    ? `shift from ${condLabel(shift.across)} ${shiftAlongB ? (fm?.[0].base ?? 0) : (fm?.[1].base ?? 0)}`
+    ? `log₂ ratio to baseline (${condLabel(shift.across)} ${shiftAlongB ? (fm?.[0].base ?? 0) : (fm?.[1].base ?? 0)})`
     : ''
   // A level's name as the data has it — a log axis's placed 0 reads 0 (a slice's legend entry and
   // hover), not the place it's drawn at.
@@ -255,6 +255,14 @@ export function responseContext(input: ResponsePlotInput) {
       : 'log₂ ratio to control'
   // The value's name in hovers and on the colour bar: the line's (a model's) and the points'.
   const valueName = measured ? 'log₂FC' : 'log₂'
+  // The colour bar's title: the value against control (a joint surface), or — testing changes —
+  // the shift, a log₂ ratio to the baseline (the reference curve). Run up the bar's right side
+  // (side: 'right'), so it's no wider than the bar.
+  const colorTitle = shift
+    ? 'log₂ ratio to baseline'
+    : measured
+      ? 'log₂FC'
+      : 'log₂ ratio to control'
   const pointLabel = measured
     ? cells.some((c) => c.reps?.length)
       ? 'replicate log₂FC'
@@ -407,6 +415,7 @@ export function responseContext(input: ResponsePlotInput) {
     pointColor,
     valueTitle,
     valueName,
+    colorTitle,
     pointLabel,
     grid3,
     drawnExtent,

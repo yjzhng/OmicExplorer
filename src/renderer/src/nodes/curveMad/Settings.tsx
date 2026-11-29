@@ -13,7 +13,8 @@ import { useUpstreamFacts } from '../../graph/run/useUpstreamFacts'
 import { OnOffSwitch } from '../../ui/controls/ToggleSwitch'
 import { CapRow, Field, QuickToggle, Select } from '../kit/settings/controls'
 import { legendShown } from '../kit/settings/plotHooks'
-import { type PlotPanelProps, PlotSections, PointStyleSections } from '../kit/settings/plotSections'
+import { type PlotPanelProps, PlotSections } from '../kit/settings/plotSections'
+import { PointStyleSections } from '../kit/settings/pointSections'
 import { type PlotSettingsProps } from '../settings'
 
 /** QC plots: the check, how it's drawn, the axis scale (the metrics check: its two metrics), and

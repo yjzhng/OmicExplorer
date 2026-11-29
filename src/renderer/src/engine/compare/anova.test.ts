@@ -5,7 +5,8 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { anovaTerms, runAnova } from './anova'
+import { anovaTerms } from './anova'
+import { runAnova } from './anovaRun'
 import { fSurvival } from '../curves/curveFit'
 import { studentTTwoSided } from '../stats/stats'
 import type { StandardRow } from '../types'

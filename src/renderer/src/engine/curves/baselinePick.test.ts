@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { curveModel } from '../../graph/models/curveModel'
 import { sampleRows } from '../../graph/models/compareModel'
-import { runCurveFit } from '../compare/direct'
+import { runCurveFit } from '../compare/curveFitRun'
 import { RESPONSE_THRESHOLD, runResponseSurface } from './responseSurface'
 import { rng } from '../compare/sam'
 import { numericConds, type StandardRow } from '../types'

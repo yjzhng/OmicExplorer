@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import { contextIndices, contextOf, contrastYRangeOf, rowsOfContexts } from './contextIndex'
 import {
-  quantityOnScale,
+  type ContrastResultRow,
   contrastYRange,
-  rowsOfFeature,
-  type ContrastResultRow
+  quantityOnScale,
+  rowsOfFeature
 } from '../compare/contrast'
 import { attachLazyRows, rowsAt } from './lazyRows'
 import { type ContextRow, facetDims } from '../plot/facet'

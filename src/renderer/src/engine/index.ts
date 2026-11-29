@@ -5,19 +5,20 @@
 export {
   manualSheetConditions,
   manualSheetIssues,
-  previewOfResult,
-  previewScale,
-  previewProteins,
   samplesheetIssues,
   sheetIssueLines,
   sheetSamples,
   sheetIssueText,
-  standardize,
-  recleanStandardized,
-  type RecleanInput,
-  type ScalePreview,
   type SheetIssue
-} from './data/ingest'
+} from './data/samplesheet'
+export {
+  previewOfResult,
+  previewScale,
+  previewProteins,
+  type ScalePreview
+} from './data/ingestPreview'
+export { standardize } from './data/ingest'
+export { recleanStandardized, type RecleanInput } from './data/reclean'
 export {
   canonicalAccession,
   groupMembers,
@@ -134,47 +135,41 @@ export {
   type FieldRule
 } from './data/interactive'
 export { runVehNorm } from './compare/compare'
+export { runDirect } from './compare/direct'
+export { runCompare, compareSlices } from './compare/compareExplicit'
+export { runCurveFit, controlIsBaseline, curveControlIsBaseline } from './compare/curveFitRun'
+export { previewCompare } from './compare/comparePreview'
+export { baselineText, classifyConditions } from './compare/compareSelectors'
+export { applyCurveFdr, curveGroupKey } from './curves/curveFdr'
 export {
-  runDirect,
-  runCompare,
-  runCurveFit,
-  previewCompare,
-  compareSlices,
-  baselineText,
-  classifyConditions,
-  controlIsBaseline,
-  curveControlIsBaseline
-} from './compare/direct'
-export {
-  applyCurveFdr,
   classifyCompareRow,
-  curveBand,
-  curveM0,
   curveModel,
   curveCuratorBoundary,
   curveCuratorWall,
-  curveGroupKey,
-  curveMetrics,
+  ccTestOf,
+  curveIsFlat,
+  flatPEC50,
+  type FlatPotency,
+  relevanceScore
+} from './curves/curveRelevance'
+export {
+  curveBand,
+  curveM0,
   curveHasLof,
   curveLackOfFit,
-  ccTestOf,
+  curveDescribed,
+  type CurveFit
+} from './curves/curveFit'
+export {
+  curveMetrics,
   CURVE_METRICS,
   curveResidualMad,
   curveResidualPoints,
   curvesReplicated,
   type ResidualPoint,
-  type DoseMad,
-  logistic,
-  curveSampleX,
-  curveDescribed,
-  curveIsFlat,
-  flatPEC50,
-  type FlatPotency,
-  relevanceScore,
-  PEC50_DELTA,
-  Y_LIMITS_LOG2,
-  type CurveFit
-} from './curves/curveFit'
+  type DoseMad
+} from './curves/curveMetrics'
+export { logistic, curveSampleX, PEC50_DELTA, Y_LIMITS_LOG2 } from './curves/curveLogistic'
 export { samBoundary } from './compare/sam'
 export {
   curvePointsFromStd,
@@ -182,13 +177,13 @@ export {
   stdByGene,
   type CurvePoints
 } from './curves/curvePoints'
-export type { ComparePreview } from './compare/direct'
+export type { ComparePreview } from './compare/comparePreview'
 export { runFactorAnova, previewFactorAnova, crossPairs, slopePositions } from './compare/twoWay'
 export type { FactorAnovaPreview } from './compare/twoWay'
+export { runContrast } from './compare/contrastRun'
+export { runContrastPair } from './compare/contrastPair'
+export { previewContrastPair } from './compare/contrastPairPreview'
 export {
-  runContrast,
-  runContrastPair,
-  previewContrastPair,
   quantityOnScale,
   contrastYRange,
   rowOnScale,
@@ -197,24 +192,16 @@ export {
   statTails,
   valueCutoffs,
   upperOnly,
-  reclassifyContrast,
   contrastStatDrag,
   contrastFeatureLabel,
   CURVE_FC_FEATURE,
   rowsOfFeature,
   rowsOfFeatureNamed
 } from './compare/contrast'
-export type {
-  ContrastSideRow,
-  ContrastPairInput,
-  ContrastPairPreview,
-  ContrastStat,
-  AxisTail,
-  ValueCutoffs,
-  PairFix,
-  PairValueAlignment,
-  ContrastFeatureId
-} from './compare/contrast'
+export { reclassifyContrast } from './compare/contrastCalls'
+export type { ContrastSideRow, ContrastPairInput, PairFix } from './compare/contrastPair'
+export type { ContrastPairPreview, PairValueAlignment } from './compare/contrastPairPreview'
+export type { ContrastStat, AxisTail, ValueCutoffs, ContrastFeatureId } from './compare/contrast'
 export { BUBBLE_DUMBBELL_CAP, buildDR, drBase, drPick, responseCurve, buildTdr } from './plot/dr'
 export {
   enrichTermsOf,
@@ -340,8 +327,8 @@ export {
   type CompareAnalysis,
   type DataShape
 } from './data/dataShape'
-export { detectCustomConditions } from './data/ingest'
-export type { ProteinList } from './data/ingest'
+export { detectCustomConditions } from './data/samplesheet'
+export type { ProteinList } from './data/ingestPreview'
 
 export type { ThresholdConfig, Effect, FdrMethod } from './stats/stats'
 export {
@@ -434,13 +421,9 @@ export {
 } from './data/scale'
 export { clusterRowGroups, clusterRowTree } from './stats/cluster'
 export type { DendroLink, Linkage, LeafOrder } from './stats/cluster'
-export {
-  DESCRIBE_Q,
-  RESPONSE_METRICS,
-  RESPONSE_THRESHOLD,
-  responseMetrics,
-  runResponseSurface
-} from './curves/responseSurface'
+export { DESCRIBE_Q, RESPONSE_THRESHOLD, runResponseSurface } from './curves/responseSurface'
+export { RESPONSE_METRICS } from './curves/responseMetrics'
+export { responseMetrics } from './curves/responseMetrics'
 export type { ResponseInput } from './curves/responseSurface'
 export {
   anovaSliceFor,
@@ -450,7 +433,8 @@ export {
   rankByQ
 } from './plot/anovaPlots'
 export type { AnovaSliceResult, GeneShares, InteractionGene } from './plot/anovaPlots'
-export type { AnovaFactor, AnovaResult } from './compare/anova'
+export type { AnovaFactor } from './compare/anova'
+export type { AnovaResult } from './compare/anovaRun'
 export { pickTop } from './stats/topPick'
 export type { TopSplit, TopSplitSpec } from './stats/topPick'
 export { MODULE_OVERLAP, moduleParts, termModules } from './enrich/enrichModules'
