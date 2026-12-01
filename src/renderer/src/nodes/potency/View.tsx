@@ -22,6 +22,7 @@ import { type ViewContext } from '../kit/views/context'
 import { curvePointCounts, facetAlpha } from '../kit/views/helpers'
 import { styles } from '../kit/views/styles'
 import { PotencyView } from './PotencyView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The potency result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -79,7 +80,7 @@ export function potencyView(v: ViewContext): ReactNode {
             onChange={(v) => patchConfig({ show: v })}
           />
         )}
-        <div style={styles.stackBody}>
+        <StackBody>
           <FacetedPlot numeric={numeric} rows={subSource(upstream.cmp)} facetSel={facetSel}>
             {(rows) => (
               <PotencyView
@@ -99,7 +100,7 @@ export function potencyView(v: ViewContext): ReactNode {
               />
             )}
           </FacetedPlot>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

@@ -1,7 +1,15 @@
 /** Batch effects: correction in Clean data (every condition protected) and the blocked t-test. */
 import { describe, expect, it } from 'vitest'
 
-import { BATCH_COND, blockedTTest, correctBatches, resolveBatches, withBatchCond } from './batch'
+import {
+  BATCH_COND,
+  batchCondOf,
+  batchSplittable,
+  blockedTTest,
+  correctBatches,
+  resolveBatches,
+  withBatchCond
+} from './batch'
 import { combineStandardize } from './combine'
 import { runCompare } from '../compare/compareExplicit'
 import { recleanStandardized } from './reclean'
@@ -174,10 +182,33 @@ describe('batches through Clean data and Compare', () => {
     expect(out.batches).toBe(of)
     expect(out.batchCorrection?.genes).toBe(2)
     expect(log2Of(out.rows, 'g1', 'DMSO', 3)).toBeCloseTo(log2Of(out.rows, 'g1', 'DMSO', 1), 9)
+    // the condition picked is the batch, kept on the rows: matched and picked by under its own
+    // name, no synthetic (batch) beside it
+    expect(out.batchCondition).toBe('@plex')
+    expect(batchCondOf(out)).toBe('@plex')
+    expect(withBatchCond(out)).toBe(out)
     // a step below that defines none carries them on (and not this one's summary)
     const below = recleanStandardized({ std: out })
     expect(below.batches).toBe(of)
+    expect(below.batchCondition).toBe('@plex')
     expect(below.batchCorrection).toBeUndefined()
+    // conditions picked as the batch now stay conditions: matched or pooled over below
+    const kept = recleanStandardized({ std: prev, batch: { of: {}, by: ['@plex'] } })
+    expect(kept.activeConditions).toEqual(['cmpd', '@plex'])
+    expect(kept.batchBy).toEqual(['@plex'])
+    expect(kept.batches).toEqual(of)
+    expect(batchSplittable(kept)).toBe(false)
+    expect(withBatchCond(kept)).toBe(kept)
+    expect(batchSplittable(out)).toBe(true)
+    // a combination: each pairing of values its own batch
+    const combo = resolveBatches({ of: {}, by: ['cmpd', '@plex'] }, rows)
+    expect(new Set(Object.values(combo.of))).toEqual(
+      new Set(['DMSO · p1', 'drug · p1', 'DMSO · p2', 'drug · p2'])
+    )
+    // one that defines its own hand-set batches no longer names a condition
+    const own = recleanStandardized({ std: out, batch: { of } })
+    expect(own.batchCondition).toBeUndefined()
+    expect(batchCondOf(own)).toBe(BATCH_COND)
   })
 
   it("a Compare blocks on the data's batches: the shift is no longer noise", () => {

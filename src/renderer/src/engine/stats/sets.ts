@@ -1,5 +1,5 @@
 /**
- * Set comparison (the Set comparison plot): sets of genes or of enriched terms, their exclusive
+ * Set comparison (the Venn & UpSet plot): sets of genes or of enriched terms, their exclusive
  * intersections (an UpSet's columns, a Venn's regions), and an area-proportional Venn of two or
  * three of them.
  *

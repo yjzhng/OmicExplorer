@@ -197,9 +197,9 @@ const BARS_MIN = 110
  *
  *  Drawn as a fixed handful of traces however many sets and columns there are (a bar trace per
  *  bar chart, one trace of dots, one of their joins, one of text per label column) — a trace or an
- *  annotation per mark made a few hundred sets take Plotly most of a minute. Two charts: the bars,
- *  which stay put, and the matrix of set rows under them, which scrolls when the rows outgrow the
- *  box; wider than the box, both scroll sideways together. */
+ *  annotation per mark made a few hundred sets take Plotly most of a minute. One chart — the bars
+ *  over the matrix of set rows — so a copy or an export holds all of it; taller or wider than the
+ *  box, it scrolls. */
 export function UpSetView({
   title,
   sets,
@@ -211,22 +211,13 @@ export function UpSetView({
 }: SetViewProps & { order: IntersectionOrder; max: number | null }) {
   const mode = useUiTheme((s) => s.mode)
   const { ref, W, H } = useBox()
-  const xRef = useRef<HTMLDivElement>(null)
-  const yRef = useRef<HTMLDivElement>(null)
-  const [xEdges] = useScrollEdges(xRef)
-  const [yEdges] = useScrollEdges(yRef)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [edges] = useScrollEdges(scrollRef)
   const all = useMemo(() => sortIntersections(intersections(sets), order), [sets, order])
   const shown = useMemo(() => (max != null ? all.slice(0, max) : all), [all, max])
 
-  const { bars, matrix, figW, barsH, rowsH } = useMemo((): {
-    bars: Marks
-    matrix: Marks
-    figW: number
-    barsH: number
-    rowsH: number
-  } => {
-    if (W <= 0 || H <= 0 || !sets.length)
-      return { bars: NONE, matrix: NONE, figW: 0, barsH: 0, rowsH: 0 }
+  const { chart, figW, figH } = useMemo((): { chart: Marks; figW: number; figH: number } => {
+    if (W <= 0 || H <= 0 || !sets.length) return { chart: NONE, figW: 0, figH: 0 }
     const p = PALETTES[mode]
     const font = `${PLOT_TEXT.tick}px ${plotFontCss()}`
     const small = `${PLOT_TEXT.label}px ${plotFontCss()}`
@@ -256,8 +247,8 @@ export function UpSetView({
     // where the set-size bars start, right of the matrix
     const xb = x0 + colW * k + BAR_GAP
     const figW = Math.max(W, Math.ceil(xb + setBarsW + PAD))
-    // top to bottom, two charts: the counts and the intersection bars (`barsH` tall), then the
-    // matrix (`rowsH`) — which scrolls under the bars where it doesn't fit
+    // top to bottom: the counts and the intersection bars (`barsHeight` tall), then the matrix
+    // (`rowsH`) — the whole scrolling where it doesn't fit
     // room over the bars for their counts: a line, or the largest count's length where they're
     // turned upright (columns too narrow to write it across)
     const largestCount = Math.max(1, ...shown.map((x) => x.members.length))
@@ -274,8 +265,11 @@ export function UpSetView({
     const barMax = Math.max(10, base - top)
     const biggest = Math.max(1, ...shown.map((x) => x.members.length))
     const r = Math.max(2.5, Math.min(5, Math.min(colW, rowH) * 0.3))
+    // the bars' thickness: a column's bar 72% of the column, a set's 50% of its row
+    const barW = colW * 0.72
     const cx = (j: number): number => x0 + colW * (j + 0.5)
-    const cy = (i: number): number => rowH * (i + 0.5)
+    // the matrix's rows, under the bars
+    const cy = (i: number): number => barsHeight + rowH * (i + 0.5)
 
     const membersOf = new Map<string, readonly string[]>()
     const lights = new Map<string, string[]>()
@@ -289,7 +283,7 @@ export function UpSetView({
     for (let i = 0; i < m; i += 2) {
       const a = PAD
       const b = xb + setBarsW
-      const y0 = rowH * i
+      const y0 = barsHeight + rowH * i
       const y1 = y0 + rowH
       sx.push(a, b, b, a, a, null)
       sy.push(y0, y0, y1, y1, y0, null)
@@ -315,7 +309,7 @@ export function UpSetView({
       x: shown.map((_, j) => cx(j)),
       y: shown.map((x) => -(x.members.length / biggest) * barMax),
       base: shown.map(() => base),
-      width: shown.map(() => colW * 0.72),
+      width: shown.map(() => barW),
       marker: { color: p.text, line: { width: 0 } },
       text: shown.map((x) => String(x.members.length)),
       textposition: 'outside',
@@ -414,7 +408,7 @@ export function UpSetView({
       x: lens,
       base: lens.map(() => xb),
       y: sets.map((_, i) => cy(i)),
-      width: sets.map(() => rowH * 0.62),
+      width: sets.map(() => rowH * 0.5),
       marker: { color: sets.map((_, i) => colors[i % colors.length]), line: { width: 0 } },
       hovertext: sets.map((s, i) => tip(s.label, sizes[i], s.members)),
       hoverinfo: 'text',
@@ -502,66 +496,48 @@ export function UpSetView({
         line: { width: 1, color: p.axis }
       }
     ]
-    // (both charts share the members and the lights: a set's row lights its columns' bars too)
+    const figH = barsHeight + rowsH
     return {
-      bars: {
-        data: [columnBars],
-        layout: { ...frame(p, figW, barsHeight, annotations, shapes), bargap: 0 },
-        membersOf,
-        lights
-      },
-      matrix: {
-        data: [stripes, empty, joins, dots, setBars, nameHits, counts, labels],
+      chart: {
+        data: [columnBars, stripes, empty, joins, dots, setBars, nameHits, counts, labels],
         // (a bar under the cursor wins over a dot beside it: Plotly ranks a bar below any point
         // within the hover distance, so the distance is kept to about a dot's size. Overlay: the
-        // names' clear bars and the set bars are two bar traces, which Plotly would otherwise set
-        // side by side, each off its row's middle)
-        layout: { ...frame(p, figW, rowsH, []), bargap: 0, barmode: 'overlay', hoverdistance: 6 },
+        // bar traces each place their own bars — the names' clear bars and the set bars would
+        // otherwise sit side by side, each off its row's middle)
+        layout: {
+          ...frame(p, figW, figH, annotations, shapes),
+          bargap: 0,
+          barmode: 'overlay',
+          hoverdistance: 6
+        },
         membersOf,
         lights,
         rowLabels: {
-          trace: 7,
+          trace: 8,
           text: labels.text as string[],
           ids: setIds,
           faded: withAlpha(p.text, 0.4)
         }
       },
       figW,
-      barsH: barsHeight,
-      rowsH
+      figH
     }
   }, [W, H, mode, title, sets, shown, all.length, colors, displayMap, genesOf])
 
   return (
-    // the box measured is what's visible. The bars stay put; the matrix under them scrolls when
-    // its rows need more room than is left, and both scroll sideways together when the columns
-    // do — a short fade on each edge with more past it, as the data tables have
+    // the box measured is what's visible; the figure, at exactly its px (so a bar's px are the
+    // layout's), scrolls inside it where it's larger — a short fade on each edge with more past
+    // it, as the data tables have
     <div ref={ref} style={{ position: 'relative', width: '100%', height: '100%' }}>
-      <div
-        ref={xRef}
-        style={{ width: '100%', height: '100%', overflowX: 'auto', overflowY: 'hidden' }}
-      >
-        <div style={{ width: figW > W ? figW : '100%', height: barsH }}>
-          <Chart marks={bars} />
-        </div>
-        <div
-          ref={yRef}
-          style={{
-            width: figW > W ? figW : '100%',
-            height: Math.max(0, H - barsH),
-            overflowY: 'auto',
-            overflowX: 'hidden'
-          }}
-        >
-          <div style={{ height: rowsH }}>
-            <Chart marks={matrix} />
-          </div>
+      <div ref={scrollRef} style={{ width: '100%', height: '100%', overflow: 'auto' }}>
+        <div style={{ width: figW, height: figH }}>
+          <Chart marks={chart} />
         </div>
       </div>
-      {yEdges.top && <div style={{ ...FADE.top, top: barsH }} />}
-      {yEdges.bottom && <div style={FADE.bottom} />}
-      {xEdges.left && <div style={FADE.left} />}
-      {xEdges.right && <div style={FADE.right} />}
+      {edges.top && <div style={FADE.top} />}
+      {edges.bottom && <div style={FADE.bottom} />}
+      {edges.left && <div style={FADE.left} />}
+      {edges.right && <div style={FADE.right} />}
     </div>
   )
 }

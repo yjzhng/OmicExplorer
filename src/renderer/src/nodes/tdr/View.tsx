@@ -21,6 +21,7 @@ import { type ViewContext } from '../kit/views/context'
 import { pagerGenes } from '../kit/views/helpers'
 import { styles } from '../kit/views/styles'
 import { TdrBody } from './TdrTile'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The tdr result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -64,7 +65,7 @@ export function tdrView(v: ViewContext): ReactNode {
   return (
     <div style={styles.chart}>
       <div style={styles.stack}>
-        <div style={styles.stackBody}>
+        <StackBody>
           {/* One gene at a time — every gene, or the selected ones while any are selected. */}
           <GeneSwitch
             genes={pagerGenes(genes, present)}
@@ -156,7 +157,7 @@ export function tdrView(v: ViewContext): ReactNode {
               </FacetedPlot>
             )}
           </GeneSwitch>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

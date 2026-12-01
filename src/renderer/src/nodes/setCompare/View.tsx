@@ -23,6 +23,7 @@ import {
 } from './model'
 import { UpSetView, VennView } from './SetView'
 import { FDR_PRESETS } from '../enrich/termCut'
+import { StackBody } from '../kit/views/StackBody'
 
 const DIRECTIONS = ['any', 'up', 'down', 'split'] as const
 const VIEWS = ['upset', 'venn'] as const
@@ -157,7 +158,7 @@ export function setCompareView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>{body}</div>
+        <StackBody>{body}</StackBody>
       </div>
     </div>
   )

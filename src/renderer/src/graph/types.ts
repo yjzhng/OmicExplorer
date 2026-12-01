@@ -68,8 +68,18 @@ export type StepStatus = 'idle' | 'running' | 'done' | 'error'
  *  categories across x (landscape) or down y (portrait). Undefined = the plot's default. */
 export type PlotOrient = 'landscape' | 'portrait'
 
-/** Merge has nothing to configure yet — which datasets it pools is the wiring, not a setting. */
-export type MergeConfig = Record<string, never>
+/** Merge: which datasets it pools is the wiring; what it configures is the condition that tells
+ *  them apart. */
+export interface MergeConfig {
+  /** 'compile': the inputs kept apart by `condition` (their provenance); 'pool': their samples
+   *  pooled as replicates. Unset = by `condition` (an older Merge has neither: pool). */
+  mode?: 'compile' | 'pool'
+  /** compile: the custom condition each input's samples take its value of (a slug, as an import's
+   *  custom conditions) */
+  condition?: string
+  /** an input's value of it, by the input's node id; unset = the input's tile name */
+  values?: Record<string, string>
+}
 
 /** One plot inside a group tile: a full plot spec with a stable subcard id. The `kind`
  *  is always a plotting op (never `plotGroup` — groups don't nest). */

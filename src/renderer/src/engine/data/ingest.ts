@@ -359,7 +359,7 @@ export function standardize(input: StandardizeInput): StandardizeResult {
   }
 
   // ── which conditions are active (present with any non-empty value) ──────────
-  // (not the one the batches were filled from: it's the batch now)
+  // (not the one an older project's batches were filled from: it's the batch there)
   const requested = (input.activeConditions ?? condsIn(rows)).filter(
     (c) => c !== input.batch?.condition
   )
@@ -403,7 +403,14 @@ export function standardize(input: StandardizeInput): StandardizeResult {
       sampleCount
     },
     ...(normalization ? { normalization } : {}),
-    ...(batch ? { batches: batch.of, batchCorrection } : {}),
+    ...(batch
+      ? {
+          batches: batch.of,
+          batchCorrection,
+          ...(batch.condition ? { batchCondition: batch.condition } : null),
+          ...(batch.by?.length ? { batchBy: batch.by } : null)
+        }
+      : {}),
     ...(imputation ? { imputation } : {}),
     scale: outputScale(input.logTransform, inputScale),
     ...(input.logDisplay ? { logDisplay: input.logDisplay } : {}),

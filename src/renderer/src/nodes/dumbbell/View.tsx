@@ -15,6 +15,7 @@ import { Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
 import { DumbbellView } from './DumbbellView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The dumbbell result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -46,7 +47,7 @@ export function dumbbellView(v: ViewContext): ReactNode {
             onChange={(v) => patchConfig({ order: v })}
           />
         )}
-        <div style={styles.stackBody}>
+        <StackBody>
           {/* Full rows (no `sub`): the base list follows the All/Selected toggle via `focus`,
                   and DumbbellView appends any hovered/pinned gene from the full set. */}
           <FacetedPlot numeric={numeric} rows={contrastSource(upstream)} facetSel={facetSel}>
@@ -77,7 +78,7 @@ export function dumbbellView(v: ViewContext): ReactNode {
               />
             )}
           </FacetedPlot>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

@@ -13,6 +13,7 @@ import { type ViewContext } from '../kit/views/context'
 import { axisChoices } from '../kit/views/helpers'
 import { styles } from '../kit/views/styles'
 import { BubbleView } from './BubbleView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The bubble result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -86,7 +87,7 @@ export function bubbleView(v: ViewContext): ReactNode {
             )}
           </SwitchStrip>
         )}
-        <div style={styles.stackBody}>
+        <StackBody>
           {/* Full rows (no `sub`): base follows the All/Selected toggle via `focus`, and
                   BubbleView appends any hovered/pinned gene to the gene axis. */}
           <FacetedPlot
@@ -121,7 +122,7 @@ export function bubbleView(v: ViewContext): ReactNode {
               />
             )}
           </FacetedPlot>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

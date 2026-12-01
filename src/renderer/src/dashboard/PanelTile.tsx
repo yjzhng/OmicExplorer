@@ -39,6 +39,7 @@ import { useReveal } from './useReveal'
 import { IconCheck, IconCopy, IconData, IconDownload, IconSpin } from './tileIcons'
 import { DeferredMount } from './DeferredMount'
 import { useTileExports } from './useTileExports'
+import { PlotScroll } from '../ui/plot/PlotScroll'
 
 /** The plot, re-rendered only when its own inputs change — not on the tile's own state (the copy /
  *  download spinner, the copied tick, a header hover). A re-render rebuilds a view's traces and
@@ -327,7 +328,7 @@ export const PanelTile = memo(function PanelTile({
           onClose={() => setSettingsAt(null)}
         />
       )}
-      <div style={styles.body} ref={bodyRef}>
+      <PlotScroll style={styles.body} ref={bodyRef}>
         {
           // Built on screen first, then — in the background — the tiles further down the page.
           <DeferredMount urgent={near} draw={draw}>
@@ -358,7 +359,7 @@ export const PanelTile = memo(function PanelTile({
             dimmed, with a spinner, so it doesn't read as the new one. */}
         {behind && charted && <div style={styles.staleVeil} />}
         {behind && charted && near && <Spinner size={20} />}
-      </div>
+      </PlotScroll>
     </div>
   )
 })
@@ -403,7 +404,8 @@ const styles: Record<string, CSSProperties> = {
   // border at currentColor — a stuck dark outline.
   btnOk: { background: UI.accent, color: UI.accentText, border: `1px solid ${UI.accent}` },
   btnFail: { background: '#e0678f', color: '#fff', border: '1px solid #e0678f' },
-  body: { flex: 1, minHeight: 0, overflow: 'auto', position: 'relative' },
+  // the plot's area: it scrolls (and fades) where the plot needs more room (PlotScroll)
+  body: { flex: 1, minHeight: 0 },
   // Over a plot that's waiting to update: the panel colour, half see-through.
   staleVeil: {
     position: 'absolute',

@@ -94,11 +94,21 @@ export function recleanStandardized(input: RecleanInput): StandardizeResult {
   const only = <T>(m: Record<string, T>): Record<string, T> =>
     Object.fromEntries(Object.entries(m).filter(([k]) => genes.has(k)))
   // this step's own summaries, not the input's (its batches carry on, unless it defines its own)
-  const { normalization: _n, imputation: _i, cleanup: _c, batchCorrection: _b, ...carried } = prev
+  const {
+    normalization: _n,
+    imputation: _i,
+    cleanup: _c,
+    batchCorrection: _b,
+    batchCondition: _bc, // (these two carried only with the batches they name, below)
+    batchBy: _bb,
+    ...carried
+  } = prev
   void _n
   void _i
   void _c
   void _b
+  void _bc
+  void _bb
   return {
     ...carried,
     rows,
@@ -117,14 +127,25 @@ export function recleanStandardized(input: RecleanInput): StandardizeResult {
       ? {
           batches: batch.of,
           batchCorrection,
-          activeConditions: prev.activeConditions.filter((c) => c !== batch.condition),
-          ...(prev.numericConditions
+          ...(batch.condition ? { batchCondition: batch.condition } : null),
+          ...(batch.by?.length ? { batchBy: batch.by } : null),
+          // (an older project's batch condition stops being one)
+          ...(batch.condition
             ? {
-                numericConditions: prev.numericConditions.filter((c) => c !== batch.condition)
+                activeConditions: prev.activeConditions.filter((c) => c !== batch.condition),
+                ...(prev.numericConditions
+                  ? {
+                      numericConditions: prev.numericConditions.filter((c) => c !== batch.condition)
+                    }
+                  : null)
               }
             : null)
         }
-      : {}),
+      : // the batches above carry on, and what they're of with them
+        {
+          ...(prev.batchCondition ? { batchCondition: prev.batchCondition } : null),
+          ...(prev.batchBy ? { batchBy: prev.batchBy } : null)
+        }),
     ...(imputation ? { imputation } : {}),
     // It arrives on the scale the step above presents it on: logged there, it's logged here
     // without being asked again ('none' keeps it so); a log choice here re-presents it.

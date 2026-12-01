@@ -26,6 +26,22 @@ import { cssVars, PALETTES, UI } from '../app/theme'
 import { useUiTheme } from '../app/useUiTheme'
 import { VirtualList } from '../table/VirtualRows'
 
+/** A count's round badge, just right of a value's name. */
+const countBadge: CSSProperties = {
+  flex: '0 0 auto',
+  minWidth: 16,
+  height: 16,
+  padding: '0 4px',
+  boxSizing: 'border-box',
+  borderRadius: 999,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: 10,
+  fontWeight: 600,
+  fontVariantNumeric: 'tabular-nums'
+}
+
 /** How a value reads on screen: '' is a sample the condition doesn't apply to. */
 const valueText = (v: string): string => (v === '' ? '(none)' : v)
 
@@ -44,6 +60,8 @@ interface ChecklistProps {
   members?: boolean
   /** a note beside a value in the list (where a sample is now: "in batch 2") */
   noteOf?: (v: string) => string | undefined
+  /** a count in a round badge just right of a value's name (how many values a condition has) */
+  countOf?: (v: string) => number | undefined
   /** what a value is, beside its label and searched with it — a protein's description, as the
    *  gene search lists genes (GeneSearchMenu) */
   descOf?: (v: string) => string | undefined
@@ -59,6 +77,7 @@ export function ValueChecklist({
   labelOf,
   members = false,
   noteOf,
+  countOf,
   descOf,
   footnote
 }: ChecklistProps): ReactNode {
@@ -220,12 +239,24 @@ export function ValueChecklist({
                     style={{ margin: 0, accentColor: p.accent }}
                   />
                   <span
-                    // with a description, the name gives it room (as the gene search's rows)
-                    style={descOf ? L.geneName : { ...L.geneName, maxWidth: 'none', flex: 1 }}
+                    // with a description, the name gives it room (as the gene search's rows); with
+                    // a count, just its width, the badge beside it
+                    style={
+                      descOf
+                        ? L.geneName
+                        : countOf
+                          ? { ...L.geneName, maxWidth: 'none', flex: '0 1 auto' }
+                          : { ...L.geneName, maxWidth: 'none', flex: 1 }
+                    }
                     title={labelOf ? v : undefined}
                   >
                     {text(v)}
                   </span>
+                  {countOf?.(v) != null && (
+                    <span style={{ ...countBadge, background: p.panelAlt, color: p.textMuted }}>
+                      {countOf(v)}
+                    </span>
+                  )}
                   {descOf && !stale && (
                     <span style={{ ...L.geneDesc, color: p.textMuted }} title={descOf(v)}>
                       {descOf(v)}

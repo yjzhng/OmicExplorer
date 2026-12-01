@@ -14,9 +14,17 @@ export function useElementSize<T extends HTMLElement>(): {
 } {
   const ref = useRef<T>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
+  // The element measured, as it is after each render: one rendered only later (a view that shows a
+  // message first, then its plot) or swapped for another is picked up — a mount-once read of
+  // `ref` missed it and left the size at 0 for good.
+  const [el, setEl] = useState<T | null>(null)
+  // (after every render, on purpose — guarded, so it settles at once)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
+    if (ref.current !== el) setEl(ref.current)
+  })
 
   useLayoutEffect(() => {
-    const el = ref.current
     if (!el) return
     const read = (): void => {
       const { width, height } = el.getBoundingClientRect()
@@ -34,7 +42,7 @@ export function useElementSize<T extends HTMLElement>(): {
     const ro = new ResizeObserver(read)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [])
+  }, [el])
 
   return { ref, ...size }
 }

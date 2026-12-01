@@ -11,12 +11,12 @@
  * pivots by sample (heatmap, QC, correlation).
  *
  * A single input passes straight through (same reference), so the common one-dataset Compare is
- * unchanged.
+ * unchanged — unless a Merge names its condition, which even one input then carries.
  */
 import { sampleIndex } from './sampleIndex'
 import { sampleLabel } from './sampleLabel'
 import type { ConditionKey, SampleConds, StandardizeResult, StandardRow } from '../types'
-import { orderConds } from '../types'
+import { customCond, orderConds } from '../types'
 
 /** A sample's conditions, all but its replicate — what its replicates are numbered within. */
 const condKey = (r: Pick<StandardRow, 'cell' | 'cmpd' | 'dose' | 'time' | 'extra'>): string =>
@@ -75,17 +75,37 @@ function distinctReps(
   })
 }
 
-/** `names`: each input's name (its tile), recorded per sample as the merged result's `sources`. A
- *  batch map isn't carried: the datasets pooled are batches of their own now, for a Clean data below
- *  to define (from `sources`, say). */
-export function combineStandardize(stds: StandardizeResult[], names?: string[]): StandardizeResult {
-  if (stds.length === 1) return stds[0]
+/** Every row and sample of `s` given `value` for the custom condition `slug`. */
+function withCondition(s: StandardizeResult, slug: string, value: string): StandardizeResult {
+  return {
+    ...s,
+    rows: s.rows.map((r) => ({ ...r, extra: { ...r.extra, [slug]: value } })),
+    ...(s.samples
+      ? { samples: s.samples.map((x) => ({ ...x, extra: { ...x.extra, [slug]: value } })) }
+      : null)
+  }
+}
 
-  const pooled = distinctReps(stds)
+/** `names`: each input's name. With `condition` (a custom condition's slug — a Merge's), each input's
+ *  samples take its name as their value of that condition, so the datasets are told apart like any
+ *  other condition (their samples no longer pool as replicates: a Clean data below can make it the
+ *  batch, or leave it out). Without one (a Merge from before it named one), the names are recorded
+ *  per sample as the merged result's `sources` instead. A batch map isn't carried either way: the
+ *  datasets pooled are batches of their own now, for a Clean data below to define. */
+export function combineStandardize(
+  stds: StandardizeResult[],
+  names?: string[],
+  condition?: string
+): StandardizeResult {
+  if (stds.length === 1 && !condition) return stds[0]
+
+  const tag = condition && names ? condition : undefined
+  const inputs = tag ? stds.map((s, i) => withCondition(s, tag, names![i])) : stds
+  const pooled = distinctReps(inputs)
   const rows = pooled.flatMap((s) => s.rows)
   // which input each (renumbered) sample came from
   const sources: Record<string, string> = {}
-  if (names)
+  if (names && !tag)
     pooled.forEach((p, i) => {
       for (const s of p.samples ?? sampleIndex(p).reps) sources[sampleLabel(s)] = names[i]
     })
@@ -101,6 +121,7 @@ export function combineStandardize(stds: StandardizeResult[], names?: string[]):
 
   const activeSet = new Set<ConditionKey>()
   for (const s of stds) for (const c of s.activeConditions) activeSet.add(c)
+  if (tag) activeSet.add(customCond(tag))
   // orderConds, not a VALID_CONDITIONS filter: that only lists the four presets, so filtering
   // through it silently dropped every custom (`@slug`) condition from the union — and since
   // runCompare derives its context dims from activeConditions, the custom axis then vanished from
@@ -135,6 +156,6 @@ export function combineStandardize(stds: StandardizeResult[], names?: string[]):
     ...(stds[0]?.scale ? { scale: stds[0].scale } : {}),
     ...(stds[0]?.logDisplay ? { logDisplay: stds[0].logDisplay } : {}),
     ...(stds[0]?.inputScale ? { inputScale: stds[0].inputScale } : {}),
-    ...(names ? { sources } : {})
+    ...(names && !tag ? { sources } : {})
   }
 }

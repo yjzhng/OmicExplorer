@@ -15,7 +15,9 @@ import {
   analysisScaleOf,
   type CompareTableResult,
   batchesOf,
+  batchSplittable,
   BATCH_COND,
+  batchCondOf,
   numericConds
 } from '../../engine'
 import type { StepRunContext } from '../runContext'
@@ -131,21 +133,25 @@ export async function run(ctx: StepRunContext): Promise<void> {
     setStatus('running')
     // Per batch: the batch a condition matched like-for-like, so each batch is its own
     // comparison (and its own fold change, for a Contrast to pair) — nothing to block on then.
-    const split = !!cfg.splitBatch && !!batchesOf(std)
+    const split = !!cfg.splitBatch && batchSplittable(std)
+    // matched on the batch's own condition where Clean data picked one; else on (batch), which
+    // the worker tags each row with (tagBatch)
+    const batchKey = batchCondOf(std)
     cmp = await engine.compare({
-      // the table as it is; per batch, the worker tags each row with its sample's batch (tagBatch)
       rows: rowsArg(std),
-      ...(split ? { batchOf: batchesOf(std) } : null),
+      ...(split && batchKey === BATCH_COND ? { batchOf: batchesOf(std) } : null),
       num: cfg.num,
       den: cfg.den,
-      match: split ? [...cfg.match, BATCH_COND] : cfg.match,
+      match: split ? [...cfg.match, batchKey] : cfg.match,
       // as the dialog states them (absent on configs saved before: inferred, nothing pooled)
       compared: cfg.compared,
       pool: cfg.pool,
-      activeConditions: split ? [...std.activeConditions, BATCH_COND] : std.activeConditions,
+      activeConditions: split ? [...std.activeConditions, batchKey] : std.activeConditions,
       numericConditions: std.numericConditions ?? [],
-      // each t-test blocks on the batches the data was measured in (Clean data's)
-      ...(std.batches && !split ? { batches: std.batches } : null),
+      // Batches picked from conditions (batchBy): the values are already corrected and the
+      // conditions are ordinary ones — the test takes the values as given. Only hand-built batch
+      // lists (configs saved before), which aren't conditions, are blocked on in the t-test.
+      ...(std.batches && !split && !std.batchBy?.length ? { batches: std.batches } : null),
       method: cfg.method,
       // Tested on Clean data's scale: in log space when it presents its values logged (a
       // log₂ or log₁₀ choice, or an already-logged input left as it arrived), on the values

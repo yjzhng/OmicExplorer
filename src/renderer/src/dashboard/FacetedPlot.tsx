@@ -29,6 +29,7 @@ import { ChoiceSwitch, PILL_CAP } from '../ui/controls/ChoiceSwitch'
 import { facetBarLabel, facetChoice, isNumericFacet, pickFacet, resolveFacets } from './facet'
 import { PlotScopeContext } from '../ui/plot/plotly/selectRegion'
 import { plotCached } from '../ui/plot/plotCache'
+import { PlotScroll } from '../ui/plot/PlotScroll'
 
 /** A result to facet without building all of its rows: the facets resolve over its context tuples
  *  (contextIndex.ts) and only the facet on show is built. The options narrow it as the readers of
@@ -155,7 +156,7 @@ export function FacetedPlot<T extends ContextRow>({
           )
         })}
       </div>
-      <div style={styles.body}>{scoped}</div>
+      <PlotScroll style={styles.body}>{scoped}</PlotScroll>
     </div>
   )
 }
@@ -189,5 +190,7 @@ const styles: Record<string, CSSProperties> = {
     color: UI.textMuted,
     flex: '0 0 auto'
   },
+  // the plot under the facet switches: it scrolls (and fades), where it needs more room, under
+  // them (PlotScroll)
   body: { flex: 1, minHeight: 0 }
 }

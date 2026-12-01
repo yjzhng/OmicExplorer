@@ -16,9 +16,10 @@ import {
 import { tooltip } from '../../ui/plot/condTooltip'
 import { paletteSeries } from '../../ui/color/palettes'
 import { PlotlyChart } from '../../ui/plot/PlotlyChart'
-import { axisBase, CATEGORICAL, PALETTES, plotBase, UI } from '../../ui/app/theme'
+import { axisBase, CATEGORICAL, PALETTES, plotBase } from '../../ui/app/theme'
 import { useRolePalette } from '../../ui/app/useAppSettings'
 import { useUiTheme } from '../../ui/app/useUiTheme'
+import { Empty } from '../kit/views/common'
 
 /** One-axis curves' bars for a gene: one per context (a comparison at a level of the other
  *  conditions), named as the fold-change heatmap names its columns — what varies ("Bortezomib ·
@@ -147,10 +148,7 @@ export function MetricBarsView({
   if (!row && !across) return null
   if (!charts.length)
     return (
-      <div style={{ padding: 12, fontSize: 12, color: UI.textMuted }}>
-        No value for this gene — an undescribed curve has no parameters (set the Curve fit’s
-        description to every gene).
-      </div>
+      <Empty text="No value for this gene — an undescribed curve has no parameters (set the Curve fit’s description to every gene)." />
     )
   return <PlotlyChart controls="none" data={data} layout={layout} />
 }

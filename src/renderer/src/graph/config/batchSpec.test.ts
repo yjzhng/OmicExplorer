@@ -46,6 +46,20 @@ describe('batchSpecOf', () => {
     ).toBeUndefined()
   })
 
+  it('takes the conditions picked: their combined values are the batches, worked out each run', () => {
+    expect(batchSpecOf(cfg({ batchEnabled: true, batchBy: ['cmpd', 'cell'] }))).toEqual({
+      of: {},
+      by: ['cmpd', 'cell']
+    })
+    // one picked before several could be: the same
+    expect(batchSpecOf(cfg({ batchEnabled: true, batchFrom: '@dataset' }))).toEqual({
+      of: {},
+      by: ['@dataset']
+    })
+    expect(batchSpecOf(cfg({ batchEnabled: true, batchBy: [] }))).toBeUndefined()
+    expect(batchSpecOf(cfg({ batchBy: ['cmpd'] }))).toBeUndefined()
+  })
+
   it('is none while off, or with fewer than two batches holding samples', () => {
     expect(batchSpecOf(cfg({ batches }))).toBeUndefined()
     expect(batchSpecOf(cfg({ batchEnabled: true, batches: batches.slice(0, 1) }))).toBeUndefined()

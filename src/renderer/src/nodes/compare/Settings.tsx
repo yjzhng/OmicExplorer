@@ -6,7 +6,8 @@ import {
   type StandardizeResult,
   analysisScaleOf,
   analysisUnmet,
-  batchesOf,
+  batchCondOf,
+  batchSplittable,
   classifyConditions,
   combineStandardize,
   condLabel,
@@ -317,7 +318,7 @@ export function ComparePanel({
             )}
             {/* Data with batches (Clean data's, or the Merge inputs above): one comparison blocked
                         on them, or one per batch — each batch's own fold change, for a Contrast to pair. */}
-            {config.analysis === 'compare' && std && batchesOf(std) && (
+            {config.analysis === 'compare' && std && batchSplittable(std) && (
               <Field label="per batch">
                 <OnOffSwitch
                   on={!!config.splitBatch}
@@ -326,10 +327,11 @@ export function ComparePanel({
                 />
               </Field>
             )}
-            {config.analysis === 'compare' && config.splitBatch && std && batchesOf(std) && (
+            {config.analysis === 'compare' && config.splitBatch && std && batchSplittable(std) && (
               <div style={styles.hint}>
-                Each batch compared on its own, as (batch) — a Contrast can pair one batch&apos;s
-                fold change against another&apos;s. Off: one comparison, tested within batches.
+                Each batch compared on its own, as {condLabel(batchCondOf(std))} — a Contrast can
+                pair one batch&apos;s fold change against another&apos;s. Off: one comparison,
+                tested within batches.
               </div>
             )}
           </>

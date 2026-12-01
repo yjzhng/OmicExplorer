@@ -30,7 +30,9 @@ export {
 export { combineStandardize } from './data/combine'
 export {
   BATCH_COND,
+  batchCondOf,
   batchesOf,
+  batchSplittable,
   blockedTTest,
   correctBatches,
   withBatchCond,

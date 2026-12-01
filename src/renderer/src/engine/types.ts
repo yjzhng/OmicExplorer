@@ -232,6 +232,12 @@ export interface StandardizeResult {
    *  them — its own or one above it. The values are corrected for them (see batch.ts), and a
    *  Compare below blocks on them. A Merge doesn't pass them on: its datasets are new batches. */
   batches?: Record<string, string>
+  /** The conditions whose combined values are the batches (Clean data's batch, the way it's set
+   *  now): still conditions, matched or pooled over below like any other. */
+  batchBy?: ConditionKey[]
+  /** An older project's batches filled from a condition: that condition (no longer active, its
+   *  values still on the rows) — matched under its own name by a per-batch Compare. */
+  batchCondition?: ConditionKey
   /** batch correction summary when this step corrected (absent = it didn't) */
   batchCorrection?: import('./data/batch').BatchSummary
   /** A Merge's: which of its inputs each sample came from (sampleLabel → the input's name) — what

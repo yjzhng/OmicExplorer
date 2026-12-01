@@ -651,41 +651,36 @@ export function applyHighlight(
   } catch {
     // A highlight is cosmetic — never let a Plotly hiccup take the panel down.
   }
-  // A restyle is a full redraw of that trace, so only touch the traces whose state changed.
+  // Only touch the traces whose state changed — and all of them in ONE restyle per attribute:
+  // every Plotly.restyle re-runs supplyDefaults over the whole figure, so a restyle per trace
+  // costs traces² (a circos of hundreds of chords took seconds to answer a click).
   const sigs = traceSigs(data, active, dimAll)
   if (sigs.some((sg, i) => sg !== applied.current[i])) {
+    const live = (el as unknown as { data?: Trace[] }).data ?? []
+    const densityOf = new Map<number, number>()
+    live.forEach((lt, d) => {
+      const of = lt && (lt as Record<string, unknown>)[DENSITY_OF]
+      if (typeof of === 'number') densityOf.set(of, d)
+    })
+    // per attribute: the traces and each one's value (a per-bar array is that trace's value — a
+    // restyle's value array is read one item per listed trace)
+    const batches = new Map<string, { idx: number[]; vals: unknown[] }>()
+    const add = (attr: string, i: number, v: unknown): void => {
+      const b = batches.get(attr) ?? batches.set(attr, { idx: [], vals: [] }).get(attr)!
+      b.idx.push(i)
+      b.vals.push(v)
+    }
     data.forEach((raw, i) => {
       const t = raw as Trace
       if (!sigs[i] || sigs[i] === applied.current[i]) return
-      const op = traceOpacity(
-        t,
-        sigs[i],
-        active,
-        bases[i] ?? { marker: 0.85, line: 1 },
-        emphOf(t, emph).dim
-      )
-      // A per-bar array goes in a one-trace wrapper (a bare array would read as one value per trace).
-      void Plotly.restyle(
-        el,
-        { [isLine(t) ? 'opacity' : 'marker.opacity']: Array.isArray(op) ? [op] : op },
-        [i]
-      )
+      const base = bases[i] ?? { marker: 0.85, line: 1 }
+      const dim = emphOf(t, emph).dim
+      add(isLine(t) ? 'opacity' : 'marker.opacity', i, traceOpacity(t, sigs[i], active, base, dim))
       // A binned bulk's density (densityBins) dims along with its markers.
-      const live = (el as unknown as { data?: Trace[] }).data ?? []
-      const d = live.findIndex((lt) => lt && (lt as Record<string, unknown>)[DENSITY_OF] === i)
-      if (d >= 0)
-        void Plotly.restyle(
-          el,
-          {
-            opacity: densityOpacity(
-              sigs[i],
-              bases[i] ?? { marker: 0.85, line: 1 },
-              emphOf(t, emph).dim
-            )
-          },
-          [d]
-        )
+      const d = densityOf.get(i)
+      if (d !== undefined) add('opacity', d, densityOpacity(sigs[i], base, dim))
     })
+    for (const [attr, { idx, vals }] of batches) void Plotly.restyle(el, { [attr]: vals }, idx)
     applied.current = sigs
   }
 }

@@ -1,27 +1,24 @@
 import type { ReactNode } from 'react'
 import { FacetedPlot } from '../../dashboard/FacetedPlot'
 import { SwitchBar, SwitchBarToggle } from '../../dashboard/SwitchBar'
-import {
-  ENRICH_SOURCE_LABEL,
-  type EnrichSource,
-  enrichSourcesPresent,
-  resolveEnrichSource,
-  termLevelsOf,
-  termModules
-} from '../../engine'
+import { type EnrichSource, enrichSourcesPresent } from '../../engine'
 import { quickOn } from '../../graph/registry'
 import { factsOf, unmetRequirement } from '../../graph/run/requirements'
 import type { EnrichMapConfig } from '../../graph/config/enrich'
 import { Built, Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
-import { groupOrderOf } from '../enrich/groupOrder'
 import { FDR_PRESETS } from '../enrich/termCut'
-import type { MapInput } from './layout'
+import { mapInput, type MapBuild } from './input'
+import { ChordView } from './ChordView'
 import { MapView } from './MapView'
-import { DIRECTIONS, mapCut, mapTerms } from './terms'
+import { DIRECTIONS, MAP_SOURCES, mapCut, mapSources, sourceName } from './terms'
+import { StackBody } from '../kit/views/StackBody'
 
 const NO_CATS: Record<string, string> = {}
+/** The switch's picks past the single sets: every set the genes carry, and the settings' own pick. */
+const ALL = '__all'
+const PICKED = '__picked'
 /** The enrichment map's result body (nodes/views.ts): the enrichment plot's switches, then a map per
  *  facet. Plain render function (no hooks): MapView holds the chart's own. */
 export function enrichMapView(v: ViewContext): ReactNode {
@@ -33,10 +30,20 @@ export function enrichMapView(v: ViewContext): ReactNode {
   const ann = upstream.annotationMap ?? {}
   const cats = upstream.keggCategories ?? NO_CATS
   const sources = enrichSourcesPresent(ann, cats)
-  const saved = cfg.source ?? 'go'
-  const source = resolveEnrichSource(saved, sources) ?? saved
+  const drawn = mapSources(cfg, sources)
+  const source = drawn[0]
   const unmet = unmetRequirement('enrichMap', { ...cfg, source }, factsOf(upstream))
+  // the switch: each set alone, all the sets together, and the settings' pick of several
+  const together = MAP_SOURCES.filter((s) => sources.includes(s))
+  const isAll = drawn.length > 1 && drawn.length === together.length
+  const sourceValue = drawn.length === 1 ? source : isAll ? ALL : PICKED
+  const sourceOptions = [
+    ...sources,
+    ...(sourceValue === PICKED ? [PICKED] : []),
+    ...(together.length > 1 ? [ALL] : [])
+  ]
   const modules = cfg.modules ?? true
+  const style = cfg.style ?? 'sankey'
   const direction = cfg.direction ?? 'both'
   // the FDR cut as a switch: none, the presets, and the map's own where it's another
   const cut = mapCut(cfg)
@@ -61,12 +68,28 @@ export function enrichMapView(v: ViewContext): ReactNode {
           {quickOn(cfg, 'source') && sources.length > 1 && (
             <SwitchBar
               label="terms"
-              value={source}
-              options={sources}
+              value={sourceValue}
+              options={sourceOptions}
               optionLabel={(o) =>
-                (ENRICH_SOURCE_LABEL[o as EnrichSource] ?? o).replace(/\s*\(human\)$/, '')
+                o === ALL
+                  ? 'all'
+                  : o === PICKED
+                    ? drawn.map(sourceName).join(' + ')
+                    : sourceName(o as EnrichSource)
               }
-              onChange={(v) => patchConfig({ source: v })}
+              onChange={(v) =>
+                v === ALL
+                  ? patchConfig({ sources: together })
+                  : v !== PICKED && patchConfig({ source: v, sources: undefined })
+              }
+            />
+          )}
+          {quickOn(cfg, 'style') && (
+            <SwitchBar
+              label="layout"
+              value={style}
+              options={['sankey', 'circos']}
+              onChange={(v) => patchConfig({ style: v as EnrichMapConfig['style'] })}
             />
           )}
           {quickOn(cfg, 'termFdr') && (
@@ -88,7 +111,7 @@ export function enrichMapView(v: ViewContext): ReactNode {
               onChange={(v) => patchConfig({ direction: v as EnrichMapConfig['direction'] })}
             />
           )}
-          {quickOn(cfg, 'overlap') && (
+          {quickOn(cfg, 'overlap') && style === 'sankey' && (
             <SwitchBar
               label="overlap"
               value={cfg.overlap ?? 'stack'}
@@ -104,7 +127,7 @@ export function enrichMapView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>{body}</div>
+        <StackBody>{body}</StackBody>
       </div>
     </div>
   )
@@ -112,73 +135,67 @@ export function enrichMapView(v: ViewContext): ReactNode {
   const run = plotRun?.kind === 'enrich' ? plotRun : undefined
   return withBar(
     <FacetedPlot numeric={numeric} rows={{ of: upstream.cmp }} facetSel={facetSel}>
-      {(_facetRows, facetKey) => {
-        const all = run?.facets[facetKey]?.[`${method}|${source}`]
-        if (!all) return <Empty text="No enrichment for these terms here — re-run the plot." />
-        return (
-          <Built
-            name="enrichMap"
-            build={(): { input: MapInput } => {
-              const terms = mapTerms(all, cfg)
-              const lv = termLevelsOf(source as EnrichSource, ann, cats)
-              const mods = modules
-                ? termModules(
-                    [...all.up, ...all.down].map((t) => ({
-                      term: t.term,
-                      genes: t.geneIds ?? t.genes,
-                      pAdjust: t.pAdjust
-                    }))
-                  ).of
-                : undefined
-              const order = groupOrderOf(source as EnrichSource, ann, cats)
-              const rank = new Map(order.map((g, i) => [g, i]))
-              return {
-                input: {
-                  terms,
-                  levels: lv.levels,
-                  paths: lv.paths,
-                  modules: mods,
-                  ancestors: source === 'go' ? run?.goAncestors : undefined,
-                  topRank: (g) => rank.get(g) ?? order.length
-                }
-              }
-            }}
-            deps={[
-              all,
-              cfg.terms,
-              cfg.termFdr,
-              cfg.topTerms,
-              direction,
+      {(_facetRows, facetKey) => (
+        <Built
+          name="enrichMap"
+          build={(): { map: MapBuild | null } => ({
+            map: mapInput({
+              facet: run?.facets[facetKey],
+              method,
+              sources: drawn,
+              cfg,
               modules,
-              source,
               ann,
               cats,
-              run
-            ]}
-          >
-            {({ input }) =>
-              input.terms.length ? (
-                <MapView
-                  input={input}
-                  groupOrder={groupOrderOf(source as EnrichSource, ann, cats)}
-                  categorical={categoricalOf(cfg)}
-                  moduleCategorical={categoricalOf({ categorical: cfg.moduleCategorical })}
-                  displayMap={upstream.displayMap}
-                  fallback={cfg.overlap ?? 'stack'}
-                />
-              ) : (
-                <Empty
-                  text={
-                    cut.fdr != null
-                      ? `No terms significant at FDR < ${cut.fdr}.`
-                      : 'No enriched terms.'
-                  }
-                />
-              )
-            }
-          </Built>
-        )
-      }}
+              goAncestors: run?.goAncestors
+            })
+          })}
+          deps={[
+            run,
+            facetKey,
+            method,
+            drawn.join(),
+            cfg.terms,
+            cfg.termFdr,
+            cfg.topTerms,
+            direction,
+            modules,
+            ann,
+            cats
+          ]}
+        >
+          {({ map }) =>
+            !map ? (
+              <Empty text="No enrichment for these terms here — re-run the plot." />
+            ) : map.input.terms.length && style === 'circos' ? (
+              <ChordView
+                input={map.input}
+                groupOrder={map.groupOrder}
+                categorical={categoricalOf(cfg)}
+                moduleCategorical={categoricalOf({ categorical: cfg.moduleCategorical })}
+                displayMap={upstream.displayMap}
+              />
+            ) : map.input.terms.length ? (
+              <MapView
+                input={map.input}
+                groupOrder={map.groupOrder}
+                categorical={categoricalOf(cfg)}
+                moduleCategorical={categoricalOf({ categorical: cfg.moduleCategorical })}
+                displayMap={upstream.displayMap}
+                fallback={cfg.overlap ?? 'stack'}
+              />
+            ) : (
+              <Empty
+                text={
+                  cut.fdr != null
+                    ? `No terms significant at FDR < ${cut.fdr}.`
+                    : 'No enriched terms.'
+                }
+              />
+            )
+          }
+        </Built>
+      )}
     </FacetedPlot>
   )
 }

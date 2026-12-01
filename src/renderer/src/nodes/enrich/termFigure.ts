@@ -16,6 +16,7 @@ import {
   legendKeys,
   MARGIN_BOTTOM,
   margins,
+  minFigureHeight,
   minFigureWidth,
   moduleBars,
   moduleRoom,
@@ -381,6 +382,8 @@ export function termFigure(c: FigureContext) {
   const tickvals: number[] = []
   for (let k = -kmax; k <= kmax; k++) tickvals.push(k * step)
   const bound = kmax * step
+  /** The least room between two x tick labels, px. */
+  const TICK_GAP = 10
   const xTitle = style === 'bar' ? '−log p.adj' : gsea ? 'NES' : 'gene ratio'
   // The right margin: the dot style's key and colourbars, wide enough for the key's heading
   // ("lead genes" overran a fixed 66px) and its counts, as measured.
@@ -409,6 +412,14 @@ export function termFigure(c: FigureContext) {
     legend,
     marginR
   )
+  // The x ticks thinned to what the plot's width holds across (every 2nd, 3rd… step out from 0,
+  // still symmetric) — Plotly would otherwise turn crowded ticks upright, into the axis title.
+  const plotW = figW - margin.l - margin.r
+  const tickW =
+    Math.max(...tickvals.map((v) => measureText(fmtAbs(Math.abs(v)), TICK_FONT))) + TICK_GAP
+  let every = 1
+  if (plotW > 0) while (every < kmax && (2 * Math.floor(kmax / every) + 1) * tickW > plotW) every++
+  const xTicks = tickvals.filter((v) => Math.round(v / step) % every === 0)
   const lay: Record<string, unknown> = {
     ...frame(p, title),
     barmode: 'overlay',
@@ -429,8 +440,9 @@ export function termFigure(c: FigureContext) {
       zeroline: true,
       zerolinecolor: p.axis,
       range: [-bound * 1.04, bound * 1.04],
-      tickvals,
-      ticktext: tickvals.map((v) => fmtAbs(Math.abs(v))),
+      tickvals: xTicks,
+      ticktext: xTicks.map((v) => fmtAbs(Math.abs(v))),
+      tickangle: 0,
       showgrid: true
     },
     yaxis: {
@@ -479,7 +491,9 @@ export function termFigure(c: FigureContext) {
       order.map((t) => idsByTerm.get(t) ?? []),
       genesById
     ),
-    minWidth: minFigureWidth(marginR)
+    minWidth: minFigureWidth(marginR),
+    // the y range's rows (−0.6 … n − 0.4)
+    minHeight: minFigureHeight(margin, order.length)
   }
 }
 

@@ -35,6 +35,7 @@ import { styles } from '../kit/views/styles'
 import { DRFocusView } from './DRFocusView'
 import { DRView } from './DRView'
 import { ResponseCompareView } from './ResponseCompareView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** A rows array as a result (one per array, so a memo keyed on it holds across renders). */
 export const holders = new WeakMap<readonly object[], { rows: readonly object[] }>()
@@ -108,7 +109,7 @@ export function drView(v: ViewContext): ReactNode {
     return (
       <div style={styles.chart}>
         <div style={styles.stack}>
-          <div style={styles.stackBody}>
+          <StackBody>
             <GeneSwitch
               genes={pagerGenes(genes, present)}
               present={present}
@@ -162,7 +163,7 @@ export function drView(v: ViewContext): ReactNode {
                 </FacetedPlot>
               )}
             </GeneSwitch>
-          </div>
+          </StackBody>
         </div>
       </div>
     )
@@ -195,7 +196,7 @@ export function drView(v: ViewContext): ReactNode {
     return (
       <div style={styles.chart}>
         <div style={styles.stack}>
-          <div style={styles.stackBody}>
+          <StackBody>
             {/* One gene at a time — the pager steps through every gene, or just the selected
                       ones while any are selected. */}
             <GeneSwitch
@@ -258,7 +259,7 @@ export function drView(v: ViewContext): ReactNode {
                 </FacetedPlot>
               )}
             </GeneSwitch>
-          </div>
+          </StackBody>
         </div>
       </div>
     )
@@ -325,7 +326,7 @@ export function drView(v: ViewContext): ReactNode {
               {drView === 'detail' && scaleSwitch()}
             </SwitchStrip>
           )}
-        <div style={styles.stackBody}>
+        <StackBody>
           {drView === 'focus' ? (
             // One gene at a time — the pager steps through every gene, or just the selected
             // ones while any are selected (a hovered gene takes over while hovered), drawn for
@@ -466,7 +467,7 @@ export function drView(v: ViewContext): ReactNode {
               ))}
             </FacetedPlot>
           )}
-        </div>
+        </StackBody>
       </div>
     </div>
   )

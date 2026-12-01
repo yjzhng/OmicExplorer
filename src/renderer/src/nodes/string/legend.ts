@@ -1,22 +1,33 @@
-/** The STRING network's cluster legend and the layout carrying it, pure: one chip per module
- *  flowed into the rows that fit the tile's width (the overflow folded into a "+N more" chip), the
- *  hidden square axes, and the hover geometry completed with the legend's chips. StringView
- *  memoises it on the model, figure, theme, title and legend width. */
+/** The STRING network's cluster legend and the layout carrying it, pure: under the network, a
+ *  "modules" heading and one chip per module — in the enrichment plot's legend look (a ▌ in the
+ *  module's colour, its name in the text colour) — a row each (long runs of modules with no
+ *  pathway share rows), the hidden square axes, and the hover geometry completed with the legend's
+ *  chips. StringView memoises it on the model, figure, theme, title
+ *  and legend width. */
 import { fitText, flowChips, measureText } from '../../ui/plot/legendChips'
-import { axisBase, CATEGORICAL, PALETTES, PLOT_TEXT, plotBase } from '../../ui/app/theme'
-import type { ThemeMode } from '../../ui/app/useUiTheme'
 import {
-  CHIP,
-  hexA,
-  type HoverInfo,
-  LEG_FONT,
-  LEG_FS,
-  LEG_MAX_ROWS,
-  LEG_PAD,
-  LEG_ROW,
-  type LegChip,
-  MORE
-} from './chrome'
+  axisBase,
+  CATEGORICAL,
+  PALETTES,
+  PLOT_TEXT,
+  plotBase,
+  plotFontCss
+} from '../../ui/app/theme'
+import type { ThemeMode } from '../../ui/app/useUiTheme'
+import { CHIP_GAP, HEAD_GAP, LEGEND_FADE, legendRow } from '../kit/views/legendLook'
+import { CHIP, hexA, type HoverInfo, type LegChip } from './chrome'
+
+/** The legend's gap under the network, px; and the network's least size (its square), px — a tile
+ *  smaller than the network and its legend scrolls (StringView minSize). */
+const LEGEND_GAP = 8
+/** A module with no pathway: its label is its number alone (stringModel.ts). Runs of more than
+ *  COMPACT_RUN of them in a row share rows; any other module has a row of its own. */
+const BARE = /^module \d+$/
+const COMPACT_RUN = 4
+export const NET_MIN = 160
+/** The figure's margins left and right of the network (the legend runs under both). */
+const MARGIN_L = 6
+const MARGIN_R = 60
 import type { NetworkFigure, StringNetModel } from './figure'
 
 /** The legend and layout for `model`'s figure `graph`, flowed into `legendBudget` px. */
@@ -29,112 +40,118 @@ export function legendFigure(
 ) {
   const p = PALETTES[mode]
   const { territoryGroups } = model
-  // Cluster legend (bottom, left-aligned): one chip per module — its colour ■ and ORA pathway
-  // label — flowed into rows that fit the plot's width (legendBudget), at most LEG_MAX_ROWS of
-  // them: a label longer than a row is shortened (the full one on hover), and modules past the
-  // last row fold into a "+N more" chip (listing them on hover). Each slot is sized for the BOLD
-  // text, so bolding one on hover never moves another. A chip is clickable: it selects its
+  const fs = PLOT_TEXT.legend
+  const row = legendRow()
+  const boldFont = `bold ${fs}px ${plotFontCss()}`
+  const headFont = `${fs}px ${plotFontCss()}`
+  const HEAD = 'modules'
+  // the heading's column, the chips right of it
+  const indent = Math.ceil(measureText(HEAD, headFont)) + HEAD_GAP
+  const room = Math.max(CHIP_GAP, legendBudget - indent)
+  // Cluster legend (under the network, left-aligned): a row per module — its colour ▌ and ORA
+  // pathway label, as long as the row allows (shortened past it, the full one on hover) — but a
+  // long run of modules with no pathway (a bare "module 7") flowed side by side, several to a
+  // row; the figure grows, and the tile scrolls, to hold them all. Each slot is sized for the
+  // BOLD text, so bolding one on hover never moves another. A chip is clickable: it selects its
   // module's genes (onAnnotationClick), as a volcano legend click selects its group's.
-  const allChips: LegChip[] = territoryGroups.map((grp, ci) => ({
+  const chips: LegChip[] = territoryGroups.map((grp, ci) => ({
     ci,
     color: CATEGORICAL[ci % CATEGORICAL.length],
-    label: fitText(grp.label, legendBudget - 20, LEG_FONT)
+    label: fitText(grp.label, room - measureText('▌ ', headFont), headFont),
+    boldLabel: fitText(grp.label, room - measureText('▌ ', boldFont), boldFont)
   }))
-  // "… n modules" while folded clusters are active (moreActiveText).
-  const moreActive = (n: number): string => `… ${n} module${n === 1 ? '' : 's'}`
-  // A chip's slot, for its bold text — "+N more"'s for the wider of its two texts, so the swap
-  // never moves a chip beside it.
-  const slot = (c: LegChip): number =>
-    Math.ceil(
-      c.ci < 0
-        ? Math.max(measureText(c.label, LEG_FONT), measureText(moreActive(c.n ?? 0), LEG_FONT))
-        : measureText(`■ ${c.label}`, LEG_FONT)
-    ) + LEG_PAD
-  const flowOf = (cs: LegChip[]) =>
-    flowChips(
-      cs.map((c, k) => ({ c: String(k), width: slot(c) })),
-      legendBudget
-    )
-  let chips = allChips
-  let flow = flowOf(chips)
-  if (flow.lines > LEG_MAX_ROWS) {
-    // Keep the chips that fit the rows, then drop from the end until "+N more" fits too.
-    let keep = flow.at.filter((a) => a.line < LEG_MAX_ROWS).length
-    for (; keep >= 0; keep--) {
-      const more: LegChip = {
-        ci: -1,
-        color: p.textMuted,
-        label: `+${allChips.length - keep} more`,
-        n: allChips.length - keep
-      }
-      const f = flowOf([...allChips.slice(0, keep), more])
-      if (f.lines <= LEG_MAX_ROWS) {
-        chips = [...allChips.slice(0, keep), more]
-        flow = f
-        break
-      }
+  const bare = (k: number): boolean => BARE.test(territoryGroups[chips[k].ci].label)
+  const flow = { at: [] as { c: string; x: number; line: number }[], lines: 0 }
+  for (let k = 0; k < chips.length;) {
+    let end = k
+    while (end < chips.length && bare(end)) end++
+    if (end - k > COMPACT_RUN) {
+      // a long bare run: side by side
+      const run = flowChips(
+        chips.slice(k, end).map((c, i) => ({
+          c: String(k + i),
+          width: Math.ceil(measureText(`▌ ${c.boldLabel}`, boldFont)) + CHIP_GAP
+        })),
+        room,
+        CHIP_GAP
+      )
+      for (const a of run.at) flow.at.push({ ...a, line: flow.lines + a.line })
+      flow.lines += run.lines
+      k = end
+    } else {
+      // a row of its own (a short bare run's modules each one too)
+      const stop = Math.max(end, k + 1)
+      for (; k < stop; k++) flow.at.push({ c: String(k), x: 0, line: flow.lines++ })
     }
   }
-  const rest = allChips.slice(chips.filter((c) => c.ci >= 0).length)
+  // as the enrichment plot's module chips: the ▌ in the module's colour, the name in the text's;
+  // active → bold, another active → both faint
   const chipText = (c: LegChip, active: boolean, anyActive: boolean): string => {
-    const col = anyActive && !active ? hexA(c.color, 0.3) : c.color
-    if (c.ci < 0) return `<span style="color:${col}">${c.label}</span>`
-    return `<span style="color:${col}">■ ${active ? `<b>${c.label}</b>` : c.label}</span>`
+    const off = anyActive && !active
+    const n = active ? `<b>${c.boldLabel}</b>` : c.label
+    return (
+      `<span style="color:${off ? hexA(c.color, LEGEND_FADE) : c.color}">▌</span>` +
+      `<span style="color:${off ? hexA(p.text, LEGEND_FADE) : p.text}"> ${n}</span>`
+    )
   }
+  // under the network, from the figure's left edge (PlotlyChart's container-left alignment)
+  const place = (x: number, line: number): Record<string, unknown> => ({
+    showarrow: false,
+    xref: 'paper',
+    yref: 'paper',
+    x: 0,
+    y: 0,
+    xanchor: 'left',
+    font: { color: p.text, size: fs },
+    __oeAlignContainerLeft: true,
+    xshift: x,
+    yanchor: 'top',
+    yshift: -LEGEND_GAP - line * row
+  })
   const clusterLegend = flow.at.map(({ c, x, line }) => {
     const chip = chips[Number(c)]
-    const full = chip.ci >= 0 ? territoryGroups[chip.ci].label : ''
+    const full = territoryGroups[chip.ci].label
     return {
-      x: 0,
-      xref: 'paper',
-      xanchor: 'left',
-      xshift: x,
-      y: 0,
-      yref: 'paper',
-      yanchor: 'top',
-      yshift: -6 - line * LEG_ROW,
-      showarrow: false,
+      ...place(indent + x, line),
       text: chipText(chip, false, false),
-      font: { size: LEG_FS },
       // the full label when shortened
-      ...(chip.ci >= 0 && full !== chip.label ? { hovertext: full } : {}),
-      // a module chip: click to select its genes; "+N more": click to list the folded ones
-      name: chip.ci >= 0 ? `${CHIP}${chip.ci}` : MORE,
+      ...(full !== chip.label ? { hovertext: full } : {}),
+      // click to select its genes
+      name: `${CHIP}${chip.ci}`,
       captureevents: true
     }
   })
-  // The folded clusters, for the "+N more" list: each with its full label, and the chip's
-  // annotation index (where the list opens under).
-  const more = {
-    at: chips.findIndex((c) => c.ci < 0),
-    items: rest.map((c) => ({ ...c, label: territoryGroups[c.ci].label }))
-  }
   const heading = title ?? ''
+  const top = heading ? 30 : 10
+  const bottom = flow.lines ? LEGEND_GAP + flow.lines * row + 6 : 10
   const hidden = { ...axisBase(p), visible: false, showgrid: false, zeroline: false }
   const lay: Record<string, unknown> = {
     ...plotBase(p),
     showlegend: false,
     title: heading ? { text: heading, font: { size: PLOT_TEXT.heading } } : undefined,
-    margin: {
-      l: 6,
-      r: 60,
-      t: heading ? 30 : 10,
-      b: flow.lines ? 12 + flow.lines * LEG_ROW : 10
-    },
-    xaxis: hidden,
-    yaxis: { ...hidden, scaleanchor: 'x', scaleratio: 1 },
+    margin: { l: MARGIN_L, r: MARGIN_R, t: top, b: bottom },
+    // one scale both ways; where the area is the wrong shape for it, the axis with room to spare
+    // gives up area (its domain) rather than drawing blank range — StringView reads what the
+    // network took and shrinks the figure to it
+    xaxis: { ...hidden, constrain: 'domain' },
+    yaxis: { ...hidden, scaleanchor: 'x', scaleratio: 1, constrain: 'domain' },
     // A node answers the cursor only on (or just off) its own marker: Plotly's default reach
     // (20px) let the nearest node take the hover — and the click — anywhere in a cluster, so its
     // hull (hovered as a whole) rarely could.
     hoverdistance: 2,
-    annotations: clusterLegend
+    // the heading last: annotation i is chips[i] (the hover re-texts them by index)
+    annotations: flow.lines
+      ? [...clusterLegend, { ...place(0, 0), text: HEAD, font: { color: p.textMuted, size: fs } }]
+      : clusterLegend
   }
   const hover: HoverInfo = {
     ...graph.hoverBase,
     chips,
-    chipText,
-    restCis: rest.map((c) => c.ci),
-    moreActiveText: (n: number) => `<span style="color:${p.text}"><b>${moreActive(n)}</b></span>`
+    chipText
   }
-  return { layout: lay, hover, more }
+  // the least the figure is drawn at: the network's square and the margins round it
+  const minSize = { w: NET_MIN + MARGIN_L + MARGIN_R, h: NET_MIN + top + bottom }
+  // the margins round the network: over it (a title), under it (the legend), either side
+  const frame = { top, bottom, side: MARGIN_L + MARGIN_R }
+  return { layout: lay, hover, minSize, frame }
 }

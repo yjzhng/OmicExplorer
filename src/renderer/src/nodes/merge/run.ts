@@ -1,39 +1,43 @@
 /** Merge's run: pool every upstream Clean data into one dataset. */
-import { isStep } from '../../graph/types'
-import { stepTitle } from '../../graph/registry'
+import type { MergeConfig } from '../../graph/types'
 import { engine } from '../../engine/client'
 import type { StepRunContext } from '../runContext'
+import { mergeConditionError, mergeInputs, mergeModeOf } from './inputs'
+import { DEFAULT_MERGE_CONDITION } from './spec'
 
 export async function run(ctx: StepRunContext): Promise<void> {
-  const { id, state, get, set, setStatus } = ctx
+  const { id, node, state, get, set, setStatus } = ctx
+  const cfg = node.data.config as MergeConfig
   // Pool every upstream Clean data (or Merge — it emits the same result kind) into one
   // dataset, so downstream tiles see the datasets as a single experiment. Genes are matched
-  // across inputs by uniqID; samples sharing a condition pool as replicates.
-  const ins = state.upstreamIds(id).flatMap((u) => {
-    const r = state.results[u]
-    return r?.kind === 'standardize' ? [{ id: u, std: r.std }] : []
-  })
+  // across inputs by uniqID.
+  const ins = mergeInputs(cfg, state.upstreamIds(id), state.nodes, state.results).filter(
+    (x) => x.std
+  )
   if (ins.length === 0) {
     setStatus('error', 'Connect and run two or more Clean data tiles upstream.')
     return
   }
-  // Each sample's source, by its input's name (two alike told apart by their step ids) — what
-  // a Clean data below can fill its batches from.
-  const titles = ins.map((x) => {
-    const n = state.nodes.find((m) => m.id === x.id)
-    return n && isStep(n) ? stepTitle(n) : x.id
-  })
-  const names = titles.map((t, i) =>
-    titles.indexOf(t) !== titles.lastIndexOf(t) ? `${t} · ${ins[i].id}` : t
-  )
+  // compile: each input's samples take its value of the named condition; pool: pooled as
+  // replicates (the inputs still recorded as `sources`, for an older project's batches)
+  const compile = mergeModeOf(cfg) === 'compile'
+  const condition = compile ? (cfg.condition ?? DEFAULT_MERGE_CONDITION).trim() : undefined
+  if (compile) {
+    const err = mergeConditionError(condition!, ins)
+    if (err) {
+      setStatus('error', err)
+      return
+    }
+  }
   setStatus('running')
-  // pooled in the worker (a single input passes straight through)
+  // pooled in the worker (a single input pooled passes straight through)
   const std =
-    ins.length === 1
-      ? ins[0].std
+    ins.length === 1 && !condition
+      ? ins[0].std!
       : await engine.combine(
-          ins.map((x) => x.std),
-          names
+          ins.map((x) => x.std!),
+          ins.map((x) => x.value),
+          condition
         )
   if (get().nodes.find((n) => n.id === id)?.data.status !== 'running') return // cancelled
   set((s) => ({ results: { ...s.results, [id]: { kind: 'standardize', std } } }))

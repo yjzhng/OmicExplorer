@@ -10,7 +10,15 @@ import { CATEGORICAL, PALETTES, PLOT_TEXT, plotBase, plotFontCss } from '../../u
 import { useUiTheme } from '../../ui/app/useUiTheme'
 import { emptyLayout, hexA, moduleColorStart } from '../enrich/chrome'
 import { groupIndexer } from '../enrich/groupOrder'
-import { buildMap, type MapInput, type MapLink, type MapNode } from './layout'
+import {
+  buildMap,
+  type MapInput,
+  type MapLink,
+  type MapNode,
+  moduleNodeId,
+  moduleRanks,
+  termName
+} from './layout'
 import { layoutMap, type OverlapFallback } from './layoutGeometry'
 
 /** The figure's inset, px, and the map's node width, gap and least slot (a label's line). */
@@ -21,12 +29,19 @@ const MIN_SLOT = PLOT_TEXT.tick + 3
 /** A label's gap from its node, and the most the right-hand labels may take of the figure. */
 const LABEL_GAP = 5
 const RIGHT_MAX_SHARE = 0.4
+/** Room over the columns for their headings (the term sets' names), px. */
+const TITLE_H = PLOT_TEXT.tick + 10
+/** The most terms a module's hover lists, where the map draws several sets. */
+const MEMBERS_MAX = 12
 /** How strong a ribbon is: faint, so ribbons laid over each other build up where genes overlap. */
 const RIBBON_ALPHA = 0.28
 /** Points along each of a ribbon's curved edges. */
 const CURVE_STEPS = 24
 /** Where a ribbon's strands meet into one band, as a share of its run from the end they're at. */
 const FAN = 0.3
+
+const pct = (part: number, whole: number): string =>
+  whole ? `${Math.round((100 * part) / whole)}%` : '—'
 
 const NODE_PREFIX = 'map:node:'
 const LINK_PREFIX = 'map:link:'
@@ -78,30 +93,37 @@ export function MapView({
     // more it holds — "glycolytic process +3"
     const nameOf = (n: MapNode): string => {
       const m = n.kind === 'module' ? moduleParts(n.label) : null
-      return m ? `${m.rep} +${m.size - 1}` : n.label
+      return m ? `${termName(m.rep)} +${m.size - 1}` : n.label
     }
     const labelOf = (n: MapNode): string => `${nameOf(n)} (${n.genes.length})`
     // the right-most column's labels sit in the right margin; the rest beside their nodes, over the
     // ribbons, cut to the gap to the next column
     const last = graph.columns - 1
     const rightMax = Math.floor(W * RIGHT_MAX_SHARE)
-    const rightW = Math.min(
-      rightMax,
-      Math.ceil(
-        Math.max(
-          0,
-          ...[...graph.nodes.values()]
-            .filter((n) => n.col === last)
-            .map((n) => measureText(labelOf(n), font))
+    // every column (its nodes and labels) an equal share of the width — the last's labels get no
+    // more room than the others'
+    const slot = graph.columns > 1 ? (W - 2 * PAD) / graph.columns : 0
+    const rightW = slot
+      ? Math.max(0, Math.floor(slot - NODE_W))
+      : Math.min(
+          rightMax,
+          Math.ceil(
+            Math.max(
+              0,
+              ...[...graph.nodes.values()]
+                .filter((n) => n.col === last)
+                .map((n) => measureText(labelOf(n), font))
+            )
+          ) +
+            LABEL_GAP +
+            4
         )
-      ) +
-        LABEL_GAP +
-        4
-    )
     const plotW = Math.max(NODE_W * graph.columns * 3, W - 2 * PAD - rightW)
+    // each column headed: its level, terms, modules — or its term set's name
+    const titleH = graph.titles ? TITLE_H : 0
     const geo = layoutMap(graph, {
       width: plotW,
-      height: H - 2 * PAD,
+      height: H - 2 * PAD - titleH,
       nodeW: NODE_W,
       gap: GAP,
       minSlot: MIN_SLOT,
@@ -119,10 +141,10 @@ export function MapView({
     const topColor = new Map(tops.map((c, i) => [c, categorical[gi(c, i) % categorical.length]]))
     const modPal = moduleCategorical ?? categorical
     const modStart = moduleColorStart(modPal, categorical, groupOrder.length)
-    const mods = [...graph.nodes.values()]
-      .filter((n) => n.kind === 'module')
-      .sort((a, b) => a.y0 - b.y0)
-    const modColor = new Map(mods.map((m, i) => [m.id, modPal[(modStart + i) % modPal.length]]))
+    // (in the circos's order too: layout.ts moduleRanks)
+    const modColor = new Map(
+      moduleRanks(input).map((m, i) => [moduleNodeId(m), modPal[(modStart + i) % modPal.length]])
+    )
     const colorOf = (n: MapNode): string =>
       (n.kind === 'module' ? modColor.get(n.id) : n.top ? topColor.get(n.top) : undefined) ??
       p.textMuted
@@ -238,7 +260,16 @@ export function MapView({
           tooltip(
             {
               title: `${nameOf(s)} → ${nameOf(t)}`,
-              values: [['shared genes', l.genes.length]]
+              values: [
+                ['shared genes', l.genes.length],
+                // across sets: how much of each term the other covers
+                ...(s.term?.source && t.term?.source
+                  ? ([
+                      [`of ${s.top} term`, pct(l.genes.length, s.genes.length)],
+                      [`of ${t.top} term`, pct(l.genes.length, t.genes.length)]
+                    ] as [string, string][])
+                  : [])
+              ]
             },
             p.textMuted
           ) + `<br>${names(l.genes)}`,
@@ -249,6 +280,23 @@ export function MapView({
       })
     }
     const annotations: Record<string, unknown>[] = []
+    graph.titles?.forEach((title, c) => {
+      if (!title) return
+      const at = [...graph.nodes.values()].find((n) => n.col === c)
+      if (!at) return
+      annotations.push({
+        text: `<b>${title}</b>`,
+        x: at.x,
+        y: 1,
+        xref: 'x',
+        yref: 'paper',
+        xanchor: 'left',
+        yanchor: 'bottom',
+        yshift: 4,
+        showarrow: false,
+        font: { size: PLOT_TEXT.tick, color: p.text }
+      })
+    })
     for (const n of graph.nodes.values()) {
       const id = NODE_PREFIX + n.id
       genesOf.set(id, n.genes)
@@ -258,9 +306,14 @@ export function MapView({
       const t = n.term
       const values: [string, string | number][] = [['genes', n.genes.length]]
       if (t) {
+        if (t.source) values.push(['term set', t.category ?? t.source])
         values.push(['p.adj', t.pAdjust.toExponential(2)])
         if (t.direction !== 'both') values.push(['direction', t.direction])
       }
+      // several sets: a module lists its terms, each with its set — how the sets' terms group
+      const members = [...(n.members ?? [])].sort((a, b) => a.pAdjust - b.pAdjust)
+      for (const m of members.slice(0, MEMBERS_MAX)) values.push([m.category ?? '', m.term])
+      if (members.length > MEMBERS_MAX) values.push(['', `+${members.length - MEMBERS_MAX} more`])
       data.push({
         type: 'scatter',
         mode: 'lines',
@@ -305,25 +358,14 @@ export function MapView({
     const layout: Record<string, unknown> = {
       ...plotBase(p),
       showlegend: false,
-      margin: { l: PAD, r: PAD + rightW, t: PAD, b: PAD },
+      margin: { l: PAD, r: PAD + rightW, t: PAD + titleH, b: PAD },
       xaxis: { visible: false, range: [0, plotW], fixedrange: true },
       yaxis: { visible: false, range: [geo.height, 0], fixedrange: true },
       annotations,
       hovermode: 'closest'
     }
-    return { data, layout, genesOf, membersOf, mapHeight: Math.ceil(geo.height) + 2 * PAD }
-  }, [
-    graph,
-    W,
-    H,
-    mode,
-    groupOrder,
-    categorical,
-    moduleCategorical,
-    input.levels,
-    displayMap,
-    fallback
-  ])
+    return { data, layout, genesOf, membersOf, mapHeight: Math.ceil(geo.height) + 2 * PAD + titleH }
+  }, [graph, W, H, mode, groupOrder, categorical, moduleCategorical, input, displayMap, fallback])
 
   const pinIdsOf = useCallback((id: string) => genesOf.get(id) ?? null, [genesOf])
   const memberIdsOf = useCallback((id: string) => membersOf.get(id) ?? null, [membersOf])

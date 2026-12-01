@@ -57,14 +57,18 @@ export interface StandardizeConfig {
   normalizeSpread?: boolean
   /** batch correction on/off (absent = off) */
   batchEnabled?: boolean
-  /** the batches, as filled and edited here: each a name and its samples (by sampleLabel), and —
-   *  filled — the value it was filled from. A sample in none isn't corrected. */
+  /** the conditions whose combined values are the batches (cmpd × cell: one batch per pairing) —
+   *  still conditions downstream */
+  batchBy?: ConditionKey[]
+  /** An older project's batches, as filled and edited here: each a name and its samples (by
+   *  sampleLabel), and — filled — the value it was filled from. A sample in none isn't corrected.
+   *  Absent now: `batchFrom`'s values are the batches. */
   batches?: Array<{ name: string; samples: string[]; value?: string }>
-  /** what the batches were filled from: a condition (which then stops being one — it's the batch),
-   *  or 'source' — the Merge inputs the samples came from (StandardizeResult.sources) */
+  /** the condition that is the batch (which then stops being one downstream); 'source' — an older
+   *  project's: the Merge inputs the samples came from (StandardizeResult.sources) */
   batchFrom?: ConditionKey | 'source'
-  /** a sample moved between batches (or a batch added / removed) by hand since the fill: the
-   *  batches are then these lists. Else they're worked out from `batchFrom` on each run, so they
+  /** an older project's: a sample moved between batches (or a batch added / removed) by hand since
+   *  the fill: the batches are then these lists. Else they're worked out from `batchFrom` on each run, so they
    *  follow the data above (BatchSpec.live). */
   batchEdited?: boolean
   /** imputation on/off (absent = off) */
@@ -116,10 +120,26 @@ export function cleanupRuleOfConfig(c: StandardizeConfig): CleanupRule | undefin
   )
 }
 
+/** The conditions whose combined values are the batches (the way they're set now): `batchBy` —
+ *  or a lone `batchFrom` with no batch lists (set so before several could be picked). Undefined for
+ *  an older project's batch lists (hand-set, or from the Merge inputs). */
+export function batchByOf(c: StandardizeConfig): ConditionKey[] | undefined {
+  if (c.batchBy) return c.batchBy
+  if (c.batchFrom && c.batchFrom !== 'source' && !c.batchEdited && !c.batches?.length)
+    return [c.batchFrom]
+  if (!c.batchFrom && !c.batches?.length) return []
+  return undefined
+}
+
 /** The batches a Clean data step corrects for, as the engine takes them (batch.ts BatchSpec) — none
  *  while it's off or fewer than two batches hold samples. */
 export function batchSpecOf(c: StandardizeConfig): import('../../engine').BatchSpec | undefined {
   if (!c.batchEnabled) return undefined
+  // A condition picked as the batch (the way it's set now): its values are the batches, worked
+  // out from the data on each run.
+  const by = batchByOf(c)
+  if (by) return by.length ? { of: {}, by } : undefined
+  // An older project's: batches filled and kept here (renamed, or moved by hand).
   const used = (c.batches ?? []).filter((b) => b.samples.length > 0)
   if (used.length < 2) return undefined
   const of: Record<string, string> = {}

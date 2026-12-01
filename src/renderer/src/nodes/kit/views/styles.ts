@@ -13,7 +13,9 @@ export const styles: Record<string, CSSProperties> = {
     fontWeight: 600,
     cursor: 'pointer'
   },
-  // A SwitchBar (or other in-plot control) stacked above the chart, which fills the rest.
+  // A SwitchBar (or other in-plot control) stacked above the chart, which fills the rest
+  // (StackBody). Where the chart needs more room than the tile has (its minimum size), it scrolls
+  // under the switches — they never scroll away.
   stack: { height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0 },
   stackBody: { flex: 1, minHeight: 0 },
   loadInfo: {

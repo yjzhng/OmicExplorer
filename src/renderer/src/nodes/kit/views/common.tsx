@@ -39,8 +39,11 @@ export interface PivotSource<T> {
  *  model view: the spline has none. */
 export const DETECTOR_NO_PARAMS =
   'The detector (spline) has no EC50 or plateaus — switch the model to descriptor.'
-export function Empty({ text }: { text: string }): ReactNode {
-  return <div style={styles.empty}>{text}</div>
+/** Every plot's message in place of the plot (nothing to draw, a value missing, a setting to
+ *  change): muted, centred in the plot's area. The text as `text`, or as children where it has
+ *  markup in it. */
+export function Empty({ text, children }: { text?: ReactNode; children?: ReactNode }): ReactNode {
+  return <div style={styles.empty}>{text ?? children}</div>
 }
 /** A plot that hasn't run (or whose run failed): why, and a button to run just this plot. */
 export function PlotNotRun({

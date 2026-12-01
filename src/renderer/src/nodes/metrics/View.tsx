@@ -29,6 +29,7 @@ import { type ViewContext } from '../kit/views/context'
 import { pagerGenes } from '../kit/views/helpers'
 import { styles } from '../kit/views/styles'
 import { type AcrossBars, MetricBarsView } from './MetricBarsView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** One-axis curves' bars: one per context the Curve fit ran in — each comparison at each level of
  *  the other conditions (cell, time, …), the tabs the other plots switch between — in the facets'
@@ -144,7 +145,7 @@ export function metricsView(v: ViewContext): ReactNode {
   return (
     <div style={styles.chart}>
       <div style={styles.stack}>
-        <div style={styles.stackBody}>
+        <StackBody>
           <GeneSwitch
             genes={pagerGenes(genes, present)}
             present={present}
@@ -203,7 +204,7 @@ export function metricsView(v: ViewContext): ReactNode {
               )
             }
           </GeneSwitch>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

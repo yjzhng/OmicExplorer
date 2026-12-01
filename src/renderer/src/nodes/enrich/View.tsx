@@ -23,6 +23,7 @@ import { resultEnrichSources } from './spec'
 import { EnrichView } from './EnrichView'
 import { FDR_PRESETS } from './termCut'
 import { groupOrderOf } from './groupOrder'
+import { StackBody } from '../kit/views/StackBody'
 
 export const NO_CATS: Record<string, string> = {}
 
@@ -146,7 +147,7 @@ export function enrichView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>{body}</div>
+        <StackBody>{body}</StackBody>
       </div>
     </div>
   )

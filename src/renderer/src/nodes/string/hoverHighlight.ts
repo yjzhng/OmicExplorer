@@ -14,13 +14,10 @@ import {
   NODE_INSET
 } from './chrome'
 
-/** Mount the highlight on `el` for the network `h`; returns the unmount. `moreOpenRef` says
- *  whether the "+N more" list is open; `legendRefresh` is set to the legend's re-text. */
+/** Mount the highlight on `el` for the network `h`; returns the unmount. */
 export function mountHoverHighlight(
   el: PlotlyGraphDiv,
-  h: HoverInfo,
-  moreOpenRef: { readonly current: boolean },
-  legendRefresh: { current: (() => void) | null }
+  h: HoverInfo
 ): (unmounting?: boolean) => void {
   const P = Plotly as unknown as {
     restyle: (el: PlotlyGraphDiv, u: Record<string, unknown>, idx?: number[]) => Promise<unknown>
@@ -135,12 +132,7 @@ export function mountHoverHighlight(
           : null
     const u: Record<string, unknown> = {}
     h.chips.forEach((c, k) => {
-      // "+N more", list closed, folding active clusters → "… n modules", highlighted
-      const nOn =
-        c.ci < 0 && !moreOpenRef.current ? h.restCis.filter((ci) => set?.has(ci)).length : 0
-      u[`annotations[${k}].text`] = nOn
-        ? h.moreActiveText(nOn)
-        : h.chipText(c, set?.has(c.ci) ?? false, !!set)
+      u[`annotations[${k}].text`] = h.chipText(c, set?.has(c.ci) ?? false, !!set)
     })
     relayout(u)
   }
@@ -255,11 +247,6 @@ export function mountHoverHighlight(
   }
   trimEdges()
   applyFocus()
-  // the re-text the "+N more" list calls as it opens or closes
-  legendRefresh.current = () => {
-    last = ' '
-    applyFocus()
-  }
   const unsub = useSelection.subscribe(applyFocus)
   // Re-trim the edges to the node radius whenever the axis scale changes — zoom/pan (relayout)
   // or a tile resize (Plotly.Plots.resize doesn't re-run this mount, so observe directly).
@@ -309,7 +296,6 @@ export function mountHoverHighlight(
   ev.on('plotly_unhover', onUnhover)
   ev.on('plotly_relayout', onRelayout as (...a: unknown[]) => void)
   return (unmounting?: boolean) => {
-    legendRefresh.current = null
     unsub()
     // before a redraw, the highlight goes; a chart going away has nothing to restyle
     if (!unmounting) clear()

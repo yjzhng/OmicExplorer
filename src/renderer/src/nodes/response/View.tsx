@@ -30,6 +30,7 @@ import { type ViewContext } from '../kit/views/context'
 import { pagerGenes } from '../kit/views/helpers'
 import { styles } from '../kit/views/styles'
 import { ResponseSurfaceView } from './ResponseSurfaceView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The value range the genes' surfaces span in a facet (their level means), padded — the curve-fit
  *  Response plot's global scale: every gene's, or only the selected ones' while any are selected
@@ -179,7 +180,7 @@ export function responseView(v: ViewContext): ReactNode {
   return (
     <div style={styles.chart}>
       <div style={styles.stack}>
-        <div style={styles.stackBody}>
+        <StackBody>
           {/* One gene at a time — every gene, or the selected ones while any are selected. */}
           <GeneSwitch
             genes={pagerGenes(genes, present)}
@@ -272,7 +273,7 @@ export function responseView(v: ViewContext): ReactNode {
               </FacetedPlot>
             )}
           </GeneSwitch>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

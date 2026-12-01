@@ -1,5 +1,5 @@
 /**
- * The enrichment plots' settings: Enrichment, Enrichment map, Set comparison and the STRING
+ * The enrichment plots' settings: Enrichment, Enrichment map, Venn & UpSet plot and the STRING
  * network.
  */
 import type { EnrichSource } from '../../engine'
@@ -51,6 +51,12 @@ export interface EnrichConfig extends FcPaletteConfig {
 export interface EnrichMapConfig {
   method: 'ora' | 'gsea'
   source: EnrichSource
+  /** several term sets in one map, each its own band of levels and terms, all flowing into the one
+   *  modules column — where they meet; unset or one = `source` alone */
+  sources?: EnrichSource[]
+  /** the terms as columns of flows (Sankey; unset), or round a circle with a chord for every pair
+   *  sharing genes (circos) — every pair of sets meeting directly */
+  style?: 'sankey' | 'circos'
   /** an older map's choice of terms: 'significant' = every one below FDR 0.05 (up to 200 each
    *  way). Read while `termFdr` is unset; the FDR switch replaces it. */
   terms?: 'top' | 'significant'
@@ -75,7 +81,7 @@ export interface EnrichMapConfig {
   quick?: QuickAccess
 }
 
-/** Set comparison: sets of genes — measured per sample or condition group (Clean data), or
+/** Venn & UpSet plot: sets of genes — measured per sample or condition group (Clean data), or
  *  significant per facet (a Compare / Curve fit) — or of a Compare's enriched terms, with any saved
  *  gene sets, drawn as an UpSet or an area-proportional Venn (two or three sets). */
 export interface SetCompareConfig {

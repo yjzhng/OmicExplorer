@@ -8,6 +8,7 @@ import { Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
 import { QcTile } from './QcTile'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The qc result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -74,7 +75,7 @@ export function qcView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>
+        <StackBody>
           <QcTile
             condTitle={condTitle}
             categorical={categoricalOf(cfg)}
@@ -93,7 +94,7 @@ export function qcView(v: ViewContext): ReactNode {
             fit={metric === 'proteins' && cfg.yScale === 'range'}
             sampleOrder={sampleOrderOf(cfg)}
           />
-        </div>
+        </StackBody>
       </div>
     </div>
   )

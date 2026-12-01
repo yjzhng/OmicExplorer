@@ -13,8 +13,8 @@ export const runCovers = (cfg: SetCompareConfig, r: NodeResult | undefined): boo
 
 export const setCompareSpec = defineSpec<'setCompare'>({
   kind: 'setCompare',
-  label: 'Set comparison',
-  subtitle: 'Overlaps: UpSet or Venn',
+  label: 'Venn & UpSet plot',
+  subtitle: 'Overlaps between sets',
   category: 'plotting',
   input: { accepts: ['quantity', 'comparison', 'curves'] },
   output: null,

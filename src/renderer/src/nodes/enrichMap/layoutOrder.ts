@@ -2,7 +2,14 @@
  *  search over every column's node order and every edge's gene order, scored on ribbons crossing,
  *  ribbons split and ribbons running steep (optimiseOrder) — plus the ordered least-squares fit
  *  (isotonic) that places nodes while keeping them in order. buildMap runs both. */
-import { type MapGraph, type MapInput, type MapLink, type MapNode, termNodeId } from './layout'
+import {
+  type MapGraph,
+  type MapInput,
+  type MapLink,
+  type MapNode,
+  termKey,
+  termNodeId
+} from './layout'
 import { edgeGroups, type End, endsOf, inversions, orderGroups } from './layoutEdges'
 
 // ── order ─────────────────────────────────────────────────────────────────────────────────────
@@ -28,7 +35,7 @@ const ROUNDS = 3
  *  of what they connect to, a few sweeps each way (the barycentre method). */
 export function seedOrder(g: MapGraph, input: MapInput): void {
   const { nodes, links, columns } = g
-  const sig = new Map(input.terms.map((t, i) => [termNodeId(t.term), i]))
+  const sig = new Map(input.terms.map((t, i) => [termNodeId(termKey(t)), i]))
   const cols: MapNode[][] = Array.from({ length: columns }, () => [])
   for (const n of nodes.values()) cols[n.col].push(n)
   const rank = input.topRank ?? (() => 0)

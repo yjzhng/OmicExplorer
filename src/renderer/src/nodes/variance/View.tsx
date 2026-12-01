@@ -39,6 +39,7 @@ import { InteractionSurface } from './InteractionSurface'
 import { InteractionView } from './InteractionView'
 import { VarianceView } from './VarianceView'
 import { plotCached } from '../../ui/plot/plotCache'
+import { StackBody } from '../kit/views/StackBody'
 
 const NO_SHARES: GeneShares[] = []
 /** factor 2's one level with no factor 2 (the rest averaged) */
@@ -119,7 +120,7 @@ export function varianceView(v: ViewContext): ReactNode {
       <div style={styles.chart}>
         <div style={styles.stack}>
           {view !== 'focus' && viewSwitch && <SwitchStrip>{viewSwitch}</SwitchStrip>}
-          <div style={styles.stackBody}>
+          <StackBody>
             {view === 'focus' ? (
               <GeneSwitch
                 genes={pagerGenes(genes, present)}
@@ -157,7 +158,7 @@ export function varianceView(v: ViewContext): ReactNode {
                 )}
               </FacetedPlot>
             )}
-          </div>
+          </StackBody>
         </div>
       </div>
     )
@@ -182,7 +183,7 @@ export function varianceView(v: ViewContext): ReactNode {
   return (
     <div style={styles.chart}>
       <div style={styles.stack}>
-        <div style={styles.stackBody}>
+        <StackBody>
           <GeneSwitch
             genes={pagerGenes(genes, present)}
             present={present}
@@ -320,7 +321,7 @@ export function varianceView(v: ViewContext): ReactNode {
               </FacetedPlot>
             )}
           </GeneSwitch>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

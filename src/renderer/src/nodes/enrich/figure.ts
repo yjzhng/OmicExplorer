@@ -97,7 +97,8 @@ function figureContext(input: EnrichFigureInput) {
     boldTicks: undefined,
     genesById: null as Map<string, string[]> | null,
     memberIds: null as Map<string, string[]> | null,
-    minWidth: 0
+    minWidth: 0,
+    minHeight: 0
   }
   return {
     ...input,

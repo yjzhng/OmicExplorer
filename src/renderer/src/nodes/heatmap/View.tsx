@@ -19,6 +19,7 @@ import { styles } from '../kit/views/styles'
 import { FcHeatmapTile } from './FcHeatmapTile'
 import { HeatmapTile } from './HeatmapTile'
 import { fcHeatmapRunKey, fcHeatmapRunOpts } from './runKey'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The fold-change heatmap's linkage and leaf-order choices, as switch-bar options. */
 export const HEATMAP_LINKAGE_KEYS = Object.keys(HEATMAP_LINKAGES)
@@ -145,7 +146,7 @@ export function heatmapView(v: ViewContext): ReactNode {
               )}
             </div>
           )}
-          <div style={styles.stackBody}>
+          <StackBody>
             <FcHeatmapTile
               rows={heatRows}
               unsigned={fcRows === 'factors'}
@@ -176,7 +177,7 @@ export function heatmapView(v: ViewContext): ReactNode {
               condBar={fcCondBar}
               numeric={numeric}
             />
-          </div>
+          </StackBody>
         </div>
       </div>
     )
@@ -207,7 +208,7 @@ export function heatmapView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>
+        <StackBody>
           <HeatmapTile
             key={cfg.orient ?? 'auto'}
             std={presentStd(upstream.std, scale)}
@@ -224,7 +225,7 @@ export function heatmapView(v: ViewContext): ReactNode {
               plotRun?.kind === 'heatmap' && plotRun.std?.scale === scale ? plotRun.std : undefined
             }
           />
-        </div>
+        </StackBody>
       </div>
     </div>
   )

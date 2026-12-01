@@ -61,7 +61,7 @@ import { decodeValue, encodeValue } from './columns/wire'
 export type EngineRequest =
   | { id: number; op: 'standardize'; payload: StandardizeInput }
   | { id: number; op: 'reclean'; payload: RecleanInput }
-  | { id: number; op: 'combine'; payload: { stds: StandardizeResult[]; names?: string[] } }
+  | { id: number; op: 'combine'; payload: { stds: StandardizeResult[]; names?: string[]; condition?: string } }
   | {
       id: number
       op: 'subset'
@@ -151,7 +151,7 @@ const OPS: { [O in ComputeRequest['op']]: (payload: PayloadOf<O>, id: number) =>
   standardize: (p) => standardize(p),
   reclean: (p) => recleanStandardized(p),
   // a Merge's pooling and a Subset's filter: whole tables, so off the UI thread
-  combine: (p) => combineStandardize(p.stds, p.names),
+  combine: (p) => combineStandardize(p.stds, p.names, p.condition),
   subset: (p) => subsetStandardize(p.std, p.keep, { reps: p.reps, drop: p.drop }),
   clusterRowGroups: ({ flat, m, k }) => {
     // rows arrive as one flat (transferred) buffer; each row a view onto it

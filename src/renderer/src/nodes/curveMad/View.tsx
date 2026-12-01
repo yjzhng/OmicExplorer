@@ -21,6 +21,7 @@ import { Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
 import { CurveMadView } from './CurveMadView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** curvesReplicated over a Compare's curves, read off their nested columns (only the fields it
  *  looks at) — no row built. Cached per result. */
@@ -95,7 +96,7 @@ export function curveMadView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>
+        <StackBody>
           <FacetedPlot numeric={numeric} rows={{ of: upstream.cmp }} facetSel={facetSel}>
             {(rows) => (
               <CurveMadView
@@ -124,7 +125,7 @@ export function curveMadView(v: ViewContext): ReactNode {
               />
             )}
           </FacetedPlot>
-        </div>
+        </StackBody>
       </div>
     </div>
   )

@@ -16,6 +16,7 @@ import { Empty } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
 import { StringView } from './StringView'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The string result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -85,7 +86,7 @@ export function stringView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>{body}</div>
+        <StackBody>{body}</StackBody>
       </div>
     </div>
   )

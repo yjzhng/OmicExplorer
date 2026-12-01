@@ -185,6 +185,31 @@ describe('merge semantics', () => {
     expect(n.rows.map((x) => x.rep)).toEqual([null, 2])
   })
 
+  it('tags each input with its value of the named condition — repeats stay apart', () => {
+    const r = (uniqID: string, cmpd: string, rep: number): StandardRow =>
+      ({ uniqID, cmpd, rep, value: 1 }) as unknown as StandardRow
+    const s = (cmpd: string, rep: number) => ({ cmpd, rep })
+    const a = std([r('P1', 'x', 1), r('P1', 'x', 2)], {
+      samples: [s('x', 1), s('x', 2)] as StandardizeResult['samples']
+    })
+    const b = std([r('P1', 'x', 1), r('P2', 'x', 2)], {
+      samples: [s('x', 1), s('x', 2)] as StandardizeResult['samples']
+    })
+    const m = combineStandardize([a, b], ['run 1', 'run 2'], 'dataset')
+    expect(m.rows.map((x) => `${x.extra?.dataset} r${x.rep}`)).toEqual([
+      'run 1 r1',
+      'run 1 r2',
+      'run 2 r1',
+      'run 2 r2'
+    ])
+    expect(m.samples!.map((x) => x.extra?.dataset)).toEqual(['run 1', 'run 1', 'run 2', 'run 2'])
+    expect(m.activeConditions).toContain(customCond('dataset'))
+    // the condition replaces the sources record
+    expect(m.sources).toBeUndefined()
+    // even one input carries it
+    expect(combineStandardize([a], ['run 1'], 'dataset').rows[0].extra?.dataset).toBe('run 1')
+  })
+
   it('leaves inputs whose samples are already distinct untouched', () => {
     const a = std([row('P1', 'A1', 1)], { activeConditions: ['cmpd'], compounds: ['x'] })
     const b = std([{ ...row('P1', 'B1', 2), rep: 2 } as StandardRow])

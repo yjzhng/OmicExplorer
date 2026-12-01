@@ -190,8 +190,11 @@ export const engine = {
   reclean: (input: RecleanInput): Promise<StandardizeResult> =>
     call<StandardizeResult>('reclean', input),
   /** A Merge's pooling (combineStandardize) — the inputs go as their tables. */
-  combine: (stds: StandardizeResult[], names?: string[]): Promise<StandardizeResult> =>
-    call<StandardizeResult>('combine', { stds, names }),
+  combine: (
+    stds: StandardizeResult[],
+    names?: string[],
+    condition?: string
+  ): Promise<StandardizeResult> => call<StandardizeResult>('combine', { stds, names, condition }),
   /** A Subset's filter (subsetStandardize). */
   subset: (
     std: StandardizeResult,

@@ -9,6 +9,7 @@ import { Empty, PlotNotRun } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
 import { CorrTile } from './CorrTile'
+import { StackBody } from '../kit/views/StackBody'
 
 /** The corr result body (nodes/views.ts). Plain render function: it runs inside
  *  PanelBody, so it must not call hooks — derive what needs a hook in usePlotContext. */
@@ -67,7 +68,7 @@ export function corrView(v: ViewContext): ReactNode {
             />
           )}
         </div>
-        <div style={styles.stackBody}>{tile}</div>
+        <StackBody>{tile}</StackBody>
       </div>
     </div>
   )

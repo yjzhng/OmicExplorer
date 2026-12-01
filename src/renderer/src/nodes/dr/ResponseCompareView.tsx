@@ -15,6 +15,7 @@ import { PlotlyChart } from '../../ui/plot/PlotlyChart'
 import { fmtQuantity, plainTicks, rangeOf } from '../../ui/plot/quantityAxis'
 import { axisBase, CATEGORICAL, PALETTES, PLOT_TEXT, plotBase, withAlpha } from '../../ui/app/theme'
 import { useUiTheme } from '../../ui/app/useUiTheme'
+import { Empty } from '../kit/views/common'
 
 const DEFAULT_LOOK = drLook({})
 
@@ -369,31 +370,11 @@ export function ResponseCompareView({
 
   if (!series)
     return (
-      <Center>
+      <Empty>
         This gene has no {condLabel(axis)} values in the contrast — match the contrast on{' '}
         {condLabel(axis)}.
-      </Center>
+      </Empty>
     )
 
   return <PlotlyChart controls="zoom" data={data} layout={layout} />
-}
-
-/** Centered empty-state message. */
-function Center({ children }: { children: ReactNode }): ReactNode {
-  return (
-    <div
-      style={{
-        height: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-        textAlign: 'center',
-        fontSize: 12,
-        color: 'var(--text-muted)'
-      }}
-    >
-      {children}
-    </div>
-  )
 }

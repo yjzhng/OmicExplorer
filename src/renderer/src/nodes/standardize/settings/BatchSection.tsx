@@ -1,32 +1,32 @@
-/** Clean data's Batch correction section: the batches its samples were measured in, filled from a
- *  condition or the Merge inputs and then edited by hand, and what the last run corrected. */
-import { useCallback, useMemo } from 'react'
+/** Clean data's Batch correction section: which conditions make up the batch, and what the last
+ *  run corrected. */
+import { useMemo } from 'react'
 import {
   type ConditionKey,
   condLabel,
-  isCustomCond,
+  condValue,
   sampleIndex,
-  sampleLabel,
-  sampleName,
   type StandardizeResult
 } from '../../../engine'
 import type { SampleConds } from '../../../engine/types'
 import { wiredKindOf } from '../../../graph/registry'
 import { useGraph } from '../../../graph/store'
-import type { StandardizeConfig } from '../../../graph/config/standardize'
-import { isStep } from '../../../graph/types'
+import { batchByOf, type StandardizeConfig } from '../../../graph/config/standardize'
 import { StatusNote } from '../../../ui/controls/StatusNote'
 import { OnOffSwitch } from '../../../ui/controls/ToggleSwitch'
 import { ValueMultiSelect } from '../../../ui/controls/ValueMultiSelect'
-import { EffectLabelInput, Field, Section, Select } from '../../kit/settings/controls'
+import { Field, Section } from '../../kit/settings/controls'
 import { styles } from '../../kit/settings/styles'
 import { batchSourceConds } from '../model'
 
-/** Clean data's batch correction: the batches its samples were measured in, filled in one go from
- *  a condition (a TMT plex column) or from the Merge inputs above — then any sample moved by hand.
- *  Each batch's shift is removed with every condition protected, and a Compare below blocks on
- *  the batches (engine batch.ts). Defined here, explicitly: nested batches (plexes within merged
- *  datasets) are corrected step by step — each dataset's plexes first, then the merged datasets. */
+/** Clean data's batch correction: one or more conditions are picked (a TMT plex, a Merge's
+ *  dataset, cmpd × cell) — their combined values are the batches, worked out from the data on each
+ *  run. Each batch's shift is removed with every other condition protected, and a Compare below blocks on the
+ *  batches (engine batch.ts). Nested batches (plexes within merged datasets) are corrected step
+ *  by step — each dataset's plexes first, then the merged datasets.
+ *
+ *  Batches set by hand, or from the Merge inputs (an older project's), still run as they were
+ *  until conditions are picked. */
 export function BatchSection({
   id,
   config,
@@ -37,8 +37,8 @@ export function BatchSection({
   std: StandardizeResult | null
 }) {
   const update = useGraph((s) => s.updateConfig)
-  // The samples to sort into batches: the table this step is given when it reads Clean data (a
-  // Merge, a Subset of one) — else, off Load data, its own last run's.
+  // The samples whose conditions are offered: the table this step is given when it reads Clean
+  // data (a Merge, a Subset of one) — else, off Load data, its own last run's.
   const upStd = useGraph((s) => {
     const up = s.upstreamId(id)
     const r = up && wiredKindOf(s, up) === 'standardize' ? s.results[up] : undefined
@@ -53,98 +53,48 @@ export function BatchSection({
     () => (input ? (input.samples ?? sampleIndex(input).reps) : []),
     [input]
   ) as SampleConds[]
-  const labels = useMemo(() => [...new Set(samples.map((m) => sampleLabel(m)))], [samples])
-  // A batch's samples are saved by their key (sampleLabel); shown by their name (" · ").
-  const nameOfLabel = useMemo(() => {
-    const names = new Map(samples.map((m) => [sampleLabel(m), sampleName(m)]))
-    return (l: string): string => names.get(l) ?? l
-  }, [samples])
-  const sources = input?.sources
-  // Fed straight by a Merge whose result doesn't say where its samples came from: it ran before
-  // Merge recorded that — a re-run of it does.
-  const fedByMerge = useGraph((s) => {
-    const up = s.upstreamId(id)
-    const n = up ? s.nodes.find((x) => x.id === up) : undefined
-    return !!n && isStep(n) && n.data.kind === 'merge'
-  })
-  const mergeUnrecorded = fedByMerge && !sources
-  const fromConds = useMemo(() => batchSourceConds(samples), [samples])
-  // The batches a condition's values, or the Merge inputs, make: one per value, every sample placed.
-  const groupsFrom = useCallback(
-    (from: string): Array<{ name: string; samples: string[]; value: string }> => {
-      const groups = new Map<string, string[]>()
-      for (const m of samples) {
-        const l = sampleLabel(m)
-        const v =
-          from === 'source'
-            ? (sources?.[l] ?? '')
-            : String(
-                (isCustomCond(from as ConditionKey)
-                  ? m.extra?.[from.slice(1)]
-                  : m[from as 'cell']) ?? ''
-              )
-        if (!v) continue
-        const g = groups.get(v) ?? []
-        if (!g.includes(l)) g.push(l)
-        groups.set(v, g)
-      }
-      return [...groups].map(([value, ls]) => ({ name: value, samples: ls, value }))
-    },
-    [samples, sources]
-  )
-  // Filled and not moved by hand since: the batches follow the data as it is now (and are worked
-  // out the same way on each run — batchSpecOf's live), each value keeping the name given here.
-  const liveFrom = config.batchEdited ? undefined : config.batchFrom
-  const batches = useMemo(() => {
-    if (!liveFrom) return config.batches ?? []
-    const names = new Map((config.batches ?? []).map((b) => [b.value, b.name]))
-    return groupsFrom(liveFrom).map((g) => ({ ...g, name: names.get(g.value) ?? g.name }))
-  }, [liveFrom, config.batches, groupsFrom])
-  const batchOf = useMemo(() => {
-    const m = new Map<string, number>()
-    batches.forEach((b, i) => b.samples.forEach((l) => m.set(l, i)))
+  // the conditions that can make up the batch: those with two or more values
+  const conds = useMemo(() => batchSourceConds(samples), [samples])
+  // the conditions picked (undefined: an older project's batch lists, still run as they were)
+  const by = batchByOf(config)
+  const legacy = !by
+  // each condition's number of values, shown beside it in the picker
+  const valueCount = useMemo(() => {
+    const m = new Map<ConditionKey, number>()
+    for (const c of conds)
+      m.set(
+        c,
+        new Set(samples.map((x) => condValue(x as never, c)).filter((v) => v != null && v !== ''))
+          .size
+      )
     return m
-  }, [batches])
-  // `edited`: a sample moved, or a batch added or removed, by hand — the batches are these lists
-  // from then on (a rename keeps them following the data).
-  const set = (
-    next: Array<{ name: string; samples: string[]; value?: string }>,
-    edited = !!config.batchEdited
-  ): void => update(id, { batches: next, batchFrom: config.batchFrom, batchEdited: edited })
-  // Fill from a condition's values, or the Merge inputs: one batch per value, every sample placed.
-  const fill = (from: string): void => {
-    if (!from) return
-    update(id, {
-      batches: groupsFrom(from),
-      batchFrom: from as StandardizeConfig['batchFrom'],
-      batchEdited: false
-    })
-  }
-  // Batch `to`'s samples set to `next` — a sample ticked here leaves any other batch (one each).
-  const assign = (to: number, next: string[]): void => {
-    const now = new Set(next)
-    set(
-      batches.map((b, i) =>
-        i === to ? { ...b, samples: next } : { ...b, samples: b.samples.filter((l) => !now.has(l)) }
-      ),
-      true
-    )
-  }
-  const used = batches.filter((b) => b.samples.length > 0).length
+  }, [conds, samples])
+  // the conditions the correction keeps: those with values to tell apart, not picked
+  const kept = useMemo(() => conds.filter((c) => !by?.includes(c)), [conds, by])
+  // the batches they make: each combination of values and its sample count
+  const batches = useMemo(() => {
+    if (!by?.length) return []
+    const n = new Map<string, number>()
+    for (const m of samples) {
+      const vs = by.map((c) => condValue(m as never, c)).filter((v) => v != null && v !== '')
+      if (vs.length) {
+        const k = vs.join(' · ')
+        n.set(k, (n.get(k) ?? 0) + 1)
+      }
+    }
+    return [...n]
+  }, [by, samples])
   const summary = std?.batchCorrection
   return (
     <Section
       title="Batch correction"
       info={
         <>
-          Remove differences between the batches samples were measured in (merged datasets, TMT
-          plexes) while keeping every condition&apos;s effect. Fill the batches from a condition or
-          the Merge inputs, then move any sample by hand. A Compare below also tests within batches.
+          Remove the shift between batches (merged datasets, TMT plexes) while keeping every other
+          condition&apos;s effect. A Compare below also tests within batches.
           <br />
           <br />
-          Batches have to share a condition (a common control) to be told apart from it. For plexes
-          within merged datasets, correct each dataset&apos;s plexes first, then the merged datasets
-          in a Clean data after the Merge.
+          Batches have to share a condition (a common control) to be told apart from it.
         </>
       }
       action={
@@ -159,106 +109,71 @@ export function BatchSection({
         (!input ? (
           <div style={styles.hint}>
             {fedByClean
-              ? 'Run the step this one reads from to list its samples.'
-              : 'Run this step once to list its samples.'}
+              ? 'Run the step this one reads from to list its conditions.'
+              : 'Run this step once to list its conditions.'}
           </div>
         ) : (
           <>
-            <Field label="Fill from">
-              <Select
-                value=""
-                placeholder={
-                  config.batchFrom === 'source'
-                    ? 'Merge inputs'
-                    : config.batchFrom
-                      ? condLabel(config.batchFrom)
-                      : 'Choose…'
+            <Field label="batch" info="The conditions whose values, combined, are the batches.">
+              {/* members: exactly the ticked conditions — every one ticked is every one, not the
+                  filter's "all" (which reads as none) */}
+              <ValueMultiSelect
+                members
+                values={conds}
+                selected={by ?? []}
+                labelOf={(c) => condLabel(c as ConditionKey)}
+                countOf={(c) => valueCount.get(c as ConditionKey)}
+                noun="condition"
+                onChange={(next) =>
+                  update(id, {
+                    batchBy: next as ConditionKey[],
+                    batchFrom: undefined,
+                    batches: undefined,
+                    batchEdited: undefined
+                  })
                 }
-                onChange={fill}
-                options={[
-                  ...(sources ? [{ value: 'source', label: 'Merge inputs' }] : []),
-                  ...fromConds.map((c) => ({ value: c, label: condLabel(c) }))
-                ]}
               />
             </Field>
-            {mergeUnrecorded && (
+            {legacy && (
               <div style={styles.hint}>
-                Re-run the Merge above to fill the batches from its inputs.
+                {config.batchFrom === 'source'
+                  ? 'Batches from the Merge inputs (an older project) — pick conditions to replace them.'
+                  : 'Batches set by hand (an older project) — pick conditions to replace them.'}
               </div>
             )}
-            {config.batchFrom && config.batchFrom !== 'source' && (
-              <div style={styles.hint}>
-                {condLabel(config.batchFrom)} is the batch now, not a condition downstream.
-              </div>
+            {batches.length > 0 && (
+              <div style={styles.hint}>{batches.map(([v, k]) => `${v} (${k})`).join(' · ')}</div>
             )}
-            {/* Each batch: its name, then its samples (one batch each — ticking a sample here
-                            moves it from the batch it's in, which the list notes). */}
-            <Field label="Batches">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%' }}>
-                {batches.map((b, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <EffectLabelInput
-                      value={b.name}
-                      title="This batch's name"
-                      style={{ flex: '0 0 96px', width: 96 }}
-                      onCommit={(v) =>
-                        v && set(batches.map((x, k) => (k === i ? { ...x, name: v } : x)))
-                      }
-                    />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <ValueMultiSelect
-                        members
-                        values={labels}
-                        selected={b.samples}
-                        labelOf={nameOfLabel}
-                        noun="sample"
-                        noteOf={(l) => {
-                          const k = batchOf.get(l)
-                          return k != null && k !== i ? `in ${batches[k].name}` : undefined
-                        }}
-                        onChange={(next) => assign(i, next)}
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      style={styles.iconBtnSm}
-                      title="Remove this batch (its samples go uncorrected)"
-                      onClick={() =>
-                        set(
-                          batches.filter((_, k) => k !== i),
-                          true
-                        )
-                      }
-                    >
-                      ×
-                    </button>
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  style={{ ...styles.resetBtn, alignSelf: 'flex-start', padding: 0 }}
-                  onClick={() =>
-                    set([...batches, { name: `Batch ${batches.length + 1}`, samples: [] }], true)
-                  }
-                >
-                  + batch
-                </button>
-              </div>
-            </Field>
-            {used < 2 ? (
-              <StatusNote kind="info">Put samples in at least two batches to correct.</StatusNote>
-            ) : (
-              summary && (
-                <StatusNote
-                  kind={summary.skipped ? 'warn' : 'ok'}
-                  style={summary.skipped ? undefined : styles.doneNote}
-                >
-                  {`Corrected ${summary.genes.toLocaleString()} genes across ${summary.batches} batches`}
-                  {summary.skipped
-                    ? ` · ${summary.skipped.toLocaleString()} left as they were (their measured samples don't share a condition across batches)`
-                    : ''}
+            {/* what the correction takes out and what it keeps — every condition picked leaves
+                nothing kept: each gene's groups all brought to one level */}
+            {by?.length ? (
+              kept.length ? (
+                <StatusNote kind="info">
+                  Removes the differences between {by.map(condLabel).join(' × ')}; keeps{' '}
+                  {kept.map(condLabel).join(', ')}.
+                </StatusNote>
+              ) : (
+                <StatusNote kind="warn">
+                  Every condition is selected: the differences between all of them are removed,
+                  leaving no condition&apos;s effect.
                 </StatusNote>
               )
+            ) : null}
+            {!legacy && !conds.length && (
+              <StatusNote kind="info">
+                No condition has two or more values to make the batches.
+              </StatusNote>
+            )}
+            {summary && (by?.length || legacy) && (
+              <StatusNote
+                kind={summary.skipped ? 'warn' : 'ok'}
+                style={summary.skipped ? undefined : styles.doneNote}
+              >
+                {`Corrected ${summary.genes.toLocaleString()} genes across ${summary.batches} batches`}
+                {summary.skipped
+                  ? ` · ${summary.skipped.toLocaleString()} left as they were (their measured samples don't share a condition across batches)`
+                  : ''}
+              </StatusNote>
             )}
           </>
         ))}

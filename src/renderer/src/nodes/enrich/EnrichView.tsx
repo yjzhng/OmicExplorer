@@ -119,9 +119,37 @@ export function EnrichView({
   // bar) — and so no group filter either.
   const legendOff = useContext(PlotAxesContext)?.legend === false
 
-  const { data, layout, labels, labelColor, boldTicks, genesById, memberIds, minWidth } = useMemo(
-    () =>
-      enrichFigure({
+  const { data, layout, labels, labelColor, boldTicks, genesById, memberIds, minWidth, minHeight } =
+    useMemo(
+      () =>
+        enrichFigure({
+          enrich,
+          style,
+          title,
+          mode,
+          legendBudget,
+          heightBudget,
+          figW,
+          onlyCats,
+          onlyMods,
+          legendOff,
+          measure,
+          comparison,
+          upColor,
+          downColor,
+          noneColor,
+          groupIndex,
+          inGroupOrder,
+          categorical,
+          byCategory,
+          catRank,
+          modules,
+          moduleCategorical,
+          groupOrder,
+          top,
+          onePerModule
+        }),
+      [
         enrich,
         style,
         title,
@@ -147,44 +175,18 @@ export function EnrichView({
         groupOrder,
         top,
         onePerModule
-      }),
-    [
-      enrich,
-      style,
-      title,
-      mode,
-      legendBudget,
-      heightBudget,
-      figW,
-      onlyCats,
-      onlyMods,
-      legendOff,
-      measure,
-      comparison,
-      upColor,
-      downColor,
-      noneColor,
-      groupIndex,
-      inGroupOrder,
-      categorical,
-      byCategory,
-      catRank,
-      modules,
-      moduleCategorical,
-      groupOrder,
-      top,
-      onePerModule
-    ]
-  )
+      ]
+    )
 
   const pinIdsOf = useCallback((id: string) => genesById?.get(id) ?? null, [genesById])
   const memberIdsOf = useCallback((id: string) => memberIds?.get(id) ?? null, [memberIds])
 
   return (
     // Measured (for the legend's wrap width) and otherwise invisible — the chart fills it as before.
-    // Never narrower than the labels' and the plot's minimums: a narrower tile scrolls sideways
-    // (its body already does) rather than squeezing the plot to nothing.
-    <div ref={boxRef} style={{ width: '100%', height: '100%', minWidth }}>
+    // Never narrower than the labels' and the plot's minimums, nor shorter than its rows at a
+    // label's line each: a smaller tile scrolls (its body already does) rather than squeezing the
+    // plot to nothing or the labels over one another.
+    <div ref={boxRef} style={{ width: '100%', height: '100%', minWidth, minHeight }}>
       <PlotlyChart
         data={data}
         layout={layout}

@@ -14,6 +14,7 @@ import { Empty, PlotNotRun } from '../kit/views/common'
 import { type ViewContext } from '../kit/views/context'
 import { styles } from '../kit/views/styles'
 import { ClusterTile } from './ClusterTile'
+import { StackBody } from '../kit/views/StackBody'
 
 /** What the cluster tile's `plot` choice reads as on screen (the stored values are terse). */
 export const PLOT_LABEL: Record<NonNullable<ClusterConfig['plot']>, string> = {
@@ -130,7 +131,7 @@ export function pcaView(v: ViewContext): ReactNode {
           {/* PCA computation parameters (scaling, missing, normalize, features, transform,
                   replicates) live in the tile's settings dialog (gear), not inline. */}
         </div>
-        <div style={styles.stackBody}>{body}</div>
+        <StackBody>{body}</StackBody>
       </div>
     </div>
   )

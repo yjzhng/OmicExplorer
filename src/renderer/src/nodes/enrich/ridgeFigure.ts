@@ -13,6 +13,7 @@ import {
   labelTextBudget,
   legendKeys,
   margins,
+  minFigureHeight,
   minFigureWidth,
   moduleBars,
   moduleRoom,
@@ -261,6 +262,8 @@ export function ridgeFigure(c: FigureContext) {
     ]) + room,
     legend
   )
+  // up to the highest ridge, with the top row's label clear of the edge
+  const yTop = Math.max((rows.length - 1) * step + 0.6, ridgeTop + 0.15)
   const lay: Record<string, unknown> = {
     ...frame(p, title),
     margin,
@@ -283,8 +286,7 @@ export function ridgeFigure(c: FigureContext) {
     yaxis: termAxis(p, {
       tickvals: rows.map((_, r) => r * step),
       ticktext: rows.map((_, i) => tickLabel(i, false, false)),
-      // up to the highest ridge, with the top row's label clear of the edge
-      range: [-0.6, Math.max((rows.length - 1) * step + 0.6, ridgeTop + 0.15)],
+      range: [-0.6, yTop],
       standoff: room
     }),
     shapes: modules
@@ -328,7 +330,9 @@ export function ridgeFigure(c: FigureContext) {
     boldTicks,
     genesById,
     memberIds,
-    minWidth: minFigureWidth(PLAIN_RIGHT)
+    minWidth: minFigureWidth(PLAIN_RIGHT),
+    // the y range in rows (a row `step` apart)
+    minHeight: minFigureHeight(margin, (yTop + 0.6) / step)
   }
 }
 

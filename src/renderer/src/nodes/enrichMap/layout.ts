@@ -13,6 +13,7 @@
  *  - A node's parents are reduced to its nearest: a term inside an enriched GO ancestor flows from
  *    that ancestor, not again from the aspect above it. */
 import { optimiseOrder, seedOrder } from './layoutOrder'
+import { buildSourceColumns, MODULES_TITLE } from './layoutSources'
 
 export interface MapTermIn {
   term: string
@@ -22,6 +23,9 @@ export interface MapTermIn {
   direction: 'up' | 'down' | 'both'
   /** its top-level group (the colour) */
   category?: string
+  /** the term set it's from, where the map draws several (a column each): its identity is kept
+   *  apart per set (KEGG's and Reactome's "Apoptosis" are two nodes); unset = the map's one set */
+  source?: string
 }
 
 export interface MapInput {
@@ -37,6 +41,9 @@ export interface MapInput {
   ancestors?: Readonly<Record<string, readonly string[]>>
   /** a top-level group's place in the source's fixed order (groupOrder.ts) */
   topRank?: (group: string) => number
+  /** several term sets: a column of terms per set and one of the modules (`modules` keyed by
+   *  termKey), ribbons between neighbouring columns (layoutSources.ts) — levels and paths unread */
+  sourceColumns?: readonly { source: string; name: string }[]
 }
 
 export type MapNodeKind = 'level' | 'module' | 'term'
@@ -48,6 +55,8 @@ export interface MapNode {
   level?: number
   /** the term behind a term node */
   term?: MapTermIn
+  /** a module's terms, where the map draws several sets (its column has no ribbons from them) */
+  members?: MapTermIn[]
   /** the top-level group it's coloured by (a module: none — its own colour) */
   top?: string
   /** its genes */
@@ -86,14 +95,36 @@ export interface MapGraph {
   nodes: Map<string, MapNode>
   links: MapLink[]
   columns: number
+  /** a heading over each column: its level's name, "terms", "modules" — or the term sets' names,
+   *  where the map draws several ('' leaves a column unheaded) */
+  titles?: string[]
 }
 
+const SEP = '\u0001'
 const levelId = (i: number, name: string): string => `L${i}:${name}`
 export const moduleNodeId = (m: string): string => `M:${m}`
 export const termNodeId = (t: string): string => `T:${t}`
+/** A term's identity in the map: its name, kept apart per set where the map draws several. */
+export const termKey = (t: { term: string; source?: string }): string =>
+  t.source ? `${t.source}${SEP}${t.term}` : t.term
+/** A term's name from its key (a module is named after one: "key (n)"). */
+export const termName = (key: string): string => key.slice(key.lastIndexOf(SEP) + 1)
+
+/** The drawn terms' modules in colour order — by their best term's p.adj (ties by name) — so a
+ *  module has one colour whichever way the map is drawn (sankey or circos), not one that follows
+ *  where the layout happens to put it. */
+export function moduleRanks(input: Pick<MapInput, 'terms' | 'modules'>): string[] {
+  const best = new Map<string, number>()
+  for (const t of input.terms) {
+    const m = input.modules?.get(termKey(t))
+    if (m !== undefined) best.set(m, Math.min(best.get(m) ?? Infinity, t.pAdjust))
+  }
+  return [...best.keys()].sort((a, b) => best.get(a)! - best.get(b)! || a.localeCompare(b))
+}
 
 /** The map's nodes and ribbons, columns and order — no geometry yet. */
 export function buildMap(input: MapInput): MapGraph {
+  if (input.sourceColumns) return buildSourceColumns(input, input.sourceColumns)
   const nodes = new Map<string, MapNode>()
   const geneSets = new Map<string, Set<string>>()
   const node = (
@@ -264,8 +295,17 @@ export function buildMap(input: MapInput): MapGraph {
   const at = new Map(used.map((c, i) => [c, i]))
   for (const n of nodes.values()) n.col = at.get(n.col)!
   const columns = used.length
+  // headed as the several sets' map is: a level's column by the level's name, every terms' column
+  // (GO's nested terms take several) "terms", then "modules"
+  const titles = new Array<string>(columns).fill('')
+  for (let c = 0; c < columns; c++) {
+    const n = [...nodes.values()].find((x) => x.col === c)
+    if (n?.kind === 'level') titles[c] = input.levels[n.level ?? 0] ?? ''
+    else if (n?.kind === 'module') titles[c] = MODULES_TITLE
+    else if (n?.kind === 'term') titles[c] = 'terms'
+  }
 
-  const g: MapGraph = { nodes, links, columns }
+  const g: MapGraph = { nodes, links, columns, titles }
   seedOrder(g, input)
   optimiseOrder(g)
   return g

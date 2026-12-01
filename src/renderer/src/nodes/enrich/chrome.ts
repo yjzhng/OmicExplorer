@@ -8,27 +8,28 @@ import { moduleParts } from '../../engine'
 import { fitText, flowChips, measureText } from '../../ui/plot/legendChips'
 import { AXIS_LINE_WIDTH } from '../../ui/plot/plotAxes'
 import { axisBase, type Palette, PLOT_TEXT, plotBase, plotFontCss } from '../../ui/app/theme'
+import {
+  CHIP_GAP,
+  CHIP_MAX,
+  HEAD_GAP,
+  LEGEND_FADE,
+  LEGEND_INSET,
+  legendRow
+} from '../kit/views/legendLook'
+
+export { LEGEND_INSET }
 
 /** Prefix of a clickable legend chip's annotation name (the rest is its group). */
 export const CHIP = 'oe-cat:'
 
-/** The category legend's geometry: the gap between chips; the plot's top margin holds `TOP` of air
- *  under the tile's switch bars, then the legend's lines, then `GAP` down to the plot area (clear of
- *  the top row's dots, which draw past it — up to half the largest dot, 12px). No modebar to clear:
- *  it's hidden on this plot. */
-const CHIP_GAP = 14
-/** The longest a chip's name runs, px, before it's cut with "…" (a gene module is named after a term,
- *  and a long one took a legend line to itself); the full name stays in the term's hover. */
-const CHIP_MAX = 240
+/** The category legend's geometry (its chips' look: kit/views/legendLook.ts): the plot's top margin
+ *  holds `TOP` of air under the tile's switch bars, then the legend's lines, then `GAP` down to the
+ *  plot area (clear of the top row's dots, which draw past it — up to half the largest dot, 12px).
+ *  No modebar to clear: it's hidden on this plot. */
 const LEGEND_TOP = 8
 const LEGEND_GAP = 14
 /** The air between the legend's categories and its modules. */
 const SECTION_GAP = 8
-/** One legend line's height, px. */
-const legendRow = (): number => PLOT_TEXT.legend + 4
-/** The figure's width less the room the legend leaves: the 20px it starts in from the left edge
- *  (labels.ts CONTAINER_PAD) and a little clear of the right. */
-export const LEGEND_INSET = 28
 /** Beyond the widest term label (with its square): the tick labels' gap from the axis and a little
  *  slack for font metrics. */
 const LABEL_PAD = 14
@@ -46,7 +47,7 @@ export const PLAIN_RIGHT = 12
 export const MARGIN_BOTTOM = 44
 const AXIS_TITLE_SHIFT = -24
 /** How faint a term, square or chip is while another is hovered, or left out by the chip filter. */
-const FADE = 0.3
+const FADE = LEGEND_FADE
 
 const tickFont = (): string => `${PLOT_TEXT.tick}px ${plotFontCss()}`
 const boldTickFont = (): string => `bold ${tickFont()}`
@@ -284,7 +285,7 @@ export function categoryLegend(
   const headFont = `${fs}px ${plotFontCss()}`
   const HEADS = ['categories', 'modules'] as const
   const indent = headed
-    ? Math.ceil(Math.max(...HEADS.map((h) => measureText(h, headFont)))) + CHIP_GAP
+    ? Math.ceil(Math.max(...HEADS.map((h) => measureText(h, headFont)))) + HEAD_GAP
     : 0
   const room = Math.max(CHIP_GAP, budget - indent)
   const catFlow = flowChips(
@@ -357,6 +358,16 @@ export function labelTextBudget(figW: number, right: number): number {
  *  squeezing the plot to nothing. */
 export function minFigureWidth(right: number): number {
   return Math.ceil(MIN_LABEL_PX + squareWidth() + LABEL_PAD + MIN_PLOT_PX + right)
+}
+
+/** The least height a term's row is drawn at, px: a label's line. */
+export const ROW_MIN = (): number => PLOT_TEXT.tick + 3
+
+/** The shortest the figure is drawn, px: its top and bottom margins and `rows` rows (in the y
+ *  axis's units — a row 1) at least ROW_MIN each. A tile shorter than this scrolls down to it, as
+ *  the enrichment map does, rather than squeezing the rows' labels over one another. */
+export function minFigureHeight(margin: Record<string, number>, rows: number): number {
+  return Math.ceil((margin.t ?? 0) + (margin.b ?? 0) + rows * ROW_MIN())
 }
 
 /** Term labels: a term's text cut to the label budget (at its bold width, the widest it draws),

@@ -1,7 +1,6 @@
 /** The STRING network view's shared pieces: the cluster legend's chips and their annotation
- *  names, its text sizes, the edge and node opacities of the hover highlight, and the hover
- *  geometry (HoverInfo) the figure hands the imperative highlight. */
-import { PLOT_TEXT } from '../../ui/app/theme'
+ *  names, the edge and node opacities of the hover highlight, and the hover geometry (HoverInfo)
+ *  the figure hands the imperative highlight. */
 
 /** A cluster's own id — its hull's, as the hover and a click's selection see it (apart from any
  *  gene's id). */
@@ -43,33 +42,19 @@ export interface HoverInfo {
   chips: LegChip[]
   /** a chip's text: bold + full colour when active, faded when another is active */
   chipText: (c: LegChip, active: boolean, anyActive: boolean) => string
-  /** the folded clusters (behind "+N more") */
-  restCis: number[]
-  /** "+N more" while `n` of its folded clusters are active (and its list is closed) */
-  moreActiveText: (n: number) => string
 }
 
-/** One cluster-legend chip: its module (−1 for the "+N more" chip), colour and shown label. */
+/** One cluster-legend chip: its module, colour and shown label. */
 export interface LegChip {
   ci: number
   color: string
+  /** its label cut to its room at rest, and bold (while active — bold runs wider) */
   label: string
-  /** "+N more": how many clusters it folds */
-  n?: number
+  boldLabel: string
 }
 
 /** Prefix of a cluster chip's annotation name (the rest is its module index). */
 export const CHIP = 'oe-mod:'
-/** The "+N more" chip's annotation name: it opens the folded clusters' list. */
-export const MORE = 'oe-mod-more'
-/** The legend's text size, row height and its most rows: past them the rest fold into a "+N more"
- *  chip, so a long list can't push the network out of the tile. */
-export const LEG_FS = PLOT_TEXT.legend
-export const LEG_ROW = LEG_FS + 5
-export const LEG_MAX_ROWS = 3
-export const LEG_FONT = `bold ${LEG_FS}px system-ui, sans-serif`
-/** Space between chips. */
-export const LEG_PAD = 16
 
 /** Resting opacity of the edge layer — deliberately faint so the network reads as a light mesh
  *  behind the (fully opaque) nodes. */

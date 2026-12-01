@@ -31,9 +31,14 @@ import { condLabel, customCond } from '../types'
 export interface BatchSpec {
   /** sampleLabel → batch name; a sample in none is left as it is (and fits nothing) */
   of: Record<string, string>
-  /** the condition the batches were filled from, if any: it's the batch now, not a condition (it
+  /** the condition the batches were filled from, if any — never protected in the correction (it
    *  would be confounded with itself) */
   condition?: ConditionKey
+  /** The conditions whose combined values are the batches (Clean data's batch, the way it's set
+   *  now): a sample's batch is its tuple of their values, worked out from the data each run. They
+   *  aren't protected in the correction, and stay conditions downstream — a Compare below matches
+   *  or pools over them like any other. (`condition` is an older project's: it stops being one.) */
+  by?: ConditionKey[]
   /** Batches filled from a condition or the Merge inputs and not moved by hand: worked out again
    *  from the data each run (resolveBatches) — so they follow the data above when it changes,
    *  where `of`'s sample names would go stale. `names`: a value's batch name, where renamed. */
@@ -48,6 +53,17 @@ export function resolveBatches(
   rows: readonly StandardRow[],
   sources?: Record<string, string>
 ): BatchSpec {
+  if (spec.by?.length) {
+    const by = spec.by
+    const of: Record<string, string> = {}
+    for (const r of rows) {
+      const label = sampleLabel(r)
+      if (label in of) continue
+      const vs = by.map((c) => condValue(r, c)).filter((v) => v != null && v !== '')
+      if (vs.length) of[label] = vs.join(' · ')
+    }
+    return { ...spec, of }
+  }
   const live = spec.live
   if (!live) return spec
   const of: Record<string, string> = {}
@@ -157,7 +173,7 @@ export function correctBatches(
   spec: BatchSpec,
   conds: ConditionKey[]
 ): { rows: StandardRow[]; summary: BatchSummary } {
-  const keep = conds.filter((c) => c !== spec.condition)
+  const keep = conds.filter((c) => c !== spec.condition && !spec.by?.includes(c))
   // Each sample once: its cell (the tuple of the protected conditions) and batch — or null.
   const cellIds = new Map<string, number>()
   const batchIds = new Map<string, number>()
@@ -362,12 +378,29 @@ export function tagBatch<
   })
 }
 
+/** The condition an older project's batches are matched and picked by (a per-batch Compare): the
+ *  condition they were filled from (its values still on the rows), else the synthetic BATCH_COND
+ *  (hand-set or Merge-input batches, tagged on by withBatchCond). */
+export function batchCondOf(std: Pick<StandardizeResult, 'batchCondition'>): ConditionKey {
+  return std.batchCondition ?? BATCH_COND
+}
+
+/** Whether a Compare's "per batch" switch applies: the data has batches that aren't conditions it
+ *  still carries — ones that are (Clean data's batch, set now) are matched or pooled over in the
+ *  comparison itself, like any condition. */
+export function batchSplittable(
+  std: Pick<StandardizeResult, 'batches' | 'sources' | 'batchBy'>
+): boolean {
+  return !!batchesOf(std) && !std.batchBy?.length
+}
+
 const withBatch = new WeakMap<StandardizeResult, StandardizeResult>()
 /** `std` with each sample's batch as the BATCH_COND condition on its rows and samples (a sample in
  *  no batch carries none) — the same object when the data has no batches. Cached per result. */
 export function withBatchCond(std: StandardizeResult): StandardizeResult {
   const of = batchesOf(std)
-  if (!of) return std
+  // (batches that are conditions are on the rows as them already)
+  if (!of || std.batchCondition || std.batchBy?.length) return std
   const hit = withBatch.get(std)
   if (hit) return hit
   const out: StandardizeResult = {

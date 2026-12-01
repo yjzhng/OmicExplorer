@@ -1,7 +1,14 @@
 /** Which terms an enrichment map draws: its FDR cut and term cap (mapCut), and the terms that
  *  makes of a facet's enrichment (mapTerms). Kept apart from the view, so the settings panel can
  *  read the cut without loading the chart (and Plotly with it). */
-import type { EnrichData, EnrichTerm } from '../../engine'
+import {
+  ENRICH_GROUPS,
+  ENRICH_SOURCE_LABEL,
+  type EnrichData,
+  type EnrichSource,
+  type EnrichTerm,
+  resolveEnrichSource
+} from '../../engine'
 import type { EnrichMapConfig } from '../../graph/config/enrich'
 import { cutTerms } from '../enrich/termCut'
 import type { MapTermIn } from './layout'
@@ -10,6 +17,25 @@ import type { MapTermIn } from './layout'
 const SIGNIFICANT = 0.05
 const SIGNIFICANT_MAX = 200
 export const DIRECTIONS = ['both', 'up', 'down'] as const
+
+/** The sets a map can draw together, in their band order (the term-set picker's). */
+export const MAP_SOURCES: readonly EnrichSource[] = ENRICH_GROUPS.flatMap((g) => g.sources)
+
+/** A set's name on the map (a band's top node, the switch): its label without "(human)". */
+export const sourceName = (s: EnrichSource): string =>
+  (ENRICH_SOURCE_LABEL[s] ?? s).replace(/\s*\(human\)$/, '')
+
+/** The sets a map draws, in band order: its picked ones the genes carry, else its one source
+ *  (resolved as the enrichment plot's — the saved one, or the fallback the genes have). */
+export function mapSources(
+  cfg: Pick<EnrichMapConfig, 'source' | 'sources'>,
+  present: readonly EnrichSource[]
+): EnrichSource[] {
+  const kept = MAP_SOURCES.filter((s) => cfg.sources?.includes(s) && present.includes(s))
+  if (kept.length) return kept
+  const saved = cfg.source ?? 'go'
+  return [resolveEnrichSource(saved, [...present]) ?? saved]
+}
 
 /** A map's FDR cut and term cap: its own, else an older map's "every significant term" (FDR 0.05,
  *  up to 200 each way), else none and Max terms. */

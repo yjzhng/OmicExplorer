@@ -2,6 +2,9 @@
 import type { MergeConfig } from '../../graph/types'
 import { defineSpec } from '../contract'
 
+/** A new Merge's condition. (Here, not in inputs.ts: that reads the registry, which reads this.) */
+export const DEFAULT_MERGE_CONDITION = 'batch'
+
 export const mergeSpec = defineSpec<'merge'>({
   kind: 'merge',
   label: 'Merge',
@@ -12,5 +15,7 @@ export const mergeSpec = defineSpec<'merge'>({
   input: { accepts: ['quantity'], max: Infinity },
   output: 'quantity',
   hasRun: true,
-  defaultConfig: (): MergeConfig => ({})
+  // a new Merge compiles (its condition DEFAULT_MERGE_CONDITION until named); an older one's
+  // config has neither mode nor condition (pools)
+  defaultConfig: (): MergeConfig => ({ mode: 'compile' })
 })
