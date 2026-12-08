@@ -1,0 +1,6505 @@
+uniqID,gene,organism
+A0AVT1,UBA6,Human
+A0JLT2,MED19,Human
+A0JNW5,UHRF1BP1L,Human
+A0MZ66-4,KIAA1598,Human
+A1L0T0,ILVBL,Human
+A1X283,SH3PXD2B,Human
+A2RRP1-2,NBAS,Human
+A3KMH1-2,KIAA0564,Human
+A4D1E9,GTPBP10,Human
+A4D1P6-2,WDR91,Human
+A5YKK6-2,CNOT1,Human
+A6ND91,ASPDH,Human
+A6NDG6,PGP,Human
+A6NDU8,C5orf51,Human
+A6NHL2-2,TUBAL3,Human
+A6NHR9-2,SMCHD1,Human
+A8MTG3,ZNF207,Human
+A8MXV4,NUDT19,Human
+B4E0X8,FUBP1,Human
+C9J4Z9,SORBS2,Human
+C9JW01,PUM2,Human
+E7ERX9,KIF13B,Human
+E7EUI8,G6PD,Human
+E7EUT4,GAPDH,Human
+E9PAU2,RAVER1,Human
+E9PBV3,SBSN,Human
+E9PCL5,BCAR1,Human
+E9PDV9,SEMA6A,Human
+E9PJ04,SF3B2,Human
+E9PKD1,TOR1AIP1,Human
+E9PLD3,C11orf48,Human
+E9PLQ8,PSMC3,Human
+E9PPU0,EPPK1,Human
+E9PQ56,PUF60,Human
+F5GWP8,JUP,Human
+F5H0B0,TPD52,Human
+F5H136,TCP1,Human
+F5H604,CLASP2,Human
+F5H7C4,MSRB3,Human
+F5H7D6,TLE3,Human
+F6XY72,NME2,Human
+F8VV04,SART3,Human
+F8W031,CNPY2,Human
+F8W118,NAP1L1,Human
+F8W787,CTSD,Human
+G5E972,TMPO,Human
+G5E9M5,ILF3,Human
+G5EA36,CDC27,Human
+H0YA69,MMP23B,Human
+H0YE97,PICALM,Human
+H3BMP0,,Human
+H3BRU6,PCBP2,Human
+H7BXI1,ESYT2,Human
+H7BY16,NCL,Human
+H7BZJ3,PDIA3,Human
+H7C0N4,SF1,Human
+H7C2G1,C1orf226,Human
+H7C455,,Human
+H9KVD1,FYTTD1,Human
+O00115,DNASE2,Human
+O00116,AGPS,Human
+O00139,KIF2A,Human
+O00148,DDX39A,Human
+O00151,PDLIM1,Human
+O00154,ACOT7,Human
+O00159,MYO1C,Human
+O00161,SNAP23,Human
+O00170,AIP,Human
+O00178,GTPBP1,Human
+O00186,STXBP3,Human
+O00189,AP4M1,Human
+O00193,C11orf58,Human
+O00203,AP3B1,Human
+O00217,NDUFS8,Human
+O00221,NFKBIE,Human
+O00231,PSMD11,Human
+O00232,PSMD12,Human
+O00233,PSMD9,Human
+O00255,MEN1,Human
+O00257,CBX4,Human
+O00258,WRB,Human
+O00264,PGRMC1,Human
+O00267,SUPT5H,Human
+O00268,TAF4,Human
+O00273,DFFA,Human
+O00287,RFXAP,Human
+O00299,CLIC1,Human
+O00303,EIF3F,Human
+O00391,QSOX1,Human
+O00410,IPO5,Human
+O00411,POLRMT,Human
+O00418,EEF2K,Human
+O00425,IGF2BP3,Human
+O00429,DNM1L,Human
+O00442,RTCA,Human
+O00443,PIK3C2A,Human
+O00459,PIK3R2,Human
+O00469,PLOD2,Human
+O00471,EXOC5,Human
+O00472,ELL2,Human
+O00483,NDUFA4,Human
+O00487,PSMD14,Human
+O00488,ZNF593,Human
+O00499,BIN1,Human
+O00505,KPNA3,Human
+O00534,VWA5A,Human
+O00541,PES1,Human
+O00560,SDCBP,Human
+O00560-2,SDCBP,Human
+O00562,PITPNM1,Human
+O00566,MPHOSPH10,Human
+O00567,NOP56,Human
+O00571,DDX3X,Human
+O00592,PODXL,Human
+O00625,PIR,Human
+O00629,KPNA4,Human
+O00743,PPP6C,Human
+O00762,UBE2C,Human
+O00764,PDXK,Human
+O00767,SCD,Human
+O14497,ARID1A,Human
+O14519,CDK2AP1,Human
+O14524,TMEM194A,Human
+O14545,TRAFD1,Human
+O14561,NDUFAB1,Human
+O14562,UBFD1,Human
+O14576,DYNC1I1,Human
+O14578,CIT,Human
+O14579,COPE,Human
+O14617,AP3D1,Human
+O14618,CCS,Human
+O14639,ABLIM1,Human
+O14646,CHD1,Human
+O14647,CHD2,Human
+O14653,GOSR2,Human
+O14657,TOR1B,Human
+O14672,ADAM10,Human
+O14681,EI24,Human
+O14686,MLL2,Human
+O14727,APAF1,Human
+O14732,IMPA2,Human
+O14734,ACOT8,Human
+O14735,CDIPT,Human
+O14737,PDCD5,Human
+O14744,PRMT5,Human
+O14745,SLC9A3R1,Human
+O14773,TPP1,Human
+O14776,TCERG1,Human
+O14802,POLR3A,Human
+O14818,PSMA7,Human
+O14828,SCAMP3,Human
+O14832,PHYH,Human
+O14874,BCKDK,Human
+O14880,MGST3,Human
+O14893,GEMIN2,Human
+O14908,GIPC1,Human
+O14929,HAT1,Human
+O14964,HGS,Human
+O14965,AURKA,Human
+O14974,PPP1R12A,Human
+O14975,SLC27A2,Human
+O14976,GAK,Human
+O14979,HNRPDL,Human
+O14979-3,,Human
+O14980,XPO1,Human
+O14981,BTAF1,Human
+O15013,ARHGEF10,Human
+O15014,ZNF609,Human
+O15020,SPTBN2,Human
+O15027,SEC16A,Human
+O15031,PLXNB2,Human
+O15042,U2SURP,Human
+O15066,KIF3B,Human
+O15067,PFAS,Human
+O15078,CEP290,Human
+O15084,ANKRD28,Human
+O15091,KIAA0391,Human
+O15111,CHUK,Human
+O15116,LSM1,Human
+O15118,NPC1,Human
+O15121,DEGS1,Human
+O15126,SCAMP1,Human
+O15127,SCAMP2,Human
+O15143,ARPC1B,Human
+O15144,ARPC2,Human
+O15145,ARPC3,Human
+O15156,ZBTB7B,Human
+O15160,POLR1C,Human
+O15169,AXIN1,Human
+O15173,PGRMC2,Human
+O15198,SMAD9,Human
+O15212,PFDN6,Human
+O15226,NKRF,Human
+O15230,LAMA5,Human
+O15260,SURF4,Human
+O15269,SPTLC1,Human
+O15270,SPTLC2,Human
+O15294,OGT,Human
+O15305,PMM2,Human
+O15320,CTAGE5,Human
+O15344,MID1,Human
+O15347,HMGB3,Human
+O15355,PPM1G,Human
+O15357,INPPL1,Human
+O15371,EIF3D,Human
+O15372,EIF3H,Human
+O15379,HDAC3,Human
+O15381,NVL,Human
+O15382,BCAT2,Human
+O15397,IPO8,Human
+O15417,TNRC18,Human
+O15427,SLC16A3,Human
+O15439,ABCC4,Human
+O15446,CD3EAP,Human
+O15460,P4HA2,Human
+O15498,YKT6,Human
+O15504,NUPL2,Human
+O15511,ARPC5,Human
+O15533,TAPBP,Human
+O43143,DHX15,Human
+O43148,RNMT,Human
+O43149,ZZEF1,Human
+O43156,TTI1,Human
+O43159,RRP8,Human
+O43167,ZBTB24,Human
+O43169,CYB5B,Human
+O43172,PRPF4,Human
+O43175,PHGDH,Human
+O43181,NDUFS4,Human
+O43237,DYNC1LI2,Human
+O43242,PSMD3,Human
+O43251,RBM9,Human
+O43252,PAPSS1,Human
+O43264,ZW10,Human
+O43290,SART1,Human
+O43292,GPAA1,Human
+O43293,DAPK3,Human
+O43314,PPIP5K2,Human
+O43324,EEF1E1,Human
+O43379,WDR62,Human
+O43390,HNRNPR,Human
+O43395,PRPF3,Human
+O43396,TXNL1,Human
+O43399,TPD52L2,Human
+O43399-2,TPD52L2,Human
+O43414,ERI3,Human
+O43422,PRKRIR,Human
+O43426,SYNJ1,Human
+O43447,PPIH,Human
+O43464,HTRA2,Human
+O43488,AKR7A2,Human
+O43491,EPB41L2,Human
+O43572,AKAP10,Human
+O43583,DENR,Human
+O43592,XPOT,Human
+O43598,RCL,Human
+O43615,TIMM44,Human
+O43617,TRAPPC3,Human
+O43660,PLRG1,Human
+O43663,PRC1,Human
+O43670,ZNF207,Human
+O43678,NDUFA2,Human
+O43681,ASNA1,Human
+O43684,BUB3,Human
+O43707,ACTN4,Human
+O43708,GSTZ1,Human
+O43709,WBSCR22,Human
+O43719,HTATSF1,Human
+O43747,AP1G1,Human
+O43752,STX6,Human
+O43760,SYNGR2,Human
+O43765,SGTA,Human
+O43768,ENSA,Human
+O43776,NARS,Human
+O43791,SPOP,Human
+O43795,MYO1B,Human
+O43808,SLC25A17,Human
+O43809,NUDT21,Human
+O43813,LANCL1,Human
+O43818,RRP9,Human
+O43823,AKAP8,Human
+O43824,GTPBP6,Human
+O43829,ZFP161,Human
+O43837,IDH3B,Human
+O43847,NRD1,Human
+O43852,CALU,Human
+O43865,AHCYL1,Human
+O43913,ORC5,Human
+O43929,ORC4,Human
+O43933,PEX1,Human
+O60216,RAD21,Human
+O60220,TIMM8A,Human
+O60231,DHX16,Human
+O60232,SSSCA1,Human
+O60244,MED14,Human
+O60256,PRPSAP2,Human
+O60264,SMARCA5,Human
+O60271,SPAG9,Human
+O60287,URB1,Human
+O60291,MGRN1,Human
+O60293,ZFC3H1,Human
+O60294,LCMT2,Human
+O60306,AQR,Human
+O60313,OPA1,Human
+O60318,MCM3AP,Human
+O60341,KDM1A,Human
+O60343,TBC1D4,Human
+O60427,FADS1,Human
+O60437,PPL,Human
+O60443,DFNA5,Human
+O60488,ACSL4,Human
+O60493,SNX3,Human
+O60502,MGEA5,Human
+O60504,SORBS3,Human
+O60506,SYNCRIP,Human
+O60506-3,,Human
+O60508,CDC40,Human
+O60518,RANBP6,Human
+O60547,GMDS,Human
+O60563,CCNT1,Human
+O60566,BUB1B,Human
+O60568,PLOD3,Human
+O60573,EIF4E2,Human
+O60583,CCNT2,Human
+O60610,DIAPH1,Human
+O60664,PLIN3,Human
+O60678,PRMT3,Human
+O60684,KPNA6,Human
+O60701,UGDH,Human
+O60716,CTNND1,Human
+O60725,ICMT,Human
+O60749,SNX2,Human
+O60762,DPM1,Human
+O60763,USO1,Human
+O60783,MRPS14,Human
+O60825,PFKFB2,Human
+O60826,CCDC22,Human
+O60828,PQBP1,Human
+O60832,DKC1,Human
+O60841,EIF5B,Human
+O60869,EDF1,Human
+O60870,KIN,Human
+O60884,DNAJA2,Human
+O60885,BRD4,Human
+O60888,CUTA,Human
+O60902,SHOX2,Human
+O60906,SMPD2,Human
+O60907,TBL1X,Human
+O60921,HUS1,Human
+O60925,PFDN1,Human
+O60934,NBN,Human
+O60936,NOL3,Human
+O60941,DTNB,Human
+O75027,ABCB7,Human
+O75044,SRGAP2,Human
+O75052,NOS1AP,Human
+O75071,KIAA0494,Human
+O75083,WDR1,Human
+O75116,ROCK2,Human
+O75127,PTCD1,Human
+O75128,COBL,Human
+O75131,CPNE3,Human
+O75146,HIP1R,Human
+O75150,RNF40,Human
+O75152,ZC3H11A,Human
+O75153,KIAA0664,Human
+O75165,DNAJC13,Human
+O75177,SS18L1,Human
+O75179,ANKRD17,Human
+O75182,SIN3B,Human
+O75191,XYLB,Human
+O75208,COQ9,Human
+O75223,GGCT,Human
+O75306,NDUFS2,Human
+O75312,ZNF259,Human
+O75323,GBAS,Human
+O75340,PDCD6,Human
+O75347,TBCA,Human
+O75348,ATP6V1G1,Human
+O75351,VPS4B,Human
+O75362,ZNF217,Human
+O75367,H2AFY,Human
+O75368,SH3BGRL,Human
+O75369,FLNB,Human
+O75376,NCOR1,Human
+O75380,NDUFS6,Human
+O75390,CS,Human
+O75391,SPAG7,Human
+O75394,MRPL33,Human
+O75396,SEC22B,Human
+O75400,PRPF40A,Human
+O75427,LRCH4,Human
+O75436,VPS26A,Human
+O75439,PMPCB,Human
+O75446,SAP30,Human
+O75448,MED24,Human
+O75475,PSIP1,Human
+O75489,NDUFS3,Human
+O75506,HSBP1,Human
+O75521,ECI2,Human
+O75529,TAF5L,Human
+O75530,EED,Human
+O75531,BANF1,Human
+O75533,SF3B1,Human
+O75534,CSDE1,Human
+O75564,JRK,Human
+O75569,PRKRA,Human
+O75586,MED6,Human
+O75592,MYCBP2,Human
+O75600,GCAT,Human
+O75607,NPM3,Human
+O75608,LYPLA1,Human
+O75616,ERAL1,Human
+O75629,CREG1,Human
+O75643,SNRNP200,Human
+O75648,TRMU,Human
+O75663,TIPRL,Human
+O75676,RPS6KA4,Human
+O75683,SURF6,Human
+O75691,UTP20,Human
+O75694,NUP155,Human
+O75695,RP2,Human
+O75717,WDHD1,Human
+O75764,TCEA3,Human
+O75787,ATP6AP2,Human
+O75792,RNASEH2A,Human
+O75794,CDC123,Human
+O75817,POP7,Human
+O75818,RPP40,Human
+O75821,EIF3G,Human
+O75822,EIF3J,Human
+O75828,CBR3,Human
+O75832,PSMD10,Human
+O75844,ZMPSTE24,Human
+O75874,IDH1,Human
+O75880,SCO1,Human
+O75907,DGAT1,Human
+O75909,CCNK,Human
+O75915,ARL6IP5,Human
+O75928,PIAS2,Human
+O75934,BCAS2,Human
+O75937,DNAJC8,Human
+O75940,SMNDC1,Human
+O75947,ATP5H,Human
+O75955,FLOT1,Human
+O75962,TRIO,Human
+O75964,ATP5L,Human
+O75976,CPD,Human
+O76003,GLRX3,Human
+O76021,RSL1D1,Human
+O76031,CLPX,Human
+O76061,STC2,Human
+O76071,CIAO1,Human
+O76094,SRP72,Human
+O94760,DDAH1,Human
+O94761,RECQL4,Human
+O94762,RECQL5,Human
+O94763,URI1,Human
+O94766,B3GAT3,Human
+O94776,MTA2,Human
+O94804,STK10,Human
+O94822,LTN1,Human
+O94826,TOMM70A,Human
+O94830,DDHD2,Human
+O94842,TOX4,Human
+O94855,SEC24D,Human
+O94864,SUPT7L,Human
+O94874,UFL1,Human
+O94875,SORBS2,Human
+O94888,UBXN7,Human
+O94901,SUN1,Human
+O94903,PROSC,Human
+O94905,ERLIN2,Human
+O94906,PRPF6,Human
+O94913,PCF11,Human
+O94915,FRYL,Human
+O94925,GLS,Human
+O94927,HAUS5,Human
+O94953,KDM4B,Human
+O94966,USP19,Human
+O94967,WDR47,Human
+O94973,AP2A2,Human
+O94979,SEC31A,Human
+O94992,HEXIM1,Human
+O95059,RPP14,Human
+O95071,UBR5,Human
+O95084,PRSS23,Human
+O95104,SCAF4,Human
+O95155,UBE4B,Human
+O95159,ZFPL1,Human
+O95163,IKBKAP,Human
+O95197,RTN3,Human
+O95202,LETM1,Human
+O95218,ZRANB2,Human
+O95232,LUC7L3,Human
+O95239,KIF4A,Human
+O95243,MBD4,Human
+O95251,KAT7,Human
+O95292,VAPB,Human
+O95295,SNAPIN,Human
+O95302,FKBP9,Human
+O95336,PGLS,Human
+O95340,PAPSS2,Human
+O95347,SMC2,Human
+O95352,ATG7,Human
+O95361,TRIM16,Human
+O95365,ZBTB7A,Human
+O95373,IPO7,Human
+O95391,SLU7,Human
+O95394,PGM3,Human
+O95400,CD2BP2,Human
+O95402,MED26,Human
+O95433,AHSA1,Human
+O95453,PARN,Human
+O95456,PSMG1,Human
+O95466,FMNL1,Human
+O95470,SGPL1,Human
+O95478,NSA2,Human
+O95479,H6PD,Human
+O95486,SEC24A,Human
+O95487,SEC24B,Human
+O95544,NADK,Human
+O95573,ACSL3,Human
+O95602,POLR1A,Human
+O95619,YEATS4,Human
+O95630,STAMBP,Human
+O95639,CPSF4,Human
+O95671,ASMTL,Human
+O95707,POP4,Human
+O95714,HERC2,Human
+O95721,SNAP29,Human
+O95747,OXSR1,Human
+O95757,HSPA4L,Human
+O95758,PTBP3,Human
+O95777,NAA38,Human
+O95782,AP2A1,Human
+O95785,WIZ,Human
+O95801,TTC4,Human
+O95816,BAG2,Human
+O95817,BAG3,Human
+O95819,MAP4K4,Human
+O95831,AIFM1,Human
+O95834,EML2,Human
+O95861,BPNT1,Human
+O95870,ABHD16A,Human
+O95881,TXNDC12,Human
+O95905,ECD,Human
+O95926,SYF2,Human
+O95983,MBD3,Human
+O95985,TOP3B,Human
+O95989,NUDT3,Human
+O95994,AGR2,Human
+O96005,CLPTM1,Human
+O96007,MOCS2,Human
+O96013,PAK4,Human
+O96019,ACTL6A,Human
+O96028,WHSC1,Human
+P00338,LDHA,Human
+P00350,gnd,E. coli
+P00363,frdA,E. coli
+P00367,GLUD1,Human
+P00370,gdhA,E. coli
+P00374,DHFR,Human
+P00387,CYB5R3,Human
+P00390,GSR,Human
+P00393,ndh,E. coli
+P00403,MT-CO2,Human
+P00441,SOD1,Human
+P00448,sodA,E. coli
+P00452,nrdA,E. coli
+P00480,OTC,Human
+P00490,malP,E. coli
+P00491,PNP,Human
+P00492,HPRT1,Human
+P00505,GOT2,Human
+P00509,aspC,E. coli
+P00519,ABL1,Human
+P00533,EGFR,Human
+P00550,mtlA,E. coli
+P00558,PGK1,Human
+P00561,thrA,E. coli
+P00562,metL,E. coli
+P00568,AK1,Human
+P00579,rpoD,E. coli
+P00582,polA,E. coli
+P00722,lacZ,E. coli
+P00803,lepB,E. coli
+P00805,ansB,E. coli
+P00811,ampC,E. coli
+P00813,ADA,Human
+P00846,MT-ATP6,Human
+P00861,lysA,E. coli
+P00864,ppc,E. coli
+P00887,aroH,E. coli
+P00895,trpE,E. coli
+P00903,pabA,E. coli
+P00904,trpD,E. coli
+P00909,trpC,E. coli
+P00914,phrB,E. coli
+P00926,dsdA,E. coli
+P00934,thrC,E. coli
+P00935,metB,E. coli
+P00936,cyaA,E. coli
+P00944,xylA,E. coli
+P00946,manA,E. coli
+P00954,trpS,E. coli
+P00956,ileS,E. coli
+P00957,alaS,E. coli
+P00959,metG,E. coli
+P00960,glyQ,E. coli
+P00961,glyS,E. coli
+P00962,glnS,E. coli
+P00963,asnA,E. coli
+P00966,ASS1,Human
+P00968,carB,E. coli
+P01040,CSTA,Human
+P01111,NRAS,Human
+P01130,LDLR,Human
+P01857,IGHG1,Human
+P01891,HLA-A,Human
+P02358,rpsF,E. coli
+P02359,rpsG,E. coli
+P02413,rplO,E. coli
+P02462,COL4A1,Human
+P02545,LMNA,Human
+P02786,TFRC,Human
+P02792,FTL,Human
+P02794,FTH1,Human
+P02814,SMR3B,Human
+P02916,malF,E. coli
+P02918,mrcA,E. coli
+P02919,mrcB,E. coli
+P02924,araF,E. coli
+P02925,rbsB,E. coli
+P02930,tolC,E. coli
+P02931,ompF,E. coli
+P02943,lamB,E. coli
+P03004,dnaA,E. coli
+P03018,uvrD,E. coli
+P03024,galR,E. coli
+P03813,ygeA,E. coli
+P03817,mioC,E. coli
+P03819,kefC,E. coli
+P03841,malM,E. coli
+P03905,MT-ND4,Human
+P03960,kdpB,E. coli
+P04036,dapB,E. coli
+P04040,CAT,Human
+P04062,GBA,Human
+P04075,ALDOA,Human
+P04079,guaA,E. coli
+P04080,CSTB,Human
+P04083,ANXA1,Human
+P04150,NR3C1,Human
+P04179,SOD2,Human
+P04181,OAT,Human
+P04183,TK1,Human
+P04335,frsA,E. coli
+P04395,alkA,E. coli
+P04406,GAPDH,Human
+P04424,ASL,Human
+P04425,gshB,E. coli
+P04632,CAPNS1,Human
+P04693,tyrB,E. coli
+P04792,HSPB1,Human
+P04805,gltX,E. coli
+P04818,TYMS,Human
+P04825,pepN,E. coli
+P04843,RPN1,Human
+P04844,RPN2,Human
+P04846,nlpA,E. coli
+P04899,GNAI2,Human
+P04951,kdsB,E. coli
+P04982,rbsD,E. coli
+P04983,rbsA,E. coli
+P04994,xseA,E. coli
+P05020,pyrC,E. coli
+P05023,ATP1A1,Human
+P05026,ATP1B1,Human
+P05041,pabB,E. coli
+P05042,fumC,E. coli
+P05055,pnp,E. coli
+P05062,ALDOB,Human
+P05067,APP,Human
+P05089,ARG1,Human
+P05091,ALDH2,Human
+P05100,tag,E. coli
+P05114,HMGN1,Human
+P05141,SLC25A5,Human
+P05161,ISG15,Human
+P05165,PCCA,Human
+P05194,aroD,E. coli
+P05198,EIF2S1,Human
+P05362,ICAM1,Human
+P05386,RPLP1,Human
+P05387,RPLP2,Human
+P05388,RPLP0,Human
+P05413,FABP3,Human
+P05455,SSB,Human
+P05458,ptrA,E. coli
+P05459,pdxB,E. coli
+P05523,mutM,E. coli
+P05556,ITGB1,Human
+P05637,apaH,E. coli
+P05707,srlD,E. coli
+P05783,KRT18,Human
+P05791,ilvD,E. coli
+P05793,ilvC,E. coli
+P05804,uidA,E. coli
+P05825,fepA,E. coli
+P05852,gcp,E. coli
+P06129,btuB,E. coli
+P06132,UROD,Human
+P06134,ada,E. coli
+P06149,dld,E. coli
+P06280,GLA,Human
+P06282,cdh,E. coli
+P06454,PTMA,Human
+P06493,CDK1,Human
+P06576,ATP5B,Human
+P06610,btuE,E. coli
+P06612,topA,E. coli
+P06616,era,E. coli
+P06702,S100A9,Human
+P06703,S100A6,Human
+P06709,birA,E. coli
+P06710,dnaX,E. coli
+P06715,gor,E. coli
+P06720,melA,E. coli
+P06721,metC,E. coli
+P06730,EIF4E,Human
+P06733,ENO1,Human
+P06737,PYGL,Human
+P06744,GPI,Human
+P06746,POLB,Human
+P06748,NPM1,Human
+P06753,TPM3,Human
+P06846,ebgR,E. coli
+P06865,HEXA,Human
+P06959,aceF,E. coli
+P06961,cca,E. coli
+P06966,dicA,E. coli
+P06968,dut,E. coli
+P06983,hemC,E. coli
+P06986,hisC,E. coli
+P06987,hisB,E. coli
+P06988,hisD,E. coli
+P06992,rsmA,E. coli
+P06996,ompC,E. coli
+P06999,pfkB,E. coli
+P07000,pldB,E. coli
+P07001,pntA,E. coli
+P07003,poxB,E. coli
+P07004,proA,E. coli
+P07012,prfB,E. coli
+P07014,sdhB,E. coli
+P07023,tyrA,E. coli
+P07024,ushA,E. coli
+P07026,sdiA,E. coli
+P07099,EPHX1,Human
+P07102,appA,E. coli
+P07108,DBI,Human
+P07117,putP,E. coli
+P07118,valS,E. coli
+P07195,LDHB,Human
+P07203,GPX1,Human
+P07237,P4HB,Human
+P07311,ACYP1,Human
+P07339,CTSD,Human
+P07355,ANXA2,Human
+P07384,CAPN1,Human
+P07395,pheT,E. coli
+P07437,TUBB,Human
+P07602,PSAP,Human
+P07604,tyrR,E. coli
+P07623,metA,E. coli
+P07639,aroB,E. coli
+P07650,deoA,E. coli
+P07686,HEXB,Human
+P07711,CTSL1,Human
+P07737,PFN1,Human
+P07741,APRT,Human
+P07762,glgB,E. coli
+P07813,leuS,E. coli
+P07814,EPRS,Human
+P07858,CTSB,Human
+P07862,ddlB,E. coli
+P07900,HSP90AA1,Human
+P07910,HNRNPC,Human
+P07913,tdh,E. coli
+P07942,LAMB1,Human
+P07954,FH,Human
+P07992,ERCC1,Human
+P08047,SP1,Human
+P08107,HSPA1A,Human
+P08133,ANXA6,Human
+P08142,ilvB,E. coli
+P08178,purM,E. coli
+P08179,purN,E. coli
+P08192,folC,E. coli
+P08194,glpT,E. coli
+P08195,SLC3A2,Human
+P08200,icd,E. coli
+P08201,nirB,E. coli
+P08236,GUSB,Human
+P08237,PFKM,Human
+P08238,HSP90AB1,Human
+P08240,SRPR,Human
+P08243,ASNS,Human
+P08244,pyrF,E. coli
+P08245,yciH,E. coli
+P08312,pheS,E. coli
+P08331,cpdB,E. coli
+P08373,murB,E. coli
+P08390,usg,E. coli
+P08394,recB,E. coli
+P08395,sppA,E. coli
+P08397,HMBS,Human
+P08400,phoR,E. coli
+P08506,dacC,E. coli
+P08559,PDHA1,Human
+P08574,CYC1,Human
+P08579,SNRPB2,Human
+P08581,MET,Human
+P08621,SNRNP70,Human
+P08622,dnaJ,E. coli
+P08648,ITGA5,Human
+P08651,NFIC,Human
+P08660,lysC,E. coli
+P08670,VIM,Human
+P08754,GNAI3,Human
+P08758,ANXA5,Human
+P08839,ptsI,E. coli
+P08865,RPSA,Human
+P08997,aceB,E. coli
+P09001,MRPL3,Human
+P09012,SNRPA,Human
+P09029,purK,E. coli
+P09030,xthA,E. coli
+P09038,FGF2,Human
+P09053,avtA,E. coli
+P09099,xylB,E. coli
+P09104,ENO2,Human
+P09110,ACAA1,Human
+P09126,hemD,E. coli
+P09127,hemX,E. coli
+P09132,SRP19,Human
+P09147,galE,E. coli
+P09148,galT,E. coli
+P09152,narG,E. coli
+P09158,speE,E. coli
+P09169,ompT,E. coli
+P09184,vsr,E. coli
+P09211,GSTP1,Human
+P09234,SNRPC,Human
+P09323,nagE,E. coli
+P09372,grpE,E. coli
+P09373,pflB,E. coli
+P09382,LGALS1,Human
+P09391,glpG,E. coli
+P09394,glpQ,E. coli
+P09417,QDPR,Human
+P09424,mtlD,E. coli
+P09467,FBP1,Human
+P09493-5,TPM1,Human
+P09496,CLTA,Human
+P09497,CLTB,Human
+P09543,CNP,Human
+P09546,putA,E. coli
+P09549,dedD,E. coli
+P09551,argT,E. coli
+P09601,HMOX1,Human
+P09622,DLD,Human
+P09651,HNRNPA1,Human
+P09661,SNRPA1,Human
+P09831,gltB,E. coli
+P09832,gltD,E. coli
+P09874,PARP1,Human
+P09884,POLA1,Human
+P09923,ALPI,Human
+P09960,LTA4H,Human
+P09972,ALDOC,Human
+P09980,rep,E. coli
+P09996,yidB,E. coli
+P0A698,uvrA,E. coli
+P0A6A0,ubiB,E. coli
+P0A6A3,ackA,E. coli
+P0A6A6,leuC,E. coli
+P0A6A8,acpP,E. coli
+P0A6B4,alr,E. coli
+P0A6B7,iscS,E. coli
+P0A6C1,nfo,E. coli
+P0A6C8,argB,E. coli
+P0A6D3,aroA,E. coli
+P0A6D7,aroK,E. coli
+P0A6E4,argG,E. coli
+P0A6E6,atpC,E. coli
+P0A6E9,bioD2,E. coli
+P0A6F1,carA,E. coli
+P0A6F3,glpK,E. coli
+P0A6F5,groL,E. coli
+P0A6F9,groS,E. coli
+P0A6G3,ygaD,E. coli
+P0A6G7,clpP,E. coli
+P0A6H1,clpX,E. coli
+P0A6H5,hslU,E. coli
+P0A6H8,cls,E. coli
+P0A6I0,cmk,E. coli
+P0A6I3,coaA,E. coli
+P0A6I6,coaD,E. coli
+P0A6I9,coaE,E. coli
+P0A6J3,cysZ,E. coli
+P0A6J5,dadA,E. coli
+P0A6J8,ddlA,E. coli
+P0A6K1,dapF,E. coli
+P0A6K3,def,E. coli
+P0A6K6,deoB,E. coli
+P0A6L0,deoC,E. coli
+P0A6L2,dapA,E. coli
+P0A6L4,nanA,E. coli
+P0A6L7,uxaB,E. coli
+P0A6L9,hscB,E. coli
+P0A6M8,fusA,E. coli
+P0A6N4,efp,E. coli
+P0A6N8,yeiP,E. coli
+P0A6P1,tsf,E. coli
+P0A6P5,der,E. coli
+P0A6P7,engB,E. coli
+P0A6P9,eno,E. coli
+P0A6Q3,fabA,E. coli
+P0A6Q6,fabZ,E. coli
+P0A6R0,fabH,E. coli
+P0A6R3,fis,E. coli
+P0A6S7,gpsA,E. coli
+P0A6T1,pgi,E. coli
+P0A6T5,folE,E. coli
+P0A6T9,gcvH,E. coli
+P0A6U3,mnmG,E. coli
+P0A6U5,rsmG,E. coli
+P0A6U8,glgA,E. coli
+P0A6V1,glgC,E. coli
+P0A6V8,glk,E. coli
+P0A6W0,glsA2,E. coli
+P0A6W3,mraY,E. coli
+P0A6W5,greA,E. coli
+P0A6W9,gshA,E. coli
+P0A6X3,hfq,E. coli
+P0A6X7,ihfA,E. coli
+P0A6Y1,ihfB,E. coli
+P0A6Y5,hslO,E. coli
+P0A6Y8,dnaK,E. coli
+P0A6Z1,hscA,E. coli
+P0A6Z3,htpG,E. coli
+P0A6Z6,nikR,E. coli
+P0A705,infB,E. coli
+P0A707,infC,E. coli
+P0A715,kdsA,E. coli
+P0A717,prs,E. coli
+P0A720,tmk,E. coli
+P0A722,lpxA,E. coli
+P0A725,lpxC,E. coli
+P0A729,yceF,E. coli
+P0A731,mgsA,E. coli
+P0A734,minE,E. coli
+P0A738,moaC,E. coli
+P0A742,mscL,E. coli
+P0A744,msrA,E. coli
+P0A746,msrB,E. coli
+P0A749,murA,E. coli
+P0A752,nadD,E. coli
+P0A759,nagB,E. coli
+P0A761,nanE,E. coli
+P0A763,ndk,E. coli
+P0A776,rppH,E. coli
+P0A780,nusB,E. coli
+P0A784,orn,E. coli
+P0A786,pyrB,E. coli
+P0A794,pdxJ,E. coli
+P0A796,pfkA,E. coli
+P0A799,pgk,E. coli
+P0A7A2,gpmB,E. coli
+P0A7A5,pcm,E. coli
+P0A7A7,plsB,E. coli
+P0A7A9,ppa,E. coli
+P0A7B1,ppk,E. coli
+P0A7B3,ppnK,E. coli
+P0A7B5,proB,E. coli
+P0A7B8,hslV,E. coli
+P0A7C2,lexA,E. coli
+P0A7C6,pepE,E. coli
+P0A7D1,pth,E. coli
+P0A7D4,purA,E. coli
+P0A7D7,purC,E. coli
+P0A7E1,pyrD,E. coli
+P0A7E3,pyrE,E. coli
+P0A7E5,pyrG,E. coli
+P0A7E9,pyrH,E. coli
+P0A7F3,pyrI,E. coli
+P0A7F6,speD,E. coli
+P0A7G2,rbfA,E. coli
+P0A7G6,recA,E. coli
+P0A7H0,recF,E. coli
+P0A7H6,recR,E. coli
+P0A7I0,prfA,E. coli
+P0A7I4,prfC,E. coli
+P0A7I7,ribA,E. coli
+P0A7J3,rplJ,E. coli
+P0A7J7,rplK,E. coli
+P0A7K2,rplL,E. coli
+P0A7K6,rplS,E. coli
+P0A7L0,rplA,E. coli
+P0A7L3,rplT,E. coli
+P0A7L8,rpmA,E. coli
+P0A7M2,rpmB,E. coli
+P0A7M6,rpmC,E. coli
+P0A7M9,rpmE,E. coli
+P0A7N4,rpmF,E. coli
+P0A7N9,rpmG,E. coli
+P0A7P5,rpmH,E. coli
+P0A7Q1,rpmI,E. coli
+P0A7R1,rplI,E. coli
+P0A7R5,rpsJ,E. coli
+P0A7R9,rpsK,E. coli
+P0A7S3,rpsL,E. coli
+P0A7S9,rpsM,E. coli
+P0A7T3,rpsP,E. coli
+P0A7T7,rpsR,E. coli
+P0A7U3,rpsS,E. coli
+P0A7U7,rpsT,E. coli
+P0A7V0,rpsB,E. coli
+P0A7V3,rpsC,E. coli
+P0A7V8,rpsD,E. coli
+P0A7W1,rpsE,E. coli
+P0A7W7,rpsH,E. coli
+P0A7X3,rpsI,E. coli
+P0A7X6,rimM,E. coli
+P0A7Y0,rnc,E. coli
+P0A7Y4,rnhA,E. coli
+P0A7Y8,rnpA,E. coli
+P0A7Z0,rpiA,E. coli
+P0A7Z4,rpoA,E. coli
+P0A800,rpoZ,E. coli
+P0A805,frr,E. coli
+P0A809,ruvA,E. coli
+P0A812,ruvB,E. coli
+P0A817,metK,E. coli
+P0A821,selA,E. coli
+P0A825,glyA,E. coli
+P0A830,dctA,E. coli
+P0A832,smpB,E. coli
+P0A836,sucC,E. coli
+P0A840,surE,E. coli
+P0A847,tgt,E. coli
+P0A850,tig,E. coli
+P0A853,tnaA,E. coli
+P0A855,tolB,E. coli
+P0A858,tpiA,E. coli
+P0A862,tpx,E. coli
+P0A867,talA,E. coli
+P0A870,talB,E. coli
+P0A873,trmD,E. coli
+P0A877,trpA,E. coli
+P0A879,trpB,E. coli
+P0A881,trpR,E. coli
+P0A884,thyA,E. coli
+P0A887,ubiE,E. coli
+P0A894,yhbJ,E. coli
+P0A898,ybeY,E. coli
+P0A8A0,yebC,E. coli
+P0A8A2,yeeN,E. coli
+P0A8A4,ppsR,E. coli
+P0A8A8,rimP,E. coli
+P0A8B5,ybaB,E. coli
+P0A8C1,ybjQ,E. coli
+P0A8C4,ygfB,E. coli
+P0A8D0,nrdR,E. coli
+P0A8D3,yaiI,E. coli
+P0A8D6,ymdB,E. coli
+P0A8E1,ycfP,E. coli
+P0A8E5,yacL,E. coli
+P0A8E7,yajQ,E. coli
+P0A8F0,upp,E. coli
+P0A8F4,udk,E. coli
+P0A8F8,uvrB,E. coli
+P0A8G0,uvrC,E. coli
+P0A8G3,uxaC,E. coli
+P0A8G6,wrbA,E. coli
+P0A8G9,xseB,E. coli
+P0A8H6,yihI,E. coli
+P0A8I3,yaaA,E. coli
+P0A8I5,trmB,E. coli
+P0A8I8,rlmH,E. coli
+P0A8J2,dnaT,E. coli
+P0A8J4,ybeD,E. coli
+P0A8J8,rhlB,E. coli
+P0A8K1,psd,E. coli
+P0A8K5,yaeP,E. coli
+P0A8K8,yihY,E. coli
+P0A8L1,serS,E. coli
+P0A8M0,asnS,E. coli
+P0A8M3,thrS,E. coli
+P0A8M6,yeeX,E. coli
+P0A8N0,matP,E. coli
+P0A8N3,lysS,E. coli
+P0A8N5,lysU,E. coli
+P0A8N7,poxA,E. coli
+P0A8P3,yggX,E. coli
+P0A8P8,xerD,E. coli
+P0A8Q0,frdC,E. coli
+P0A8Q3,frdD,E. coli
+P0A8R0,rraA,E. coli
+P0A8R7,ycjF,E. coli
+P0A8R9,hdfR,E. coli
+P0A8S1,iciA,E. coli
+P0A8T1,prmA,E. coli
+P0A8T7,rpoC,E. coli
+P0A8U0,syd,E. coli
+P0A8U2,yafD,E. coli
+P0A8U6,metJ,E. coli
+P0A8V2,rpoB,E. coli
+P0A8V6,fadR,E. coli
+P0A8W0,nanR,E. coli
+P0A8W2,slyA,E. coli
+P0A8W5,yqgE,E. coli
+P0A8W8,yfbU,E. coli
+P0A8X0,yjgA,E. coli
+P0A8X2,yceI,E. coli
+P0A8Y3,yihX,E. coli
+P0A8Y5,yidA,E. coli
+P0A8Z0,yciA,E. coli
+P0A8Z3,ybgC,E. coli
+P0A8Z7,yqiA,E. coli
+P0A901,blc,E. coli
+P0A903,bamC,E. coli
+P0A905,slyB,E. coli
+P0A908,mipA,E. coli
+P0A910,ompA,E. coli
+P0A912,pal,E. coli
+P0A915,ompW,E. coli
+P0A917,ompX,E. coli
+P0A921,pldA,E. coli
+P0A924,pgpB,E. coli
+P0A927,tsx,E. coli
+P0A937,bamE,E. coli
+P0A940,bamA,E. coli
+P0A944,rimI,E. coli
+P0A948,rimJ,E. coli
+P0A951,speG,E. coli
+P0A953,fabB,E. coli
+P0A955,eda,E. coli
+P0A959,alaA,E. coli
+P0A962,ansA,E. coli
+P0A968,cspD,E. coli
+P0A972,cspE,E. coli
+P0A988,dnaN,E. coli
+P0A991,fbaB,E. coli
+P0A993,fbp,E. coli
+P0A998,ftnA,E. coli
+P0A9A6,ftsZ,E. coli
+P0A9A9,fur,E. coli
+P0A9B2,gapA,E. coli
+P0A9B6,epd,E. coli
+P0A9C3,galM,E. coli
+P0A9C5,glnA,E. coli
+P0A9C9,glpX,E. coli
+P0A9D2,gstA,E. coli
+P0A9D4,cysE,E. coli
+P0A9D8,dapD,E. coli
+P0A9E0,araC,E. coli
+P0A9E5,fnr,E. coli
+P0A9F1,mntR,E. coli
+P0A9F3,cysB,E. coli
+P0A9G6,aceA,E. coli
+P0A9G8,modE,E. coli
+P0A9H1,mug,E. coli
+P0A9H3,cadA,E. coli
+P0A9H7,cfa,E. coli
+P0A9I3,gcvR,E. coli
+P0A9J0,rng,E. coli
+P0A9J4,panE,E. coli
+P0A9J6,rbsK,E. coli
+P0A9J8,pheA,E. coli
+P0A9K3,ybeZ,E. coli
+P0A9K7,phoU,E. coli
+P0A9K9,slyD,E. coli
+P0A9L3,fklB,E. coli
+P0A9L5,ppiC,E. coli
+P0A9L8,proC,E. coli
+P0A9M0,lon,E. coli
+P0A9M2,hpt,E. coli
+P0A9M5,gpt,E. coli
+P0A9M8,pta,E. coli
+P0A9N4,pflA,E. coli
+P0A9P0,lpdA,E. coli
+P0A9P4,trxB,E. coli
+P0A9P9,idnO,E. coli
+P0A9Q1,arcA,E. coli
+P0A9Q5,accD,E. coli
+P0A9Q7,adhE,E. coli
+P0A9Q9,asd,E. coli
+P0A9R7,ftsE,E. coli
+P0A9S1,fucO,E. coli
+P0A9S3,gatD,E. coli
+P0A9S5,gldA,E. coli
+P0A9T0,serA,E. coli
+P0A9T4,tas,E. coli
+P0A9T8,ybbA,E. coli
+P0A9U1,ybhF,E. coli
+P0A9U3,ybiT,E. coli
+P0A9V1,lptB,E. coli
+P0A9W0,ulaR,E. coli
+P0A9W3,yjjK,E. coli
+P0A9W6,yrbA,E. coli
+P0A9W9,yrdA,E. coli
+P0A9X4,mreB,E. coli
+P0A9Y6,cspC,E. coli
+P0A9Z1,glnB,E. coli
+P0AA04,ptsH,E. coli
+P0AA10,rplM,E. coli
+P0AA16,ompR,E. coli
+P0AA25,trxA,E. coli
+P0AA37,rluA,E. coli
+P0AA39,rluC,E. coli
+P0AA43,rsuA,E. coli
+P0AA53,qmcA,E. coli
+P0AA57,yobA,E. coli
+P0AA63,yqjA,E. coli
+P0AA89,dosC,E. coli
+P0AA91,yeaY,E. coli
+P0AAA1,yagU,E. coli
+P0AAB4,ubiD,E. coli
+P0AAB6,galF,E. coli
+P0AAB8,uspD,E. coli
+P0AAC0,uspE,E. coli
+P0AAD2,mtr,E. coli
+P0AAD6,sdaC,E. coli
+P0AAE0,cycA,E. coli
+P0AAE2,proY,E. coli
+P0AAF6,artP,E. coli
+P0AAG0,dppD,E. coli
+P0AAG3,gltL,E. coli
+P0AAH0,pstB,E. coli
+P0AAH4,sapD,E. coli
+P0AAH8,sapF,E. coli
+P0AAI3,ftsH,E. coli
+P0AAI5,fabF,E. coli
+P0AAI9,fabD,E. coli
+P0AAJ5,fdoH,E. coli
+P0AAJ8,hybA,E. coli
+P0AAM1,hyaC,E. coli
+P0AAN1,hybE,E. coli
+P0AAN3,hypB,E. coli
+P0AAN5,yaiA,E. coli
+P0AAN9,iraP,E. coli
+P0AAP3,frmR,E. coli
+P0AAQ6,ybaA,E. coli
+P0AAR3,ybaK,E. coli
+P0AAS3,ybbJ,E. coli
+P0AAS7,ybcJ,E. coli
+P0AAT2,ybdF,E. coli
+P0AAT4,mscM,E. coli
+P0AAT6,ybeB,E. coli
+P0AAT9,ybeL,E. coli
+P0AAU2,ybfA,E. coli
+P0AAV0,ybgE,E. coli
+P0AAV4,ybgJ,E. coli
+P0AAV6,ybgS,E. coli
+P0AAW1,ybhP,E. coli
+P0AAX8,ybiS,E. coli
+P0AAY1,bssR,E. coli
+P0AAZ4,rarA,E. coli
+P0AAZ7,ycaR,E. coli
+P0AB01,ycbC,E. coli
+P0AB03,ycbJ,E. coli
+P0AB10,ymbA,E. coli
+P0AB12,yccF,E. coli
+P0AB14,yccJ,E. coli
+P0AB26,yceB,E. coli
+P0AB28,yceD,E. coli
+P0AB38,lpoB,E. coli
+P0AB43,ycgL,E. coli
+P0AB52,ychN,E. coli
+P0AB55,yciI,E. coli
+P0AB58,yciM,E. coli
+P0AB61,yciN,E. coli
+P0AB65,yccX,E. coli
+P0AB67,pntB,E. coli
+P0AB71,fbaA,E. coli
+P0AB77,kbl,E. coli
+P0AB80,ilvE,E. coli
+P0AB89,purB,E. coli
+P0AB91,aroG,E. coli
+P0AB96,arsC,E. coli
+P0AB98,atpB,E. coli
+P0ABA0,atpF,E. coli
+P0ABA4,atpH,E. coli
+P0ABA6,atpG,E. coli
+P0ABB0,atpA,E. coli
+P0ABB4,atpD,E. coli
+P0ABB8,mgtA,E. coli
+P0ABC3,hflC,E. coli
+P0ABC7,hflK,E. coli
+P0ABC9,betT,E. coli
+P0ABD3,bfr,E. coli
+P0ABD5,accA,E. coli
+P0ABD8,accB,E. coli
+P0ABE2,bolA,E. coli
+P0ABE5,cybB,E. coli
+P0ABF1,pcnB,E. coli
+P0ABF4,eutM,E. coli
+P0ABF6,cdd,E. coli
+P0ABF8,pgsA,E. coli
+P0ABG1,cdsA,E. coli
+P0ABG7,mrdB,E. coli
+P0ABH0,ftsA,E. coli
+P0ABH7,gltA,E. coli
+P0ABH9,clpA,E. coli
+P0ABI4,corA,E. coli
+P0ABI8,cyoB,E. coli
+P0ABJ1,cyoA,E. coli
+P0ABJ3,cyoC,E. coli
+P0ABJ9,cydA,E. coli
+P0ABK2,cydB,E. coli
+P0ABK5,cysK,E. coli
+P0ABN1,dgkA,E. coli
+P0ABN5,dcuA,E. coli
+P0ABP3,dcuC,E. coli
+P0ABP8,deoD,E. coli
+P0ABQ0,coaBC,E. coli
+P0ABQ2,garR,E. coli
+P0ABQ4,folA,E. coli
+P0ABS1,dksA,E. coli
+P0ABS5,dnaG,E. coli
+P0ABT2,dps,E. coli
+P0ABU0,menB,E. coli
+P0ABU2,engD,E. coli
+P0ABU5,elbB,E. coli
+P0ABU9,tolQ,E. coli
+P0ABV6,tolR,E. coli
+P0ABZ4,kdsC,E. coli
+P0ABZ6,surA,E. coli
+P0AC02,bamD,E. coli
+P0AC13,folP,E. coli
+P0AC19,folX,E. coli
+P0AC23,focA,E. coli
+P0AC30,ftsX,E. coli
+P0AC33,fumA,E. coli
+P0AC38,aspA,E. coli
+P0AC41,sdhA,E. coli
+P0AC44,sdhD,E. coli
+P0AC47,frdB,E. coli
+P0AC51,zur,E. coli
+P0AC53,zwf,E. coli
+P0AC59,grxB,E. coli
+P0AC62,grxC,E. coli
+P0AC69,grxD,E. coli
+P0AC75,waaA,E. coli
+P0AC84,gloB,E. coli
+P0AC86,glgP,E. coli
+P0AC92,gnsA,E. coli
+P0ACA1,yibF,E. coli
+P0ACA3,sspA,E. coli
+P0ACA7,gstB,E. coli
+P0ACB0,dnaB,E. coli
+P0ACB2,hemB,E. coli
+P0ACB4,hemG,E. coli
+P0ACB7,hemY,E. coli
+P0ACC3,erpA,E. coli
+P0ACC7,glmU,E. coli
+P0ACD4,nifU,E. coli
+P0ACD8,hyaB,E. coli
+P0ACE0,hybC,E. coli
+P0ACE7,hinT,E. coli
+P0ACF0,hupA,E. coli
+P0ACF4,hupB,E. coli
+P0ACF8,hns,E. coli
+P0ACG1,stpA,E. coli
+P0ACG8,hslR,E. coli
+P0ACI0,rob,E. coli
+P0ACI6,asnC,E. coli
+P0ACJ0,lrp,E. coli
+P0ACJ8,crp,E. coli
+P0ACK5,deoR,E. coli
+P0ACL0,glpR,E. coli
+P0ACL2,exuR,E. coli
+P0ACL9,pdhR,E. coli
+P0ACM2,ydfH,E. coli
+P0ACN4,allR,E. coli
+P0ACN7,cytR,E. coli
+P0ACP1,cra,E. coli
+P0ACP5,gntR,E. coli
+P0ACP7,purR,E. coli
+P0ACQ4,oxyR,E. coli
+P0ACR4,yeiE,E. coli
+P0ACR9,mprA,E. coli
+P0ACS7,rpiR,E. coli
+P0ACS9,acrR,E. coli
+P0ACT6,uidR,E. coli
+P0ACU2,rutR,E. coli
+P0ACU5,fabR,E. coli
+P0ACU7,yjdC,E. coli
+P0ACV0,htrB,E. coli
+P0ACV4,yciS,E. coli
+P0ACV6,mpaA,E. coli
+P0ACW6,ydcH,E. coli
+P0ACX3,ydhR,E. coli
+P0ACX5,ydhZ,E. coli
+P0ACY1,ydjA,E. coli
+P0ACY3,yeaG,E. coli
+P0ACZ4,evgA,E. coli
+P0ACZ8,cusR,E. coli
+P0AD05,yecA,E. coli
+P0AD07,yecF,E. coli
+P0AD10,yecJ,E. coli
+P0AD12,yeeZ,E. coli
+P0AD14,yehU,E. coli
+P0AD24,yejL,E. coli
+P0AD27,yejM,E. coli
+P0AD33,yfcZ,E. coli
+P0AD42,yfhB,E. coli
+P0AD49,raiA,E. coli
+P0AD57,ispB,E. coli
+P0AD59,ivy,E. coli
+P0AD61,pykF,E. coli
+P0AD65,mrdA,E. coli
+P0ADA1,tesA,E. coli
+P0ADA3,nlpD,E. coli
+P0ADA5,yajG,E. coli
+P0ADA7,osmB,E. coli
+P0ADB1,osmE,E. coli
+P0ADB7,ecnB,E. coli
+P0ADC1,lptE,E. coli
+P0ADC3,lolC,E. coli
+P0ADC6,lptG,E. coli
+P0ADE4,tamA,E. coli
+P0ADE6,ygaU,E. coli
+P0ADE8,ygfZ,E. coli
+P0ADF6,edd,E. coli
+P0ADF8,ilvN,E. coli
+P0ADG4,suhB,E. coli
+P0ADG7,guaB,E. coli
+P0ADI4,entB,E. coli
+P0ADK0,yiaF,E. coli
+P0ADK6,yibA,E. coli
+P0ADK8,yibL,E. coli
+P0ADN2,yifE,E. coli
+P0ADN6,yifL,E. coli
+P0ADP0,yigB,E. coli
+P0ADP2,yigI,E. coli
+P0ADP9,yihD,E. coli
+P0ADQ2,yiiD,E. coli
+P0ADR6,rlmM,E. coli
+P0ADR8,ygdH,E. coli
+P0ADS2,zapA,E. coli
+P0ADS6,yggE,E. coli
+P0ADS9,yggN,E. coli
+P0ADT2,ygiB,E. coli
+P0ADT5,ygiC,E. coli
+P0ADT8,ygiM,E. coli
+P0ADU2,ygiN,E. coli
+P0ADU5,ygiW,E. coli
+P0ADV1,lptA,E. coli
+P0ADV5,yhbW,E. coli
+P0ADV7,mlaC,E. coli
+P0ADW3,yhcB,E. coli
+P0ADX1,yhfA,E. coli
+P0ADX7,yhhA,E. coli
+P0ADX9,rsmD,E. coli
+P0ADY1,ppiD,E. coli
+P0ADY3,rplN,E. coli
+P0ADY7,rplP,E. coli
+P0ADZ0,rplW,E. coli
+P0ADZ4,rpsO,E. coli
+P0ADZ7,yajC,E. coli
+P0AE01,trmJ,E. coli
+P0AE06,acrA,E. coli
+P0AE08,ahpC,E. coli
+P0AE12,amn,E. coli
+P0AE14,ampE,E. coli
+P0AE18,map,E. coli
+P0AE22,aphA,E. coli
+P0AE30,artM,E. coli
+P0AE34,artQ,E. coli
+P0AE37,astA,E. coli
+P0AE48,ytfP,E. coli
+P0AE52,bcp,E. coli
+P0AE63,chaB,E. coli
+P0AE78,corC,E. coli
+P0AE82,cpxA,E. coli
+P0AE85,cpxP,E. coli
+P0AE88,cpxR,E. coli
+P0AE91,creA,E. coli
+P0AEA8,cysG,E. coli
+P0AEB2,dacA,E. coli
+P0AEB5,ynaI,E. coli
+P0AEB7,yoaB,E. coli
+P0AEC0,yoaE,E. coli
+P0AEC3,arcB,E. coli
+P0AEC5,barA,E. coli
+P0AED0,uspA,E. coli
+P0AED7,dapE,E. coli
+P0AED9,dcm,E. coli
+P0AEE1,dcrB,E. coli
+P0AEE3,degS,E. coli
+P0AEE5,mglB,E. coli
+P0AEF0,dnaC,E. coli
+P0AEF4,dpiA,E. coli
+P0AEF8,dppB,E. coli
+P0AEG1,dppC,E. coli
+P0AEG4,dsbA,E. coli
+P0AEG6,dsbC,E. coli
+P0AEH1,rseP,E. coli
+P0AEH5,elaB,E. coli
+P0AEI1,miaB,E. coli
+P0AEI4,rimO,E. coli
+P0AEI6,nudJ,E. coli
+P0AEJ2,entC,E. coli
+P0AEJ4,envZ,E. coli
+P0AEJ6,eutB,E. coli
+P0AEK2,fabG,E. coli
+P0AEK4,fabI,E. coli
+P0AEL0,fdoI,E. coli
+P0AEL6,fepB,E. coli
+P0AEM0,fkpB,E. coli
+P0AEM9,fliY,E. coli
+P0AEN1,fre,E. coli
+P0AEN8,fucU,E. coli
+P0AEP1,galP,E. coli
+P0AEP3,galU,E. coli
+P0AEP7,gcl,E. coli
+P0AEQ1,glcG,E. coli
+P0AEQ3,glnH,E. coli
+P0AEQ6,glnP,E. coli
+P0AER3,gltJ,E. coli
+P0AER5,gltK,E. coli
+P0AES0,gsp,E. coli
+P0AES4,gyrA,E. coli
+P0AES6,gyrB,E. coli
+P0AES9,hdeA,E. coli
+P0AET2,hdeB,E. coli
+P0AET5,hdeD,E. coli
+P0AET8,hdhA,E. coli
+P0AEU0,hisJ,E. coli
+P0AEU7,skp,E. coli
+P0AEV1,hnr,E. coli
+P0AEW4,cpdA,E. coli
+P0AEW6,gsk,E. coli
+P0AEW9,fruK,E. coli
+P0AEX3,kgtP,E. coli
+P0AEX5,prkB,E. coli
+P0AEX9,malE,E. coli
+P0AEY5,mdaB,E. coli
+P0AEZ1,metF,E. coli
+P0AEZ3,minD,E. coli
+P0AEZ9,moaB,E. coli
+P0AF03,mog,E. coli
+P0AF08,mrp,E. coli
+P0AF10,mtlR,E. coli
+P0AF12,mtnN,E. coli
+P0AF18,nagA,E. coli
+P0AF20,nagC,E. coli
+P0AF24,nagD,E. coli
+P0AF28,narL,E. coli
+P0AF32,narV,E. coli
+P0AF36,zapB,E. coli
+P0AF43,yjbB,E. coli
+P0AF48,yjbQ,E. coli
+P0AF50,yjbR,E. coli
+P0AF52,yjcD,E. coli
+P0AF54,yjcH,E. coli
+P0AF59,yjdI,E. coli
+P0AF63,nsrR,E. coli
+P0AF67,yjeE,E. coli
+P0AF70,yjeI,E. coli
+P0AF90,rraB,E. coli
+P0AF93,ridA,E. coli
+P0AF96,tabA,E. coli
+P0AF98,lptF,E. coli
+P0AFA2,narX,E. coli
+P0AFA7,nhaB,E. coli
+P0AFB1,nlpI,E. coli
+P0AFB5,glnL,E. coli
+P0AFB8,glnG,E. coli
+P0AFC3,nuoA,E. coli
+P0AFC7,nuoB,E. coli
+P0AFD1,nuoE,E. coli
+P0AFD4,nuoH,E. coli
+P0AFD6,nuoI,E. coli
+P0AFE8,nuoM,E. coli
+P0AFF0,nuoN,E. coli
+P0AFF2,nupC,E. coli
+P0AFF6,nusA,E. coli
+P0AFG0,nusG,E. coli
+P0AFG3,sucA,E. coli
+P0AFG6,sucB,E. coli
+P0AFG8,aceE,E. coli
+P0AFH8,osmY,E. coli
+P0AFI2,parC,E. coli
+P0AFI7,pdxH,E. coli
+P0AFJ1,phnA,E. coli
+P0AFJ5,phoB,E. coli
+P0AFJ7,pitA,E. coli
+P0AFK0,pmbA,E. coli
+P0AFK4,potB,E. coli
+P0AFK6,potC,E. coli
+P0AFK9,potD,E. coli
+P0AFL3,ppiA,E. coli
+P0AFL6,ppx,E. coli
+P0AFM4,psiF,E. coli
+P0AFM6,pspA,E. coli
+P0AFM9,pspB,E. coli
+P0AFP4,ybbO,E. coli
+P0AFP6,ybgI,E. coli
+P0AFP9,ybhR,E. coli
+P0AFQ7,ycfH,E. coli
+P0AFR0,rssA,E. coli
+P0AFR4,yciO,E. coli
+P0AFS3,folM,E. coli
+P0AFS7,ydiK,E. coli
+P0AFT2,yecS,E. coli
+P0AFT5,yehT,E. coli
+P0AFU8,ribC,E. coli
+P0AFW0,rfaH,E. coli
+P0AFW2,rmf,E. coli
+P0AFW4,rnk,E. coli
+P0AFW8,rof,E. coli
+P0AFX0,hpf,E. coli
+P0AFX4,rsd,E. coli
+P0AFX7,rseA,E. coli
+P0AFX9,rseB,E. coli
+P0AFY8,seqA,E. coli
+P0AFZ3,sspB,E. coli
+P0AG00,wzzE,E. coli
+P0AG03,ubiX,E. coli
+P0AG07,rpe,E. coli
+P0AG14,sohB,E. coli
+P0AG16,purF,E. coli
+P0AG18,purE,E. coli
+P0AG24,spoT,E. coli
+P0AG27,yibN,E. coli
+P0AG30,rho,E. coli
+P0AG40,ribF,E. coli
+P0AG44,rplQ,E. coli
+P0AG48,rplU,E. coli
+P0AG51,rpmD,E. coli
+P0AG55,rplF,E. coli
+P0AG59,rpsN,E. coli
+P0AG63,rpsQ,E. coli
+P0AG67,rpsA,E. coli
+P0AG76,sbcD,E. coli
+P0AG80,ugpB,E. coli
+P0AG82,pstS,E. coli
+P0AG84,yghA,E. coli
+P0AG86,secB,E. coli
+P0AG90,secD,E. coli
+P0AG93,secF,E. coli
+P0AG96,secE,E. coli
+P0AG99,secG,E. coli
+P0AGA2,secY,E. coli
+P0AGB0,serB,E. coli
+P0AGB6,rpoE,E. coli
+P0AGC3,slt,E. coli
+P0AGD1,sodC,E. coli
+P0AGD3,sodB,E. coli
+P0AGD7,ffh,E. coli
+P0AGE0,ssb,E. coli
+P0AGE6,yieF,E. coli
+P0AGE9,sucD,E. coli
+P0AGF2,ygdK,E. coli
+P0AGG0,thiL,E. coli
+P0AGG2,tesB,E. coli
+P0AGG4,trxC,E. coli
+P0AGG8,tldD,E. coli
+P0AGI1,rbsC,E. coli
+P0AGI8,trkA,E. coli
+P0AGJ2,trmH,E. coli
+P0AGJ5,yfiF,E. coli
+P0AGJ9,tyrS,E. coli
+P0AGK4,yhbY,E. coli
+P0AGK8,iscR,E. coli
+P0AGL7,rsmE,E. coli
+P0C018,rplR,E. coli
+P0C037,yaiE,E. coli
+P0C054,ibpA,E. coli
+P0C058,ibpB,E. coli
+P0C066,mltC,E. coli
+P0C0K3,rdoA,E. coli
+P0C0L2,osmC,E. coli
+P0C0L7,proP,E. coli
+P0C0R7,rlmE,E. coli
+P0C0S1,mscS,E. coli
+P0C0V0,degP,E. coli
+P0C7V9,METTL15,Human
+P0C8J6,gatY,E. coli
+P0CB39,cptA,E. coli
+P0CE48,tufB,E. coli
+P0CG19,rph,E. coli
+P0CW22,RPS17L,Human
+P10100,rlpA,E. coli
+P10121,ftsY,E. coli
+P10244,MYBL2,Human
+P10253,GAA,Human
+P10346,glnQ,E. coli
+P10371,hisA,E. coli
+P10378,entE,E. coli
+P10384,fadL,E. coli
+P10398,ARAF,Human
+P10408,secA,E. coli
+P10412,HIST1H1E,Human
+P10441,lpxB,E. coli
+P10515,DLAT,Human
+P10586,PTPRF,Human
+P10588,NR2F6,Human
+P10599,TXN,Human
+P10619,CTSA,Human
+P10620,MGST1,Human
+P10644,PRKAR1A,Human
+P10768,ESD,Human
+P10809,HSPD1,Human
+P10828,THRB,Human
+P10903,narK,E. coli
+P10907,ugpC,E. coli
+P10908,ugpQ,E. coli
+P10909,CLU,Human
+P11021,HSPA5,Human
+P11047,LAMC1,Human
+P11071,aceK,E. coli
+P11117,ACP2,Human
+P11142,HSPA8,Human
+P11166,SLC2A1,Human
+P11171,EPB41,Human
+P11172,UMPS,Human
+P11177,PDHB,Human
+P11182,DBT,Human
+P11234,RALB,Human
+P11279,LAMP1,Human
+P11310,ACADM,Human
+P11349,narH,E. coli
+P11350,narI,E. coli
+P11387,TOP1,Human
+P11388,TOP2A,Human
+P11413,G6PD,Human
+P11441,UBL4A,Human
+P11446,argC,E. coli
+P11447,argH,E. coli
+P11454,entF,E. coli
+P11474,ESRRA,Human
+P11498,PC,Human
+P11532,DMD,Human
+P11557,damX,E. coli
+P11586,MTHFD1,Human
+P11717,IGF2R,Human
+P11766,ADH5,Human
+P11802,CDK4,Human
+P11875,argS,E. coli
+P11880,murF,E. coli
+P11908,PRPS2,Human
+P11940,PABPC1,Human
+P12004,PCNA,Human
+P12008,aroC,E. coli
+P12081,HARS,Human
+P12236,SLC25A6,Human
+P12268,IMPDH2,Human
+P12270,TPR,Human
+P12273,PIP,Human
+P12277,CKB,Human
+P12281,moeA,E. coli
+P12295,ung,E. coli
+P12429,ANXA3,Human
+P12532,CKMT1A,Human
+P12694,BCKDHA,Human
+P12755,SKI,Human
+P12757,SKIL,Human
+P12758,udp,E. coli
+P12814,ACTN1,Human
+P12955,PEPD,Human
+P12956,XRCC6,Human
+P12994,ybhB,E. coli
+P12995,bioA,E. coli
+P12998,bioF,E. coli
+P13000,bioD1,E. coli
+P13001,bioH,E. coli
+P13009,metH,E. coli
+P13010,XRCC5,Human
+P13016,ampD,E. coli
+P13024,fdhE,E. coli
+P13029,katG,E. coli
+P13035,glpD,E. coli
+P13036,fecA,E. coli
+P13039,fes,E. coli
+P13056,NR2C1,Human
+P13073,COX4I1,Human
+P13196,ALAS1,Human
+P13284,IFI30,Human
+P13445,rpoS,E. coli
+P13458,sbcC,E. coli
+P13473,LAMP2,Human
+P13482,treA,E. coli
+P13489,RNH1,Human
+P13498,CYBA,Human
+P13518,csrD,E. coli
+P13521,SCG2,Human
+P13639,EEF2,Human
+P13667,PDIA4,Human
+P13674,P4HA1,Human
+P13693,TPT1,Human
+P13716,ALAD,Human
+P13797,PLS3,Human
+P13798,APEH,Human
+P13804,ETFA,Human
+P13857,rimL,E. coli
+P13929,ENO3,Human
+P13984,GTF2F2,Human
+P13995,MTHFD2,Human
+P14081,selB,E. coli
+P14174,MIF,Human
+P14314,PRKCSH,Human
+P14316,IRF2,Human
+P14324,FDPS,Human
+P14373,TRIM27,Human
+P14376,rcsC,E. coli
+P14406,COX7A2,Human
+P14407,fumB,E. coli
+P14550,AKR1A1,Human
+P14618,PKM,Human
+P14625,HSP90B1,Human
+P14635,CCNB1,Human
+P14735,IDE,Human
+P14854,COX6B1,Human
+P14859,POU2F1,Human
+P14866,HNRNPL,Human
+P14868,DARS,Human
+P14900,murD,E. coli
+P14923,JUP,Human
+P14927,UQCRB,Human
+P15034,pepP,E. coli
+P15038,helD,E. coli
+P15042,ligA,E. coli
+P15047,entA,E. coli
+P15067,glgX,E. coli
+P15078,cstA,E. coli
+P15082,srlR,E. coli
+P15121,AKR1B1,Human
+P15170,GSPT1,Human
+P15254,purL,E. coli
+P15286,flk,E. coli
+P15288,pepD,E. coli
+P15311,EZR,Human
+P15328,FOLR1,Human
+P15373,prlF,E. coli
+P15374,UCHL3,Human
+P15408,FOSL2,Human
+P15529,CD46,Human
+P15531,NME1,Human
+P15559,NQO1,Human
+P15586,GNS,Human
+P15639,purH,E. coli
+P15640,purD,E. coli
+P15723,dgt,E. coli
+P15735,PHKG2,Human
+P15770,aroE,E. coli
+P15822,HIVEP1,Human
+P15877,gcd,E. coli
+P15880,RPS2,Human
+P15923,TCF3,Human
+P15924,DSP,Human
+P15927,RPA2,Human
+P15977,malQ,E. coli
+P16066,NPR1,Human
+P16070,CD44,Human
+P16095,sdaA,E. coli
+P16104,H2AFX,Human
+P16152,CBR1,Human
+P16220,CREB1,Human
+P16278,GLB1,Human
+P16333,NCK1,Human
+P16384,miaA,E. coli
+P16403,HIST1H1C,Human
+P16431,hycE,E. coli
+P16435,POR,Human
+P16455,MGMT,Human
+P16456,selD,E. coli
+P16525,tus,E. coli
+P16528,iclR,E. coli
+P16615,ATP2A2,Human
+P16659,proS,E. coli
+P16681,phnB,E. coli
+P16692,phnP,E. coli
+P16700,cysP,E. coli
+P16703,cysM,E. coli
+P16926,mreC,E. coli
+P16930,FAH,Human
+P16949,STMN1,Human
+P16989,CSDA,Human
+P17028,ZNF24,Human
+P17029,ZKSCAN1,Human
+P17096,HMGA1,Human
+P17096-2,,Human
+P17109,menD,E. coli
+P17115,gutQ,E. coli
+P17117,nfsA,E. coli
+P17152,TMEM11,Human
+P17169,glmS,E. coli
+P17174,GOT1,Human
+P17252,PRKCA,Human
+P17275,JUNB,Human
+P17443,murG,E. coli
+P17444,betA,E. coli
+P17445,betB,E. coli
+P17446,betI,E. coli
+P17480,UBTF,Human
+P17535,JUND,Human
+P17544,ATF7,Human
+P17612,PRKACA,Human
+P17655,CAPN2,Human
+P17676,CEBPB,Human
+P17706,PTPN2,Human
+P17812,CTPS1,Human
+P17844,DDX5,Human
+P17846,cysI,E. coli
+P17854,cysH,E. coli
+P17858,PFKL,Human
+P17888,priA,E. coli
+P17931,LGALS3,Human
+P17952,murC,E. coli
+P17980,PSMC3,Human
+P17987,TCP1,Human
+P17993,ubiG,E. coli
+P18031,PTPN1,Human
+P18074,ERCC2,Human
+P18077,RPL35A,Human
+P18085,ARF4,Human
+P18124,RPL7,Human
+P18196,minC,E. coli
+P18206,VCL,Human
+P18335,argD,E. coli
+P18392,rstB,E. coli
+P18583,SON,Human
+P18615,RDBP,Human
+P18621,RPL17,Human
+P18669,PGAM1,Human
+P18754,RCC1,Human
+P18775,dmsA,E. coli
+P18776,dmsB,E. coli
+P18843,nadE,E. coli
+P18846,ATF1,Human
+P18858,LIG1,Human
+P18887,XRCC1,Human
+P18956,ggt,E. coli
+P19021,PAM,Human
+P19105,MYL12A,Human
+P19174,PLCG1,Human
+P19319,narZ,E. coli
+P19323,fhlA,E. coli
+P19338,NCL,Human
+P19367,HK1,Human
+P19387,POLR2C,Human
+P19388,POLR2E,Human
+P19404,NDUFV2,Human
+P19447,ERCC3,Human
+P19484,TFEB,Human
+P19525,EIF2AK2,Human
+P19623,SRM,Human
+P19624,pdxA,E. coli
+P19636,eutC,E. coli
+P19784,CSNK2A2,Human
+P19838,NFKB1,Human
+P19926,agp,E. coli
+P19971,TYMP,Human
+P20020,ATP2B1,Human
+P20042,EIF2S2,Human
+P20073,ANXA7,Human
+P20083,parE,E. coli
+P20099,bisC,E. coli
+P20248,CCNA2,Human
+P20290,BTF3,Human
+P20339,RAB5A,Human
+P20585,MSH3,Human
+P20605,fic,E. coli
+P20618,PSMB1,Human
+P20645,M6PR,Human
+P20674,COX5A,Human
+P20700,LMNB1,Human
+P20810,CAST,Human
+P20839,IMPDH1,Human
+P20936,RASA1,Human
+P20962,PTMS,Human
+P20966,fruA,E. coli
+P21127,CDK11B,Human
+P21151,fadA,E. coli
+P21165,pepQ,E. coli
+P21169,speC,E. coli
+P21170,speA,E. coli
+P21177,fadB,E. coli
+P21179,katE,E. coli
+P21266,GSTM3,Human
+P21281,ATP6V1B2,Human
+P21283,ATP6V1C1,Human
+P21291,CSRP1,Human
+P21333,FLNA,Human
+P21338,rna,E. coli
+P21362,yciF,E. coli
+P21363,yciE,E. coli
+P21365,yciC,E. coli
+P21367,ycaC,E. coli
+P21369,pncA,E. coli
+P21399,ACO1,Human
+P21499,rnr,E. coli
+P21507,srmB,E. coli
+P21513,rne,E. coli
+P21517,malZ,E. coli
+P21599,pykA,E. coli
+P21645,lpxD,E. coli
+P21675,TAF1,Human
+P21796,VDAC1,Human
+P21865,kdpD,E. coli
+P21866,kdpE,E. coli
+P21888,cysS,E. coli
+P21889,aspS,E. coli
+P21912,SDHB,Human
+P21926,CD9,Human
+P21953,BCKDHB,Human
+P21964,COMT,Human
+P22033,MUT,Human
+P22059,OSBP,Human
+P22061,PCMT1,Human
+P22087,FBL,Human
+P22102,GART,Human
+P22106,asnB,E. coli
+P22188,murE,E. coli
+P22234,PAICS,Human
+P22255,cysQ,E. coli
+P22256,gabT,E. coli
+P22259,pckA,E. coli
+P22307,SCP2,Human
+P22314,UBA1,Human
+P22333,add,E. coli
+P22523,mukB,E. coli
+P22524,mukE,E. coli
+P22525,ycbB,E. coli
+P22564,rihC,E. coli
+P22570,FDXR,Human
+P22626,HNRNPA2B1,Human
+P22634,murI,E. coli
+P22670,RFX1,Human
+P22681,CBL,Human
+P22694,PRKACB,Human
+P22695,UQCRC2,Human
+P22830,FECH,Human
+P22939,ispA,E. coli
+P23003,trmA,E. coli
+P23173,tnaB,E. coli
+P23193,TCEA1,Human
+P23200,mglC,E. coli
+P23246,SFPQ,Human
+P23256,malY,E. coli
+P23258,TUBG1,Human
+P23284,PPIB,Human
+P23367,mutL,E. coli
+P23368,ME2,Human
+P23381,WARS,Human
+P23396,RPS3,Human
+P23434,GCSH,Human
+P23497,SP100,Human
+P23511,NFYA,Human
+P23526,AHCY,Human
+P23528,CFL1,Human
+P23538,ppsA,E. coli
+P23588,EIF4B,Human
+P23634,ATP2B4,Human
+P23721,serC,E. coli
+P23786,CPT2,Human
+P23827,eco,E. coli
+P23830,pssA,E. coli
+P23836,phoP,E. coli
+P23837,phoQ,E. coli
+P23839,yicC,E. coli
+P23842,yfeA,E. coli
+P23843,oppA,E. coli
+P23847,dppA,E. coli
+P23857,pspE,E. coli
+P23865,prc,E. coli
+P23869,ppiB,E. coli
+P23871,hemH,E. coli
+P23873,hipB,E. coli
+P23874,hipA,E. coli
+P23878,fepC,E. coli
+P23882,fmt,E. coli
+P23886,cydC,E. coli
+P23893,hemL,E. coli
+P23894,htpX,E. coli
+P23908,argE,E. coli
+P23909,mutS,E. coli
+P23917,mak,E. coli
+P23919,DTYMK,Human
+P23921,RRM1,Human
+P23930,lnt,E. coli
+P24171,dcp,E. coli
+P24178,yffB,E. coli
+P24182,accC,E. coli
+P24183,fdnG,E. coli
+P24186,folD,E. coli
+P24193,hypE,E. coli
+P24205,msbB,E. coli
+P24228,dacB,E. coli
+P24230,recG,E. coli
+P24232,hmp,E. coli
+P24251,crl,E. coli
+P24252,ybgA,E. coli
+P24255,rpoN,E. coli
+P24468,NR2F2,Human
+P24534,EEF1B2,Human
+P24539,ATP5F1,Human
+P24554,radA,E. coli
+P24555,ptrB,E. coli
+P24666,ACP1,Human
+P24752,ACAT1,Human
+P24863,CCNC,Human
+P24928,POLR2A,Human
+P24941,CDK2,Human
+P25054,APC,Human
+P25098,ADRBK1,Human
+P25205,MCM3,Human
+P25311,AZGP1,Human
+P25325,MPST,Human
+P25397,tehB,E. coli
+P25398,RPS12,Human
+P25437,frmA,E. coli
+P25440,BRD2,Human
+P25490,YY1,Human
+P25516,acnA,E. coli
+P25519,hflX,E. coli
+P25522,mnmE,E. coli
+P25526,gabD,E. coli
+P25534,ubiH,E. coli
+P25535,visC,E. coli
+P25536,yhdE,E. coli
+P25539,ribD,E. coli
+P25552,gppA,E. coli
+P25553,aldA,E. coli
+P25665,metE,E. coli
+P25666,htrL,E. coli
+P25685,DNAJB1,Human
+P25705,ATP5A1,Human
+P25714,yidC,E. coli
+P25718,malS,E. coli
+P25738,msyB,E. coli
+P25740,rfaG,E. coli
+P25741,rfaP,E. coli
+P25742,rfaQ,E. coli
+P25745,mnmA,E. coli
+P25746,hflD,E. coli
+P25748,galS,E. coli
+P25786,PSMA1,Human
+P25787,PSMA2,Human
+P25788,PSMA3,Human
+P25789,PSMA4,Human
+P25888,rhlE,E. coli
+P25894,yggG,E. coli
+P25906,ydbC,E. coli
+P26038,MSN,Human
+P26196,DDX6,Human
+P26232,CTNNA2,Human
+P26281,folK,E. coli
+P26358,DNMT1,Human
+P26368,U2AF2,Human
+P26373,RPL13,Human
+P26440,IVD,Human
+P26447,S100A4,Human
+P26459,appC,E. coli
+P26583,HMGB2,Human
+P26599,PTBP1,Human
+P26612,amyA,E. coli
+P26616,maeA,E. coli
+P26639,TARS,Human
+P26640,VARS,Human
+P26641,EEF1G,Human
+P26646,yhdH,E. coli
+P26647,plsC,E. coli
+P26648,ftsP,E. coli
+P26649,glgS,E. coli
+P26885,FKBP2,Human
+P27105,STOM,Human
+P27127,rfaB,E. coli
+P27128,rfaI,E. coli
+P27144,AK4,Human
+P27240,rfaY,E. coli
+P27242,waaU,E. coli
+P27247,plsX,E. coli
+P27248,gcvT,E. coli
+P27249,glnD,E. coli
+P27250,yjgB,E. coli
+P27278,nadR,E. coli
+P27298,prlC,E. coli
+P27300,lpxK,E. coli
+P27302,tktA,E. coli
+P27303,emrA,E. coli
+P27305,gluQ,E. coli
+P27306,sthA,E. coli
+P27348,YWHAQ,Human
+P27361,MAPK3,Human
+P27431,ycfD,E. coli
+P27434,rodZ,E. coli
+P27448,MARK3,Human
+P27449,ATP6V0C,Human
+P27540,ARNT,Human
+P27550,acs,E. coli
+P27635,RPL10,Human
+P27694,RPA1,Human
+P27695,APEX1,Human
+P27707,DCK,Human
+P27708,CAD,Human
+P27797,CALR,Human
+P27816,MAP4,Human
+P27824,CANX,Human
+P27828,wecB,E. coli
+P27829,wecC,E. coli
+P27830,rffG,E. coli
+P27833,rffA,E. coli
+P27838,cyaY,E. coli
+P27848,yigL,E. coli
+P27862,yigZ,E. coli
+P28062,PSMB8,Human
+P28066,PSMA5,Human
+P28070,PSMB4,Human
+P28072,PSMB6,Human
+P28074,PSMB5,Human
+P28246,bcr,E. coli
+P28248,dcd,E. coli
+P28249,asmA,E. coli
+P28304,qorA,E. coli
+P28305,pabC,E. coli
+P28331,NDUFS1,Human
+P28340,POLD1,Human
+P28347,TEAD1,Human
+P28356,HOXD9,Human
+P28482,MAPK1,Human
+P28629,adiA,E. coli
+P28630,holA,E. coli
+P28631,holB,E. coli
+P28635,metQ,E. coli
+P28702,RXRB,Human
+P28715,ERCC5,Human
+P28838,LAP3,Human
+P28861,fpr,E. coli
+P28903,nrdD,E. coli
+P28904,treC,E. coli
+P28905,holC,E. coli
+P29012,dadX,E. coli
+P29013,ycgB,E. coli
+P29018,cydD,E. coli
+P29083,GTF2E1,Human
+P29084,GTF2E2,Human
+P29131,ftsN,E. coli
+P29144,TPP2,Human
+P29208,menC,E. coli
+P29217,yceH,E. coli
+P29218,IMPA1,Human
+P29353,SHC1,Human
+P29373,CRABP2,Human
+P29374,ARID4A,Human
+P29375,KDM5A,Human
+P29401,TKT,Human
+P29508,SERPINB3,Human
+P29590,PML,Human
+P29680,hemE,E. coli
+P29692,EEF1D,Human
+P29745,pepT,E. coli
+P30011,nadC,E. coli
+P30014,rnt,E. coli
+P30040,ERP29,Human
+P30041,PRDX6,Human
+P30042,C21orf33,Human
+P30043,BLVRB,Human
+P30044,PRDX5,Human
+P30046,DDT,Human
+P30047,GCHFR,Human
+P30048,PRDX3,Human
+P30049,ATP5D,Human
+P30050,RPL12,Human
+P30084,ECHS1,Human
+P30085,CMPK1,Human
+P30086,PEBP1,Human
+P30101,PDIA3,Human
+P30125,leuB,E. coli
+P30126,leuD,E. coli
+P30136,thiC,E. coli
+P30137,thiE,E. coli
+P30138,thiF,E. coli
+P30153,PPP2R1A,Human
+P30154,PPP2R1B,Human
+P30177,ybiB,E. coli
+P30178,ybiC,E. coli
+P30260,CDC27,Human
+P30291,WEE1,Human
+P30405,PPIF,Human
+P30414,NKTR,Human
+P30419,NMT1,Human
+P30508,HLA-C,Human
+P30519,HMOX2,Human
+P30520,ADSS,Human
+P30533,LRPAP1,Human
+P30566,ADSL,Human
+P30622,CLIP1,Human
+P30626,SRI,Human
+P30711,GSTT1,Human
+P30740,SERPINB1,Human
+P30744,sdaB,E. coli
+P30748,moaD,E. coli
+P30749,moaE,E. coli
+P30750,metN,E. coli
+P30825,SLC7A1,Human
+P30837,ALDH1B1,Human
+P30838,ALDH3A1,Human
+P30843,basR,E. coli
+P30847,baeS,E. coli
+P30850,rnb,E. coli
+P30855,evgS,E. coli
+P30859,artI,E. coli
+P30860,artJ,E. coli
+P30863,dkgB,E. coli
+P30864,yafC,E. coli
+P30870,glnE,E. coli
+P30871,ygiF,E. coli
+P30876,POLR2B,Human
+P30958,mfd,E. coli
+P31040,SDHA,Human
+P31057,panB,E. coli
+P31060,modF,E. coli
+P31063,yedD,E. coli
+P31064,yedE,E. coli
+P31069,kch,E. coli
+P31119,aas,E. coli
+P31120,glmM,E. coli
+P31130,ydeI,E. coli
+P31131,ydeJ,E. coli
+P31133,potF,E. coli
+P31142,sseA,E. coli
+P31150,GDI1,Human
+P31153,MAT2A,Human
+P31224,acrB,E. coli
+P31327,CPS1,Human
+P31350,RRM2,Human
+P31433,yicH,E. coli
+P31455,yidR,E. coli
+P31460,dgoR,E. coli
+P31473,ravA,E. coli
+P31475,yieP,E. coli
+P31483,TIA1,Human
+P31547,metI,E. coli
+P31550,thiB,E. coli
+P31554,lptD,E. coli
+P31600,nfrA,E. coli
+P31658,hchA,E. coli
+P31663,panC,E. coli
+P31677,otsA,E. coli
+P31678,otsB,E. coli
+P31680,djlA,E. coli
+P31689,DNAJA1,Human
+P31801,chaA,E. coli
+P31802,narP,E. coli
+P31806,nnr,E. coli
+P31808,yciK,E. coli
+P31825,yfiC,E. coli
+P31930,UQCRC1,Human
+P31937,HIBADH,Human
+P31939,ATIC,Human
+P31942,HNRNPH3,Human
+P31943,HNRNPH1,Human
+P31944,CASP14,Human
+P31946,YWHAB,Human
+P31947,SFN,Human
+P31948,STIP1,Human
+P31949,S100A11,Human
+P31979,nuoF,E. coli
+P32004,L1CAM,Human
+P32099,lplA,E. coli
+P32119,PRDX2,Human
+P32121,ARRB2,Human
+P32131,hemN,E. coli
+P32132,typA,E. coli
+P32140,yihS,E. coli
+P32144,yihW,E. coli
+P32157,yiiM,E. coli
+P32162,yiiS,E. coli
+P32173,mobA,E. coli
+P32176,fdoG,E. coli
+P32320,CDA,Human
+P32321,DCTD,Human
+P32322,PYCR1,Human
+P32519,ELF1,Human
+P32662,gph,E. coli
+P32664,nudC,E. coli
+P32669,fsaB,E. coli
+P32680,yjaG,E. coli
+P32684,rluF,E. coli
+P32705,actP,E. coli
+P32754,HPD,Human
+P32780,GTF2H1,Human
+P32929,CTH,Human
+P32969,RPL9,Human
+P33012,sbmC,E. coli
+P33018,yeiG,E. coli
+P33030,yeiR,E. coli
+P33136,mdoG,E. coli
+P33176,KIF5B,Human
+P33195,gcvP,E. coli
+P33218,yebE,E. coli
+P33219,yebF,E. coli
+P33221,purT,E. coli
+P33224,aidB,E. coli
+P33232,lldD,E. coli
+P33240,CSTF2,Human
+P33316,DUT,Human
+P33355,yehS,E. coli
+P33358,mlrA,E. coli
+P33360,yehX,E. coli
+P33362,osmF,E. coli
+P33363,bglX,E. coli
+P33368,yohF,E. coli
+P33527,ABCC1,Human
+P33570,tktB,E. coli
+P33590,nikA,E. coli
+P33599,nuoC,E. coli
+P33602,nuoG,E. coli
+P33607,nuoL,E. coli
+P33643,rluD,E. coli
+P33644,yfiH,E. coli
+P33913,yejA,E. coli
+P33919,yejH,E. coli
+P33920,yejK,E. coli
+P33931,ccmA,E. coli
+P33937,napA,E. coli
+P33981,TTK,Human
+P33991,MCM4,Human
+P33992,MCM5,Human
+P33993,MCM7,Human
+P34059,GALNS,Human
+P34209,ydcF,E. coli
+P34896,SHMT1,Human
+P34897,SHMT2,Human
+P34932,HSPA4,Human
+P34949,MPI,Human
+P35221,CTNNA1,Human
+P35232,PHB,Human
+P35237,SERPINB6,Human
+P35241,RDX,Human
+P35244,RPA3,Human
+P35249,RFC4,Human
+P35250,RFC2,Human
+P35251,RFC1,Human
+P35268,RPL22,Human
+P35269,GTF2F1,Human
+P35270,SPR,Human
+P35340,ahpF,E. coli
+P35520,CBS,Human
+P35579,MYH9,Human
+P35580,MYH10,Human
+P35606,COPB2,Human
+P35610,SOAT1,Human
+P35613,BSG,Human
+P35637,FUS,Human
+P35658,NUP214,Human
+P35659,DEK,Human
+P35813,PPM1A,Human
+P35908,KRT2,Human
+P35914,HMGCL,Human
+P35998,PSMC2,Human
+P36404,ARL2,Human
+P36405,ARL3,Human
+P36507,MAP2K2,Human
+P36542,ATP5C1,Human
+P36543,ATP6V1E1,Human
+P36551,CPOX,Human
+P36553,hemF,E. coli
+P36562,cobT,E. coli
+P36578,RPL4,Human
+P36639,NUDT1,Human
+P36649,cueO,E. coli
+P36655,dsbD,E. coli
+P36659,cbpA,E. coli
+P36672,treB,E. coli
+P36680,zapD,E. coli
+P36683,acnB,E. coli
+P36767,rdgC,E. coli
+P36776,LONP1,Human
+P36871,PGM1,Human
+P36873,PPP1CC,Human
+P36879,yadG,E. coli
+P36915,GNL1,Human
+P36929,rsmB,E. coli
+P36938,pgm,E. coli
+P36952,SERPINB5,Human
+P36954,POLR2I,Human
+P36957,DLST,Human
+P36969,GPX4,Human
+P36979,rlmN,E. coli
+P36999,rlmA,E. coli
+P37001,pagP,E. coli
+P37005,lasT,E. coli
+P37019,clcA,E. coli
+P37025,ligT,E. coli
+P37028,btuF,E. coli
+P37051,purU,E. coli
+P37095,pepB,E. coli
+P37108,SRP14,Human
+P37128,nudK,E. coli
+P37147,fxsA,E. coli
+P37177,ptsP,E. coli
+P37182,hybD,E. coli
+P37188,gatB,E. coli
+P37194,slp,E. coli
+P37197,yhjA,E. coli
+P37198,NUP62,Human
+P37235,HPCAL1,Human
+P37268,FDFT1,Human
+P37313,dppF,E. coli
+P37325,ybcH,E. coli
+P37329,modA,E. coli
+P37330,glcB,E. coli
+P37338,csiR,E. coli
+P37339,lhgO,E. coli
+P37342,yjjI,E. coli
+P37344,pspF,E. coli
+P37348,yecE,E. coli
+P37349,dhaM,E. coli
+P37353,menE,E. coli
+P37387,xylF,E. coli
+P37440,ucpA,E. coli
+P37595,iaaA,E. coli
+P37617,zntA,E. coli
+P37624,yhiH,E. coli
+P37626,yhiI,E. coli
+P37631,yhiN,E. coli
+P37634,yhiR,E. coli
+P37636,mdtE,E. coli
+P37637,mdtF,E. coli
+P37642,yhjD,E. coli
+P37645,yhjG,E. coli
+P37647,kdgK,E. coli
+P37648,yhjJ,E. coli
+P37649,yhjK,E. coli
+P37665,yiaD,E. coli
+P37666,ghrB,E. coli
+P37682,yiaU,E. coli
+P37685,aldB,E. coli
+P37689,gpmI,E. coli
+P37690,envC,E. coli
+P37691,yibQ,E. coli
+P37692,rfaF,E. coli
+P37744,rmlA1,E. coli
+P37745,rfbC,E. coli
+P37746,rfbX,E. coli
+P37747,glf,E. coli
+P37749,wbbI,E. coli
+P37750,wbbJ,E. coli
+P37751,wbbK,E. coli
+P37757,yddE,E. coli
+P37758,narU,E. coli
+P37759,rfbB,E. coli
+P37760,rfbD,E. coli
+P37765,rluB,E. coli
+P37767,yfhH,E. coli
+P37773,mpl,E. coli
+P37774,yecC,E. coli
+P37802,TAGLN2,Human
+P37837,TALDO1,Human
+P37902,gltI,E. coli
+P37903,uspF,E. coli
+P38038,cysJ,E. coli
+P38051,menF,E. coli
+P38097,yegE,E. coli
+P38117,ETFB,Human
+P38159,RBMX,Human
+P38398,BRCA1,Human
+P38432,COIL,Human
+P38435,GGCX,Human
+P38489,nfnB,E. coli
+P38506,ygdG,E. coli
+P38521,yggL,E. coli
+P38571,LIPA,Human
+P38606,ATP6V1A,Human
+P38646,HSPA9,Human
+P38683,torT,E. coli
+P38919,EIF4A3,Human
+P38935,IGHMBP2,Human
+P39019,RPS19,Human
+P39023,RPL3,Human
+P39099,degQ,E. coli
+P39172,znuA,E. coli
+P39173,yeaD,E. coli
+P39176,erfK,E. coli
+P39177,uspG,E. coli
+P39180,flu,E. coli
+P39187,ytfJ,E. coli
+P39199,prmB,E. coli
+P39265,alsB,E. coli
+P39280,yjeK,E. coli
+P39285,yjeP,E. coli
+P39286,rsgA,E. coli
+P39298,yjfP,E. coli
+P39310,ytfB,E. coli
+P39315,qorB,E. coli
+P39321,tamB,E. coli
+P39325,ytfQ,E. coli
+P39337,yjgM,E. coli
+P39342,yjgR,E. coli
+P39353,yjhC,E. coli
+P39356,yjhU,E. coli
+P39366,sgcX,E. coli
+P39371,nanM,E. coli
+P39401,mdoB,E. coli
+P39406,rsmC,E. coli
+P39407,yjjU,E. coli
+P39408,yjjV,E. coli
+P39411,yjjX,E. coli
+P39451,adhP,E. coli
+P39452,nrdE,E. coli
+P39453,torS,E. coli
+P39656,DDOST,Human
+P39687,ANP32A,Human
+P39748,FEN1,Human
+P39829,garD,E. coli
+P39830,ybaL,E. coli
+P39831,ydfG,E. coli
+P39838,rcsD,E. coli
+P39880,CUX1,Human
+P40120,mdoD,E. coli
+P40121,CAPG,Human
+P40191,pdxK,E. coli
+P40222,TXLNA,Human
+P40227,CCT6A,Human
+P40261,NNMT,Human
+P40424,PBX1,Human
+P40425,PBX2,Human
+P40429,RPL13A,Human
+P40616,ARL1,Human
+P40763,STAT3,Human
+P40818,USP8,Human
+P40874,solA,E. coli
+P40925,MDH1,Human
+P40926,MDH2,Human
+P40937,RFC5,Human
+P40938,RFC3,Human
+P40939,HADHA,Human
+P41052,mltB,E. coli
+P41091,EIF2S3,Human
+P41208,CETN2,Human
+P41212,ETV6,Human
+P41214,EIF2D,Human
+P41223,BUD31,Human
+P41227,NAA10,Human
+P41240,CSK,Human
+P41247,PNPLA4,Human
+P41250,GARS,Human
+P41252,IARS,Human
+P41407,azoR,E. coli
+P41409,rihA,E. coli
+P41567,EIF1,Human
+P41743,PRKCI,Human
+P42025,ACTR1B,Human
+P42126,ECI1,Human
+P42166,TMPO,Human
+P42167,TMPO,Human
+P42224,STAT1,Human
+P42226,STAT6,Human
+P42285,SKIV2L2,Human
+P42330,AKR1C3,Human
+P42345,MTOR,Human
+P42356,PI4KA,Human
+P42566,EPS15,Human
+P42568,MLLT3,Human
+P42575,CASP2,Human
+P42588,patA,E. coli
+P42593,fadH,E. coli
+P42596,rlmG,E. coli
+P42599,ygjR,E. coli
+P42604,uxaA,E. coli
+P42616,yqjC,E. coli
+P42620,yqjG,E. coli
+P42632,tdcE,E. coli
+P42641,obgE,E. coli
+P42677,RPS27,Human
+P42694,HELZ,Human
+P42695,NCAPD3,Human
+P42696,RBM34,Human
+P42702,LIFR,Human
+P42704,LRPPRC,Human
+P42765,ACAA2,Human
+P42766,RPL35,Human
+P42771,CDKN2A,Human
+P42785,PRCP,Human
+P42858,HTT,Human
+P42892,ECE1,Human
+P43034,PAFAH1B1,Human
+P43121,MCAM,Human
+P43243,MATR3,Human
+P43246,MSH2,Human
+P43304,GPD2,Human
+P43307,SSR1,Human
+P43329,hrpA,E. coli
+P43337,nudL,E. coli
+P43340,ycaK,E. coli
+P43353,ALDH3B1,Human
+P43357,MAGEA3,Human
+P43360,MAGEA6,Human
+P43365,MAGEA12,Human
+P43487,RANBP1,Human
+P43490,NAMPT,Human
+P43671,pqiB,E. coli
+P43672,uup,E. coli
+P43686,PSMC4,Human
+P43897,TSFM,Human
+P45395,kdsD,E. coli
+P45424,yhcH,E. coli
+P45425,nanK,E. coli
+P45464,lpoA,E. coli
+P45469,yraR,E. coli
+P45470,yhbO,E. coli
+P45523,fkpA,E. coli
+P45530,tusB,E. coli
+P45537,yhfK,E. coli
+P45577,proQ,E. coli
+P45578,luxS,E. coli
+P45579,ybdH,E. coli
+P45748,rimN,E. coli
+P45799,nudE,E. coli
+P45800,yrfF,E. coli
+P45880,VDAC2,Human
+P45954,ACADSB,Human
+P45955,ybgF,E. coli
+P45974,USP5,Human
+P45984,MAPK9,Human
+P45985,MAP2K4,Human
+P46013,MKI67,Human
+P46019,PHKA2,Human
+P46020,PHKA1,Human
+P46060,RANGAP1,Human
+P46063,RECQL,Human
+P46068,dsdC,E. coli
+P46087,NOP2,Human
+P46108,CRK,Human
+P46109,CRKL,Human
+P46118,hexR,E. coli
+P46125,yedI,E. coli
+P46130,ybhC,E. coli
+P46199,MTIF2,Human
+P46379,BAG6,Human
+P46459,NSF,Human
+P46474,yhdP,E. coli
+P46734,MAP2K3,Human
+P46736,BRCC3,Human
+P46776,RPL27A,Human
+P46777,RPL5,Human
+P46778,RPL21,Human
+P46779,RPL28,Human
+P46781,RPS9,Human
+P46782,RPS5,Human
+P46783,RPS10,Human
+P46837,yhgF,E. coli
+P46852,yhhW,E. coli
+P46853,yhhX,E. coli
+P46859,gntK,E. coli
+P46926,GNPDA1,Human
+P46934,NEDD4,Human
+P46937,YAP1,Human
+P46939,UTRN,Human
+P46940,IQGAP1,Human
+P46977,STT3A,Human
+P47224,RABIF,Human
+P47712,PLA2G4A,Human
+P47755,CAPZA2,Human
+P47756,CAPZB,Human
+P47813,EIF1AX,Human
+P47897,QARS,Human
+P47914,RPL29,Human
+P47974,ZFP36L2,Human
+P47985,UQCRFS1,Human
+P48047,ATP5O,Human
+P48147,PREP,Human
+P48163,ME1,Human
+P48200,IREB2,Human
+P48378,RFX2,Human
+P48382,RFX5,Human
+P48444,ARCN1,Human
+P48449,LSS,Human
+P48454,PPP3CC,Human
+P48506,GCLC,Human
+P48507,GCLM,Human
+P48556,PSMD8,Human
+P48634,PRRC2A,Human
+P48637,GSS,Human
+P48643,CCT5,Human
+P48723,HSPA13,Human
+P48730,CSNK1D,Human
+P48735,IDH2,Human
+P48739,PITPNB,Human
+P48960,CD97,Human
+P49005,POLD2,Human
+P49023,PXN,Human
+P49116,NR2C2,Human
+P49137,MAPKAPK2,Human
+P49189,ALDH9A1,Human
+P49207,RPL34,Human
+P49247,RPIA,Human
+P49257,LMAN1,Human
+P49321,NASP,Human
+P49326,FMO5,Human
+P49327,FASN,Human
+P49354,FNTA,Human
+P49356,CHURC1-FNTB,Human
+P49366,DHPS,Human
+P49368,CCT3,Human
+P49406,MRPL19,Human
+P49407,ARRB1,Human
+P49411,TUFM,Human
+P49419,ALDH7A1,Human
+P49454,CENPF,Human
+P49458,SRP9,Human
+P49585,PCYT1A,Human
+P49588,AARS,Human
+P49589,CARS,Human
+P49590,HARSL,Human
+P49591,SARS,Human
+P49593,PPM1F,Human
+P49642,PRIM1,Human
+P49643,PRIM2,Human
+P49674,CSNK1E,Human
+P49711,CTCF,Human
+P49720,PSMB3,Human
+P49721,PSMB2,Human
+P49736,MCM2,Human
+P49748,ACADVL,Human
+P49750,YLPM1,Human
+P49755,TMED10,Human
+P49756,RBM25,Human
+P49757,NUMB,Human
+P49760,CLK2,Human
+P49761,CLK3,Human
+P49770,EIF2B2,Human
+P49773,HINT1,Human
+P49790,NUP153,Human
+P49792,RANBP2,Human
+P49821,NDUFV1,Human
+P49841,GSK3B,Human
+P49848,TAF6,Human
+P49902,NT5C2,Human
+P49903,SEPHS1,Human
+P49914,MTHFS,Human
+P49915,GMPS,Human
+P49916,LIG3,Human
+P49959,MRE11A,Human
+P50213,IDH3A,Human
+P50224,SULT1A3,Human
+P50238,CRIP1,Human
+P50336,PPOX,Human
+P50395,GDI2,Human
+P50402,EMD,Human
+P50416,CPT1A,Human
+P50454,SERPINH1,Human
+P50456,mlc,E. coli
+P50465,nei,E. coli
+P50502,ST13,Human
+P50552,VASP,Human
+P50570,DNM2,Human
+P50579,METAP2,Human
+P50583,NUDT2,Human
+P50613,CDK7,Human
+P50747,HLCS,Human
+P50748,KNTC1,Human
+P50750,CDK9,Human
+P50851,LRBA,Human
+P50897,PPT1,Human
+P50914,RPL14,Human
+P50990,CCT8,Human
+P50991,CCT4,Human
+P50995,ANXA11,Human
+P51003,PAPOLA,Human
+P51024,yaiL,E. coli
+P51114,FXR1,Human
+P51116,FXR2,Human
+P51148,RAB5C,Human
+P51149,RAB7A,Human
+P51151,RAB9A,Human
+P51397,DAP,Human
+P51398,DAP3,Human
+P51452,DUSP3,Human
+P51511,MMP15,Human
+P51531,SMARCA2,Human
+P51532,SMARCA4,Human
+P51553,IDH3G,Human
+P51570,GALK1,Human
+P51571,SSR4,Human
+P51572,BCAP31,Human
+P51580,TPMT,Human
+P51608,MECP2,Human
+P51610,HCFC1,Human
+P51617,IRAK1,Human
+P51648,ALDH3A2,Human
+P51659,HSD17B4,Human
+P51665,PSMD7,Human
+P51692,STAT5B,Human
+P51784,USP11,Human
+P51809,VAMP7,Human
+P51812,RPS6KA3,Human
+P51825,AFF1,Human
+P51858,HDGF,Human
+P51946,CCNH,Human
+P51970,NDUFA8,Human
+P51981,ycjG,E. coli
+P51991,HNRNPA3,Human
+P52007,yecM,E. coli
+P52037,ygfF,E. coli
+P52061,rdgB,E. coli
+P52073,glcE,E. coli
+P52076,qseB,E. coli
+P52086,cobC,E. coli
+P52095,ldcC,E. coli
+P52096,yaeR,E. coli
+P52097,tilS,E. coli
+P52108,rstA,E. coli
+P52209,PGD,Human
+P52272,HNRNPM,Human
+P52292,KPNA2,Human
+P52294,KPNA1,Human
+P52298,NCBP2,Human
+P52306,RAP1GDS1,Human
+P52429,DGKE,Human
+P52434,POLR2H,Human
+P52564,MAP2K6,Human
+P52565,ARHGDIA,Human
+P52569,SLC7A2,Human
+P52594,AGFG1,Human
+P52597,HNRNPF,Human
+P52643,ldhA,E. coli
+P52647,ydbK,E. coli
+P52697,pgl,E. coli
+P52701,MSH6,Human
+P52732,KIF11,Human
+P52747,ZNF143,Human
+P52758,HRSP12,Human
+P52788,SMS,Human
+P52789,HK2,Human
+P52815,SLC25A10,Human
+P52888,THOP1,Human
+P52907,CAPZA1,Human
+P52943,CRIP2,Human
+P52948,NUP98,Human
+P53004,BLVRA,Human
+P53007,SLC25A1,Human
+P53041,PPP5C,Human
+P53350,PLK1,Human
+P53365,ARFIP2,Human
+P53367,ARFIP1,Human
+P53384,NUBP1,Human
+P53396,ACLY,Human
+P53582,METAP1,Human
+P53597,SUCLG1,Human
+P53602,MVD,Human
+P53609,PGGT1B,Human
+P53618,COPB1,Human
+P53621,COPA,Human
+P53634,CTSC,Human
+P53675,CLTCL1,Human
+P53680,AP2S1,Human
+P53985,SLC16A1,Human
+P53990,IST1,Human
+P53992,SEC24C,Human
+P53999,SUB1,Human
+P54098,POLG,Human
+P54105,CLNS1A,Human
+P54132,BLM,Human
+P54136,RARS,Human
+P54198,HIRA,Human
+P54259,ATN1,Human
+P54274,TERF1,Human
+P54278,PMS2,Human
+P54577,YARS,Human
+P54578,USP14,Human
+P54619,PRKAG1,Human
+P54709,ATP1B3,Human
+P54725,RAD23A,Human
+P54727,RAD23B,Human
+P54750,PDE1A,Human
+P54802,NAGLU,Human
+P54819,AK2,Human
+P54868,HMGCS2,Human
+P54886,ALDH18A1,Human
+P54901,csiE,E. coli
+P54920,NAPA,Human
+P55010,EIF5,Human
+P55011,SLC12A2,Human
+P55036,PSMD4,Human
+P55039,DRG2,Human
+P55055,NR1H2,Human
+P55060,CSE1L,Human
+P55072,VCP,Human
+P55081,MFAP1,Human
+P55084,HADHB,Human
+P55135,rlmD,E. coli
+P55145,MANF,Human
+P55201,BRPF1,Human
+P55209,NAP1L1,Human
+P55263,ADK,Human
+P55265,ADAR,Human
+P55265-3,ADAR,Human
+P55317,FOXA1,Human
+P55327,TPD52,Human
+P55734,ygaP,E. coli
+P55735,SEC13,Human
+P55769,NHP2L1,Human
+P55786,NPEPPS,Human
+P55795,HNRNPH2,Human
+P55809,OXCT1,Human
+P55884,EIF3B,Human
+P56182,RRP1,Human
+P56192,MARS,Human
+P56258,wecF,E. coli
+P56262,ysgA,E. coli
+P56270,MAZ,Human
+P56282,POLE2,Human
+P56385,ATP5I,Human
+P56537,EIF6,Human
+P56545,CTBP2,Human
+P56556,NDUFA6,Human
+P56580,srlE,E. coli
+P56962,STX17,Human
+P57060,RWDD2B,Human
+P57081,WDR4,Human
+P57088,TMEM33,Human
+P57678,GEMIN4,Human
+P57737,CORO7,Human
+P57740,NUP107,Human
+P57764,GSDMD,Human
+P57772,EEFSEC,Human
+P58107,EPPK1,Human
+P58511,FAM165B,Human
+P58546,MTPN,Human
+P59998,ARPC4,Human
+P60059,SEC61G,Human
+P60174,TPI1,Human
+P60228,EIF3E,Human
+P60240,rapA,E. coli
+P60293,mukF,E. coli
+P60340,truB,E. coli
+P60390,rsmH,E. coli
+P60422,rplB,E. coli
+P60438,rplC,E. coli
+P60468,SEC61B,Human
+P60510,PPP4C,Human
+P60546,gmk,E. coli
+P60560,guaC,E. coli
+P60595,hisH,E. coli
+P60604,UBE2G2,Human
+P60624,rplX,E. coli
+P60651,speB,E. coli
+P60660,MYL6,Human
+P60664,hisF,E. coli
+P60716,lipA,E. coli
+P60723,rplD,E. coli
+P60752,msbA,E. coli
+P60757,hisG,E. coli
+P60785,lepA,E. coli
+P60842,EIF4A1,Human
+P60866,RPS20,Human
+P60872,yidE,E. coli
+P60891,PRPS1,Human
+P60900,PSMA6,Human
+P60903,S100A10,Human
+P60906,hisS,E. coli
+P60953,CDC42,Human
+P60955,lgt,E. coli
+P60981,DSTN,Human
+P61006,RAB8A,Human
+P61009,SPCS3,Human
+P61019,RAB2A,Human
+P61020,RAB5B,Human
+P61026,RAB10,Human
+P61081,UBE2M,Human
+P61086,UBE2K,Human
+P61088,UBE2N,Human
+P61106,RAB14,Human
+P61158,ACTR3,Human
+P61160,ACTR2,Human
+P61163,ACTR1A,Human
+P61175,rplV,E. coli
+P61201,COPS2,Human
+P61221,ABCE1,Human
+P61224,RAP1B,Human
+P61244,MAX,Human
+P61247,RPS3A,Human
+P61254,RPL26,Human
+P61289,PSME3,Human
+P61313,RPL15,Human
+P61316,lolA,E. coli
+P61320,lolB,E. coli
+P61353,RPL27,Human
+P61457,PCBD1,Human
+P61513,RPL37A,Human
+P61517,can,E. coli
+P61586,RHOA,Human
+P61604,HSPE1,Human
+P61619,SEC61A1,Human
+P61626,LYZ,Human
+P61714,ribE,E. coli
+P61758,VBP1,Human
+P61764,STXBP1,Human
+P61769,B2M,Human
+P61803,DAD1,Human
+P61889,mdh,E. coli
+P61923,COPZ1,Human
+P61949,fldA,E. coli
+P61960,UFM1,Human
+P61962,DCAF7,Human
+P61964,WDR5,Human
+P61966,AP1S1,Human
+P61970,NUTF2,Human
+P61978,HNRNPK,Human
+P61981,YWHAG,Human
+P62081,RPS7,Human
+P62136,PPP1CA,Human
+P62140,PPP1CB,Human
+P62158,CALM1,Human
+P62191,PSMC1,Human
+P62195,PSMC5,Human
+P62241,RPS8,Human
+P62244,RPS15A,Human
+P62249,RPS16,Human
+P62253,UBE2G1,Human
+P62256,UBE2H,Human
+P62258,YWHAE,Human
+P62263,RPS14,Human
+P62266,RPS23,Human
+P62269,RPS18,Human
+P62273,RPS29,Human
+P62277,RPS13,Human
+P62280,RPS11,Human
+P62304,SNRPE,Human
+P62306,SNRPF,Human
+P62308,SNRPG,Human
+P62310,LSM3,Human
+P62312,LSM6,Human
+P62314,SNRPD1,Human
+P62316,SNRPD2,Human
+P62318,SNRPD3,Human
+P62333,PSMC6,Human
+P62399,rplE,E. coli
+P62424,RPL7A,Human
+P62487,POLR2G,Human
+P62495,ETF1,Human
+P62517,mdoH,E. coli
+P62601,treF,E. coli
+P62615,ispE,E. coli
+P62617,ispF,E. coli
+P62620,ispG,E. coli
+P62623,ispH,E. coli
+P62672,apaG,E. coli
+P62699,YPEL5,Human
+P62701,RPS4X,Human
+P62707,gpmA,E. coli
+P62745,RHOB,Human
+P62750,RPL23A,Human
+P62753,RPS6,Human
+P62768,yaeH,E. coli
+P62805,HIST1H4A,Human
+P62820,RAB1A,Human
+P62826,RAN,Human
+P62829,RPL23,Human
+P62841,RPS15,Human
+P62847,RPS24,Human
+P62851,RPS25,Human
+P62854,RPS26,Human
+P62857,RPS28,Human
+P62861,FAU,Human
+P62873,GNB1,Human
+P62875,POLR2L,Human
+P62879,GNB2,Human
+P62888,RPL30,Human
+P62899,RPL31,Human
+P62906,RPL10A,Human
+P62910,RPL32,Human
+P62913,RPL11,Human
+P62917,RPL8,Human
+P62937,PPIA,Human
+P62942,FKBP1A,Human
+P62987,UBC,Human
+P62993,GRB2,Human
+P62995,TRA2B,Human
+P63000,RAC1,Human
+P63010,AP2B1,Human
+P63020,nfuA,E. coli
+P63092,GNAS,Human
+P63104,YWHAZ,Human
+P63151,PPP2R2A,Human
+P63162,SNRPN,Human
+P63165,SUMO1,Human
+P63167,DYNLL1,Human
+P63173,RPL38,Human
+P63177,rlmB,E. coli
+P63183,kup,E. coli
+P63208,SKP1,Human
+P63218,GNG5,Human
+P63224,gmhA,E. coli
+P63228,gmhB,E. coli
+P63235,gadC,E. coli
+P63241,EIF5A,Human
+P63244,GNB2L1,Human
+P63261,ACTG1,Human
+P63264,cbpM,E. coli
+P63272,SUPT4H1,Human
+P63279,UBE2I,Human
+P63284,clpB,E. coli
+P63313,TMSB10,Human
+P63340,yqeG,E. coli
+P63386,mlaF,E. coli
+P63389,yheS,E. coli
+P63417,yhbS,E. coli
+P63883,amiC,E. coli
+P64423,zntB,E. coli
+P64429,ypfJ,E. coli
+P64451,ydcL,E. coli
+P64455,ydcY,E. coli
+P64463,ydfZ,E. coli
+P64467,cnu,E. coli
+P64479,ydiZ,E. coli
+P64483,yeaK,E. coli
+P64503,yebV,E. coli
+P64506,yebY,E. coli
+P64519,yodD,E. coli
+P64530,rcnR,E. coli
+P64534,rcnB,E. coli
+P64554,queE,E. coli
+P64564,yggT,E. coli
+P64581,yqjD,E. coli
+P64588,yqjI,E. coli
+P64596,yraP,E. coli
+P64602,mlaB,E. coli
+P64604,mlaD,E. coli
+P64606,mlaE,E. coli
+P64612,yhcM,E. coli
+P64616,yhcO,E. coli
+P64624,yheO,E. coli
+P65292,ygdI,E. coli
+P65556,yfcD,E. coli
+P66817,diaA,E. coli
+P66948,yfgC,E. coli
+P67080,yggS,E. coli
+P67087,rsmI,E. coli
+P67095,yfcE,E. coli
+P67244,yqhA,E. coli
+P67601,yobD,E. coli
+P67603,yqfB,E. coli
+P67660,yhaJ,E. coli
+P67775,PPP2CA,Human
+P67809,YBX1,Human
+P67812,SEC11A,Human
+P67826,cutC,E. coli
+P67870,CSNK2B,Human
+P67910,hldD,E. coli
+P67936,TPM4,Human
+P68032,ACTC1,Human
+P68036,UBE2L3,Human
+P68066,grcA,E. coli
+P68104,EEF1A1,Human
+P68183,malG,E. coli
+P68187,malK,E. coli
+P68191,sra,E. coli
+P68206,yjbJ,E. coli
+P68366,TUBA4A,Human
+P68371,TUBB4B,Human
+P68398,tadA,E. coli
+P68400,CSNK2A1,Human
+P68402,PAFAH1B2,Human
+P68431,HIST1H3A,Human
+P68567,rsmJ,E. coli
+P68679,rpsU,E. coli
+P68688,grxA,E. coli
+P68739,nfi,E. coli
+P68767,pepA,E. coli
+P68919,rplY,E. coli
+P69054,sdhC,E. coli
+P69222,infA,E. coli
+P69228,baeR,E. coli
+P69380,fieF,E. coli
+P69407,rcsB,E. coli
+P69411,rcsF,E. coli
+P69425,tatB,E. coli
+P69428,tatA,E. coli
+P69441,adk,E. coli
+P69451,fadD,E. coli
+P69488,cutA,E. coli
+P69503,apt,E. coli
+P69739,hyaA,E. coli
+P69741,hybO,E. coli
+P69776,lpp,E. coli
+P69783,crr,E. coli
+P69786,ptsG,E. coli
+P69797,manX,E. coli
+P69801,manY,E. coli
+P69805,manZ,E. coli
+P69828,gatA,E. coli
+P69829,ptsN,E. coli
+P69831,gatC,E. coli
+P69853,dmsD,E. coli
+P69874,potA,E. coli
+P69905,HBA1,Human
+P69908,gadA,E. coli
+P69910,gadB,E. coli
+P69913,csrA,E. coli
+P69922,fucI,E. coli
+P69924,nrdB,E. coli
+P75682,yagE,E. coli
+P75683,yagG,E. coli
+P75713,ylbA,E. coli
+P75728,ubiF,E. coli
+P75736,ybfF,E. coli
+P75745,ybgK,E. coli
+P75746,ybgL,E. coli
+P75777,ybhG,E. coli
+P75779,ybiX,E. coli
+P75782,rlmF,E. coli
+P75791,ybiU,E. coli
+P75792,ybiV,E. coli
+P75797,gsiB,E. coli
+P75818,ybjP,E. coli
+P75820,amiD,E. coli
+P75821,ybjS,E. coli
+P75822,ybjT,E. coli
+P75823,ltaE,E. coli
+P75830,macA,E. coli
+P75838,ycaO,E. coli
+P75849,ycbL,E. coli
+P75863,ycbX,E. coli
+P75864,rlmL,E. coli
+P75867,ycbZ,E. coli
+P75870,yccS,E. coli
+P75874,yccU,E. coli
+P75876,rlmI,E. coli
+P75913,ghrA,E. coli
+P75914,ycdX,E. coli
+P75915,ycdY,E. coli
+P75919,ymdC,E. coli
+P75931,yceM,E. coli
+P75946,ycfL,E. coli
+P75948,thiK,E. coli
+P75949,nagZ,E. coli
+P75957,lolD,E. coli
+P75958,lolE,E. coli
+P75959,nagK,E. coli
+P75960,cobB,E. coli
+P75966,rluE,E. coli
+P76002,pliG,E. coli
+P76004,ycgM,E. coli
+P76007,cvrA,E. coli
+P76008,ldcA,E. coli
+P76014,dhaL,E. coli
+P76015,dhaK,E. coli
+P76016,dhaR,E. coli
+P76034,yciT,E. coli
+P76046,ycjX,E. coli
+P76049,ycjY,E. coli
+P76055,ttcA,E. coli
+P76086,paaX,E. coli
+P76097,ydcJ,E. coli
+P76108,ydcS,E. coli
+P76112,yncA,E. coli
+P76113,curA,E. coli
+P76116,yncE,E. coli
+P76121,yddH,E. coli
+P76128,ddpA,E. coli
+P76141,lsrR,E. coli
+P76142,lsrB,E. coli
+P76143,lsrF,E. coli
+P76145,tam,E. coli
+P76149,sad,E. coli
+P76170,ynfB,E. coli
+P76177,ydgH,E. coli
+P76185,ydhJ,E. coli
+P76187,ydhF,E. coli
+P76193,ynhG,E. coli
+P76194,sufE,E. coli
+P76215,astE,E. coli
+P76216,astB,E. coli
+P76217,astD,E. coli
+P76220,ydjY,E. coli
+P76223,ynjB,E. coli
+P76235,yeaH,E. coli
+P76237,yeaJ,E. coli
+P76243,yeaO,E. coli
+P76256,yeaZ,E. coli
+P76268,kdgR,E. coli
+P76272,yebT,E. coli
+P76273,rsmF,E. coli
+P76290,cmoA,E. coli
+P76291,cmoB,E. coli
+P76316,dcyD,E. coli
+P76329,yedP,E. coli
+P76330,yedQ,E. coli
+P76341,hiuH,E. coli
+P76346,mtfA,E. coli
+P76372,wzzB,E. coli
+P76397,mdtA,E. coli
+P76402,yegP,E. coli
+P76403,yegQ,E. coli
+P76406,yegR,E. coli
+P76407,yegS,E. coli
+P76417,yegT,E. coli
+P76418,yegU,E. coli
+P76419,yegV,E. coli
+P76422,thiD,E. coli
+P76423,thiM,E. coli
+P76440,preT,E. coli
+P76446,rtn,E. coli
+P76503,fadI,E. coli
+P76506,mlaA,E. coli
+P76507,yfdI,E. coli
+P76535,murQ,E. coli
+P76536,yfeX,E. coli
+P76537,yfeY,E. coli
+P76539,ypeA,E. coli
+P76541,eutL,E. coli
+P76550,yffS,E. coli
+P76558,maeB,E. coli
+P76561,ypfH,E. coli
+P76569,yfgD,E. coli
+P76576,yfgM,E. coli
+P76578,yfhM,E. coli
+P76585,yphG,E. coli
+P76594,yfiQ,E. coli
+P76621,csiD,E. coli
+P76658,hldE,E. coli
+P77148,ydhS,E. coli
+P77150,pdxY,E. coli
+P77173,zipA,E. coli
+P77181,paaY,E. coli
+P77182,mnmC,E. coli
+P77202,dsbG,E. coli
+P77212,ykgC,E. coli
+P77213,ybdK,E. coli
+P77245,murR,E. coli
+P77247,yniC,E. coli
+P77252,ykgE,E. coli
+P77258,nemA,E. coli
+P77269,yphF,E. coli
+P77279,ybbL,E. coli
+P77285,rnfG,E. coli
+P77293,yfdH,E. coli
+P77316,ybdR,E. coli
+P77318,ydeN,E. coli
+P77330,borD,E. coli
+P77333,ycjZ,E. coli
+P77335,hlyE,E. coli
+P77338,kefA,E. coli
+P77348,mppA,E. coli
+P77374,ynfE,E. coli
+P77379,ykgD,E. coli
+P77395,ybbN,E. coli
+P77399,fadJ,E. coli
+P77400,ybaT,E. coli
+P77432,lsrK,E. coli
+P77433,ykgG,E. coli
+P77434,alaC,E. coli
+P77444,sufS,E. coli
+P77454,glsA1,E. coli
+P77473,ylaB,E. coli
+P77475,yqaB,E. coli
+P77485,cusS,E. coli
+P77488,dxs,E. coli
+P77499,sufC,E. coli
+P77504,ybbP,E. coli
+P77522,sufB,E. coli
+P77526,yfcG,E. coli
+P77529,ydjN,E. coli
+P77536,ykgF,E. coli
+P77544,yfcF,E. coli
+P77552,ydhQ,E. coli
+P77562,yaiW,E. coli
+P77569,mhpR,E. coli
+P77570,anmK,E. coli
+P77581,astC,E. coli
+P77596,yagF,E. coli
+P77619,yfeW,E. coli
+P77625,yfbT,E. coli
+P77649,ydiU,E. coli
+P77667,sufA,E. coli
+P77674,prr,E. coli
+P77689,sufD,E. coli
+P77695,gnsB,E. coli
+P77712,fadM,E. coli
+P77713,yagH,E. coli
+P77717,ybaY,E. coli
+P77718,thiI,E. coli
+P77721,ydjF,E. coli
+P77735,yajO,E. coli
+P77739,yniA,E. coli
+P77748,ydiJ,E. coli
+P77754,spy,E. coli
+P77756,queC,E. coli
+P77774,bamB,E. coli
+P77775,yfcH,E. coli
+P77781,ydiI,E. coli
+P77783,ynfF,E. coli
+P77791,maa,E. coli
+P77804,ydgA,E. coli
+P77808,yfaY,E. coli
+P78055,fsaA,E. coli
+P78067,ynjE,E. coli
+P78330,PSPH,Human
+P78344,EIF4G2,Human
+P78345,RPP38,Human
+P78346,RPP30,Human
+P78347,GTF2I,Human
+P78362,SRPK2,Human
+P78368,CSNK1G2,Human
+P78371,CCT2,Human
+P78406,RAE1,Human
+P78413,IRX4,Human
+P78417,GSTO1,Human
+P78527,PRKDC,Human
+P78549,NTHL1,Human
+P78560,CRADD,Human
+P78563,ADARB1,Human
+P80303,NUCB2,Human
+P80404,ABAT,Human
+P80668,feaB,E. coli
+P80723,BASP1,Human
+P81605,DCD,Human
+P82650,MRPS22,Human
+P82663,MRPS25,Human
+P82664,MRPS10,Human
+P82673,MRPS35,Human
+P82675,MRPS5,Human
+P82909,MRPS36,Human
+P82912,MRPS11,Human
+P82930,MRPS34,Human
+P82932,MRPS6,Human
+P82933,MRPS9,Human
+P82979,SARNP,Human
+P83436,COG7,Human
+P83731,RPL24,Human
+P83876,TXNL4A,Human
+P84077,ARF1,Human
+P84085,ARF5,Human
+P84090,ERH,Human
+P84098,RPL19,Human
+P84103,SRSF3,Human
+P84243,H3F3A,Human
+P85037,FOXK1,Human
+P86791,CCZ1B,Human
+P98082,DAB2,Human
+P98175,RBM10,Human
+P98179,RBM3,Human
+P98196,ATP11A,Human
+P99999,CYCS,Human
+Q00042,tnpX,E. coli
+Q00059,TFAM,Human
+Q00169,PITPNA,Human
+Q00325,SLC25A3,Human
+Q00341,HDLBP,Human
+Q00532,CDKL1,Human
+Q00534,CDK6,Human
+Q00535,CDK5,Human
+Q00536,CDK16,Human
+Q00577,PURA,Human
+Q00587,CDC42EP1,Human
+Q00610,CLTC,Human
+Q00613,HSF1,Human
+Q00653,NFKB2,Human
+Q00688,FKBP3,Human
+Q00765,REEP5,Human
+Q00796,SORD,Human
+Q00839,HNRNPU,Human
+Q01081,U2AF1,Human
+Q01081-2,,Human
+Q01082,SPTBN1,Human
+Q01082-3,,Human
+Q01085,TIAL1,Human
+Q01105,SET,Human
+Q01167,FOXK2,Human
+Q01415,GALK2,Human
+Q01433,AMPD2,Human
+Q01469,FABP5,Human
+Q01518,CAP1,Human
+Q01628,IFITM3,Human
+Q01629,IFITM2,Human
+Q01650,SLC7A5,Human
+Q01658,DR1,Human
+Q01664,TFAP4,Human
+Q01780,EXOSC10,Human
+Q01813,PFKP,Human
+Q01831,XPC,Human
+Q01844,EWSR1,Human
+Q01968,OCRL,Human
+Q01970,PLCB3,Human
+Q02127,DHODH,Human
+Q02218,OGDH,Human
+Q02241,KIF23,Human
+Q02252,ALDH6A1,Human
+Q02413,DSG1,Human
+Q02447,SP3,Human
+Q02543,RPL18A,Human
+Q02750,MAP2K1,Human
+Q02790,FKBP4,Human
+Q02809,PLOD1,Human
+Q02818,NUCB1,Human
+Q02878,RPL6,Human
+Q02880,TOP2B,Human
+Q02930,CREB5,Human
+Q02978,SLC25A11,Human
+Q03001,DST,Human
+Q03111,MLLT1,Human
+Q03154,ACY1,Human
+Q03164,MLL,Human
+Q03167,TGFBR3,Human
+Q03169,TNFAIP2,Human
+Q03252,LMNB2,Human
+Q03426,MVK,Human
+Q03518,TAP1,Human
+Q03519,TAP2,Human
+Q03701,CEBPZ,Human
+Q04323,UBXN1,Human
+Q04446,GBE1,Human
+Q04637,EIF4G1,Human
+Q04637-4,EIF4G1,Human
+Q04721,NOTCH2,Human
+Q04726,TLE3,Human
+Q04760,GLO1,Human
+Q04837,SSBP1,Human
+Q04917,YWHAH,Human
+Q04941,PLP2,Human
+Q05048,CSTF1,Human
+Q05086,UBE3A,Human
+Q05209,PTPN12,Human
+Q05639,EEF1A2,Human
+Q05682,CALD1,Human
+Q05932,FPGS,Human
+Q05BK6,TFG,Human
+Q05BQ5,MBTD1,Human
+Q06065,atoC,E. coli
+Q06124,PTPN11,Human
+Q06136,KDSR,Human
+Q06203,PPAT,Human
+Q06210,GFPT1,Human
+Q06265,EXOSC9,Human
+Q06323,PSME1,Human
+Q06330,RBPJ,Human
+Q06481,APLP2,Human
+Q06546,GABPA,Human
+Q06547,GABPB1,Human
+Q06587,RING1,Human
+Q06787,FMR1,Human
+Q06830,PRDX1,Human
+Q07020,RPL18,Human
+Q07021,C1QBP,Human
+Q07065,CKAP4,Human
+Q07157,TJP1,Human
+Q07283,TCHH,Human
+Q07666,KHDRBS1,Human
+Q07812,BAX,Human
+Q07864,POLE,Human
+Q07866,KLC1,Human
+Q07955,SRSF1,Human
+Q07960,ARHGAP1,Human
+Q08050,FOXM1,Human
+Q08117,AES,Human
+Q08170,SRSF4,Human
+Q08209,PPP3CA,Human
+Q08211,DHX9,Human
+Q08257,CRYZ,Human
+Q08379,GOLGA2,Human
+Q08426,EHHADH,Human
+Q08554,DSC1,Human
+Q08752,PPID,Human
+Q08945,SSRP1,Human
+Q08AD1,CAMSAP2,Human
+Q08AF3,SLFN5,Human
+Q08AG7,MZT1,Human
+Q08AM6,VAC14,Human
+Q08J23,NSUN2,Human
+Q08J23-2,NSUN2,Human
+Q09028,RBBP4,Human
+Q09161,NCBP1,Human
+Q09472,EP300,Human
+Q09666,AHNAK,Human
+Q0JRZ9,FCHO2,Human
+Q0PNE2,C3orf75,Human
+Q0VAK7,UPF3B,Human
+Q0VDF9,HSPA14,Human
+Q0VF96,CGNL1,Human
+Q0VG06,C17orf70,Human
+Q10471,GALNT2,Human
+Q10472,GALNT1,Human
+Q10567,AP1B1,Human
+Q10570,CPSF1,Human
+Q10713,PMPCA,Human
+Q12765,SCRN1,Human
+Q12768,KIAA0196,Human
+Q12769,NUP160,Human
+Q12774,ARHGEF5,Human
+Q12788,TBL3,Human
+Q12789,GTF3C1,Human
+Q12792,TWF1,Human
+Q12797,ASPH,Human
+Q12800,TFCP2,Human
+Q12802,AKAP13,Human
+Q12824,SMARCB1,Human
+Q12824-2,SMARCB1,Human
+Q12830,BPTF,Human
+Q12834,CDC20,Human
+Q12846,STX4,Human
+Q12849,GRSF1,Human
+Q12857,NFIA,Human
+Q12860,CNTN1,Human
+Q12872,SFSWAP,Human
+Q12873,CHD3,Human
+Q12874,SF3A3,Human
+Q12888,TP53BP1,Human
+Q12899,TRIM26,Human
+Q12904,AIMP1,Human
+Q12905,ILF2,Human
+Q12906,ILF3,Human
+Q12907,LMAN2,Human
+Q12923,PTPN13,Human
+Q12931,TRAP1,Human
+Q12933,TRAF2,Human
+Q12955,ANK3,Human
+Q12959,DLG1,Human
+Q12962,TAF10,Human
+Q12965,MYO1E,Human
+Q12972,PPP1R8,Human
+Q12979,ABR,Human
+Q12980,NPRL3,Human
+Q12982,BNIP2,Human
+Q12996,CSTF3,Human
+Q13011,ECH1,Human
+Q13043,STK4,Human
+Q13045,FLII,Human
+Q13057,COASY,Human
+Q13085,ACACA,Human
+Q13098,GPS1,Human
+Q13107,USP4,Human
+Q13111,CHAF1A,Human
+Q13112,CHAF1B,Human
+Q13123,IK,Human
+Q13126,MTAP,Human
+Q13131,PRKAA1,Human
+Q13136,PPFIA1,Human
+Q13144,EIF2B5,Human
+Q13148,TARDBP,Human
+Q13151,HNRNPA0,Human
+Q13155,AIMP2,Human
+Q13158,FADD,Human
+Q13162,PRDX4,Human
+Q13163,MAP2K5,Human
+Q13177,PAK2,Human
+Q13185,CBX3,Human
+Q13190,STX5,Human
+Q13200,PSMD2,Human
+Q13206,DDX10,Human
+Q13228,SELENBP1,Human
+Q13242,SRSF9,Human
+Q13243,SRSF5,Human
+Q13247,SRSF6,Human
+Q13263,TRIM28,Human
+Q13283,G3BP1,Human
+Q13287,NMI,Human
+Q13303,KCNAB2,Human
+Q13309,SKP2,Human
+Q13310,PABPC4,Human
+Q13315,ATM,Human
+Q13330,MTA1,Human
+Q13332,PTPRS,Human
+Q13347,EIF3I,Human
+Q13356,PPIL2,Human
+Q13362,PPP2R5C,Human
+Q13363,CTBP1,Human
+Q13371,PDCL,Human
+Q13395,TARBP1,Human
+Q13404-7,,Human
+Q13405,MRPL49,Human
+Q13409,DYNC1I2,Human
+Q13415,ORC1,Human
+Q13416,ORC2,Human
+Q13418,ILK,Human
+Q13421,MSLN,Human
+Q13423,NNT,Human
+Q13425,SNTB2,Human
+Q13426,XRCC4,Human
+Q13428-3,,Human
+Q13432,UNC119,Human
+Q13433,SLC39A6,Human
+Q13435,SF3B2,Human
+Q13439,GOLGA4,Human
+Q13442,PDAP1,Human
+Q13443,ADAM9,Human
+Q13445,TMED1,Human
+Q13451,FKBP5,Human
+Q13459,MYO9B,Human
+Q13472,TOP3A,Human
+Q13485,SMAD4,Human
+Q13492,PICALM,Human
+Q13496,MTM1,Human
+Q13501,SQSTM1,Human
+Q13505,MTX1,Human
+Q13509,TUBB3,Human
+Q13510,ASAH1,Human
+Q13523,PRPF4B,Human
+Q13526,PIN1,Human
+Q13535,ATR,Human
+Q13547,HDAC1,Human
+Q13554,CAMK2B,Human
+Q13561,DCTN2,Human
+Q13564,NAE1,Human
+Q13573,SNW1,Human
+Q13574,DGKZ,Human
+Q13586,STIM1,Human
+Q13595,TRA2A,Human
+Q13596,SNX1,Human
+Q13601,KRR1,Human
+Q13610,PWP1,Human
+Q13613,MTMR1,Human
+Q13616,CUL1,Human
+Q13617,CUL2,Human
+Q13618,CUL3,Human
+Q13619,CUL4A,Human
+Q13620,CUL4B,Human
+Q13625,TP53BP2,Human
+Q13627,DYRK1A,Human
+Q13630,TSTA3,Human
+Q13637,RAB32,Human
+Q13641,TPBG,Human
+Q13643,FHL3,Human
+Q13671,RIN1,Human
+Q13724,MOGS,Human
+Q13765,NACA,Human
+Q13769,THOC5,Human
+Q13813,SPTAN1,Human
+Q13823,GNL2,Human
+Q13835,PKP1,Human
+Q13838,DDX39B,Human
+Q13867,BLMH,Human
+Q13868,EXOSC2,Human
+Q13887,KLF5,Human
+Q13889,GTF2H3,Human
+Q13895,BYSL,Human
+Q13907,IDI1,Human
+Q13951,CBFB,Human
+Q13952,NFYC,Human
+Q14004,CDK13,Human
+Q14008,CKAP5,Human
+Q14011,CIRBP,Human
+Q14019,COTL1,Human
+Q14103,HNRNPD,Human
+Q14112,NID2,Human
+Q14118,DAG1,Human
+Q14119,VEZF1,Human
+Q14126,DSG2,Human
+Q14134,TRIM29,Human
+Q14135,VGLL4,Human
+Q14139,UBE4A,Human
+Q14146,URB2,Human
+Q14147,DHX34,Human
+Q14151,SAFB2,Human
+Q14152,EIF3A,Human
+Q14155,ARHGEF7,Human
+Q14157,UBAP2L,Human
+Q14160,SCRIB,Human
+Q14165,MLEC,Human
+Q14166,TTLL12,Human
+Q14185,DOCK1,Human
+Q14186,TFDP1,Human
+Q14202,ZMYM3,Human
+Q14203,DCTN1,Human
+Q14204,DYNC1H1,Human
+Q14207,NPAT,Human
+Q14232,EIF2B1,Human
+Q14240,EIF4A2,Human
+Q14241,TCEB3,Human
+Q14244,MAP7,Human
+Q14247,CTTN,Human
+Q14254,FLOT2,Human
+Q14257,RCN2,Human
+Q14258,TRIM25,Human
+Q14318,FKBP8,Human
+Q14320,FAM50A,Human
+Q14331,FRG1,Human
+Q14344,GNA13,Human
+Q14410,GK,Human
+Q14432,PDE3A,Human
+Q14444,CAPRIN1,Human
+Q14457,BECN1,Human
+Q14498,RBM39,Human
+Q14527,HLTF,Human
+Q14554,PDIA5,Human
+Q14558,PRPSAP1,Human
+Q14562,DHX8,Human
+Q14566,MCM6,Human
+Q14571,ITPR2,Human
+Q14573,ITPR3,Human
+Q14592,ZNF460,Human
+Q14643,ITPR1,Human
+Q14651,PLS1,Human
+Q14653,IRF3,Human
+Q14657,LAGE3,Human
+Q14671,PUM1,Human
+Q14674,ESPL1,Human
+Q14676,MDC1,Human
+Q14677,CLINT1,Human
+Q14683,SMC1A,Human
+Q14684,RRP1B,Human
+Q14686,NCOA6,Human
+Q14687,GSE1,Human
+Q14690,PDCD11,Human
+Q14691,GINS1,Human
+Q14692,BMS1,Human
+Q14694,USP10,Human
+Q14696,MESDC2,Human
+Q14697,GANAB,Human
+Q14697-2,GANAB,Human
+Q14738,PPP2R5D,Human
+Q14746,COG2,Human
+Q14749,GNMT,Human
+Q14764,MVP,Human
+Q14789,GOLGB1,Human
+Q147U7,C3orf43,Human
+Q14807,KIF22,Human
+Q14839,CHD4,Human
+Q14847,LASP1,Human
+Q14914,PTGR1,Human
+Q14919,DRAP1,Human
+Q14966,ZNF638,Human
+Q14974,KPNB1,Human
+Q14978,NOLC1,Human
+Q14978-3,,Human
+Q14980,NUMA1,Human
+Q14997,PSME4,Human
+Q149N8,SHPRH,Human
+Q14C86,GAPVD1,Human
+Q14CF1,TRIP12,Human
+Q14CX7,NAA25,Human
+Q14CZ7,FASTKD3,Human
+Q14UF5,CD55,Human
+Q15003,NCAPH,Human
+Q15005,SPCS2,Human
+Q15006,EMC2,Human
+Q15007,WTAP,Human
+Q15008,PSMD6,Human
+Q15014,MORF4L2,Human
+Q15019,SEPT2,Human
+Q15020,SART3,Human
+Q15021,NCAPD2,Human
+Q15022,SUZ12,Human
+Q15024,EXOSC7,Human
+Q15029,EFTUD2,Human
+Q15031,LARS2,Human
+Q15032,R3HDM1,Human
+Q15041,,Human
+Q15042,RAB3GAP1,Human
+Q15043,SLC39A14,Human
+Q15046,KARS,Human
+Q15050,RRS1,Human
+Q15056,EIF4H,Human
+Q15057,ACAP2,Human
+Q15058,KIF14,Human
+Q15059,BRD3,Human
+Q15061,WDR43,Human
+Q15072,ZNF146,Human
+Q15075,EEA1,Human
+Q15084,PDIA6,Human
+Q15102,PAFAH1B3,Human
+Q15118,PDK1,Human
+Q15120,PDK3,Human
+Q15125,EBP,Human
+Q15149,PLEC,Human
+Q15154,PCM1,Human
+Q15155,NOMO1,Human
+Q15165,PON2,Human
+Q15172,PPP2R5A,Human
+Q15181,PPA1,Human
+Q15185,PTGES3,Human
+Q15233,NONO,Human
+Q15257,PPP2R4,Human
+Q15269,PWP2,Human
+Q15276,RABEP1,Human
+Q15287,RNPS1,Human
+Q15291,RBBP5,Human
+Q15293,RCN1,Human
+Q15345,LRRC41,Human
+Q15361,TTF1,Human
+Q15363,TMED2,Human
+Q15365,PCBP1,Human
+Q15366,PCBP2,Human
+Q15366-4,PCBP2,Human
+Q15366-5,PCBP2,Human
+Q15369,TCEB1,Human
+Q15370,TCEB2,Human
+Q15382,RHEB,Human
+Q15386,UBE3C,Human
+Q15392,DHCR24,Human
+Q15393,SF3B3,Human
+Q15397,KIAA0020,Human
+Q15398,DLGAP5,Human
+Q15418,RPS6KA1,Human
+Q15424,SAFB,Human
+Q15427,SF3B4,Human
+Q15428,SF3A2,Human
+Q15434,RBMS2,Human
+Q15435,PPP1R7,Human
+Q15436,SEC23A,Human
+Q15437,SEC23B,Human
+Q15459,SF3A1,Human
+Q15475,SIX1,Human
+Q15477,SKIV2L,Human
+Q15532,SS18,Human
+Q15542,TAF5,Human
+Q15554,TERF2,Human
+Q15561,TEAD4,Human
+Q15572,TAF1C,Human
+Q15573,TAF1A,Human
+Q15599,SLC9A3R2,Human
+Q15628,TRADD,Human
+Q15629,TRAM1,Human
+Q15631,TSN,Human
+Q15637,SF1,Human
+Q15637-5,,Human
+Q15643,TRIP11,Human
+Q15645,TRIP13,Human
+Q15648,MED1,Human
+Q15652,JMJD1C,Human
+Q15654,TRIP6,Human
+Q15691,MAPRE1,Human
+Q15717,ELAVL1,Human
+Q15723,ELF2,Human
+Q15738,NSDHL,Human
+Q15751,HERC1,Human
+Q15758,SLC1A5,Human
+Q15771,RAB30,Human
+Q15785,TOMM34,Human
+Q15796,SMAD2,Human
+Q15797,SMAD1,Human
+Q15800,MSMO1,Human
+Q15813,TBCE,Human
+Q15818,NPTX1,Human
+Q15819,UBE2V2,Human
+Q15833,STXBP2,Human
+Q15904,ATP6AP1,Human
+Q15906,VPS72,Human
+Q15907,RAB11B,Human
+Q15910,EZH2,Human
+Q15942,ZYX,Human
+Q16181,SEPT7,Human
+Q16186,ADRM1,Human
+Q16204,CCDC6,Human
+Q16222,UAP1,Human
+Q16401,PSMD5,Human
+Q16512,PKN1,Human
+Q16513,PKN2,Human
+Q16514,TAF12,Human
+Q16527,CSRP2,Human
+Q16531,DDB1,Human
+Q16537,PPP2R5E,Human
+Q16539,MAPK14,Human
+Q16540,MRPL23,Human
+Q16543,CDC37,Human
+Q16555,DPYSL2,Human
+Q16560,SNRNP35,Human
+Q16563,SYPL1,Human
+Q16576,RBBP7,Human
+Q16594,TAF9,Human
+Q16626,MEA1,Human
+Q16629,SRSF7,Human
+Q16630,CPSF6,Human
+Q16637,SMN1,Human
+Q16643,DBN1,Human
+Q16644,MAPKAPK3,Human
+Q16656,NRF1,Human
+Q16658,FSCN1,Human
+Q16666,IFI16,Human
+Q16670,ZNF187,Human
+Q16698,DECR1,Human
+Q16706,MAN2A1,Human
+Q16718,NDUFA5,Human
+Q16719,KYNU,Human
+Q16740,CLPP,Human
+Q16760,DGKD,Human
+Q16763,UBE2S,Human
+Q16773,CCBL1,Human
+Q16774,GUK1,Human
+Q16775,HAGH,Human
+Q16777,HIST2H2AC,Human
+Q16778,HIST2H2BE,Human
+Q16790,CA9,Human
+Q16795,NDUFA9,Human
+Q16836,HADH,Human
+Q16850,CYP51A1,Human
+Q16851,UGP2,Human
+Q16864,ATP6V1F,Human
+Q16881,TXNRD1,Human
+Q16891,IMMT,Human
+Q17RB0,FAM127C,Human
+Q17RU2,REL,Human
+Q1ED39,C16orf88,Human
+Q1KMD3,HNRNPUL2,Human
+Q24JQ1,RFXANK,Human
+Q24JQ7,ATXN2,Human
+Q27J81,INF2,Human
+Q29940,HLA-B,Human
+Q29RF7,PDS5A,Human
+Q2A0K9,sbcB,E. coli
+Q2KHR3,QSER1,Human
+Q2M296,MTHFSD,Human
+Q2M389,KIAA1033,Human
+Q2M3G0,ABCB5,Human
+Q2M7R5,yibT,E. coli
+Q2NL82,TSR1,Human
+Q2T9J0,TYSND1,Human
+Q2TAK8,MUM1,Human
+Q2TAL8,QRICH1,Human
+Q2TAY7,SMU1,Human
+Q2TBE0,CWF19L2,Human
+Q308M2,MAPK8,Human
+Q32LZ0,PPIG,Human
+Q32MZ4,LRRFIP1,Human
+Q32N00,POLD3,Human
+Q32P28,LEPRE1,Human
+Q32P41,TRMT5,Human
+Q32P44,EML3,Human
+Q32Q12,NME1-NME2,Human
+Q3B726,TWISTNB,Human
+Q3B874,STRN,Human
+Q3BDU5,LMNA,Human
+Q3KQU3,MAP7D1,Human
+Q3KR37,GRAMD1B,Human
+Q3L8U1,CHD9,Human
+Q3LXA3,DAK,Human
+Q3MHD2,LSM12,Human
+Q3MIT2,PUS10,Human
+Q3SXM5,HSDL1,Human
+Q3SY77,UGT3A2,Human
+Q3T8J9,GON4L,Human
+Q3YEC7,PARF,Human
+Q3ZAQ7,VMA21,Human
+Q3ZB87,SATB2,Human
+Q3ZCQ8,TIMM50,Human
+Q3ZK31,SRR,Human
+Q46798,ygeR,E. coli
+Q46802,ygeV,E. coli
+Q46803,ygeW,E. coli
+Q46829,bglA,E. coli
+Q46845,yghU,E. coli
+Q46851,gpr,E. coli
+Q46856,yqhD,E. coli
+Q46857,dkgA,E. coli
+Q46863,ygiS,E. coli
+Q46868,yqiC,E. coli
+Q46893,ispD,E. coli
+Q46919,yqcC,E. coli
+Q46920,queF,E. coli
+Q46925,csdA,E. coli
+Q46948,yajL,E. coli
+Q47146,fadE,E. coli
+Q47147,yafJ,E. coli
+Q47622,sapA,E. coli
+Q47679,yafV,E. coli
+Q47690,mmuM,E. coli
+Q47706,uidC,E. coli
+Q47710,yqjK,E. coli
+Q49A26,GLYR1,Human
+Q4G0F5,VPS26B,Human
+Q4G0J3,LARP7,Human
+Q4G0N4,NADKD1,Human
+Q4G176,ACSF3,Human
+Q4J6C6,PREPL,Human
+Q4KMP7,TBC1D10B,Human
+Q4KMQ1,TPRN,Human
+Q4LE39,ARID4B,Human
+Q4LE60,TNPO2 variant protein,Human
+Q4VC31,CCDC58,Human
+Q4VC44,FLYWCH1,Human
+Q4VXL4,TACC2,Human
+Q4VXW4,OGFR,Human
+Q4VXZ8,DECR2,Human
+Q4W5G0,TIGD2,Human
+Q502W6,VWA3B,Human
+Q52LJ0,FAM98B,Human
+Q53EL6,PDCD4,Human
+Q53EP0,FNDC3B,Human
+Q53EU6,AGPAT9,Human
+Q53F19,C17orf85,Human
+Q53FT3,C11orf73,Human
+Q53GQ0,HSD17B12,Human
+Q53GS7,GLE1,Human
+Q53GS9,USP39,Human
+Q53H12,AGK,Human
+Q53H82,LACTB2,Human
+Q53H96,PYCRL,Human
+Q53HC9,TSSC1,Human
+Q53R41,FASTKD1,Human
+Q53T59,HS1BP3,Human
+Q53TQ3,INO80D,Human
+Q562R1,ACTBL2,Human
+Q56NI9,ESCO2,Human
+Q57261,truD,E. coli
+Q58FF6,HSP90AB4P,Human
+Q59385,copA,E. coli
+Q59GY7,STAT5A,Human
+Q59HE6,RBM5,Human
+Q5BJD5,TMEM41B,Human
+Q5BJH7,YIF1B,Human
+Q5BKY9,FAM133B,Human
+Q5BKZ1,ZNF326,Human
+Q5BKZ1-3,,Human
+Q5C9Z4,NOM1,Human
+Q5CZC0,FSIP2,Human
+Q5F2F8,PPP3CB,Human
+Q5FWF5,ESCO1,Human
+Q5GLZ8,HERC4,Human
+Q5H776,puuD,E. coli
+Q5H9A7,TIMP1,Human
+Q5H9F3,BCORL1,Human
+Q5H9R7,PPP6R3,Human
+Q5HYI8,RABL3,Human
+Q5HYJ1,TECRL,Human
+Q5HYK3,COQ5,Human
+Q5HYK7,SH3D19,Human
+Q5J9I4,MPG,Human
+Q5JB52,HNRPLL,Human
+Q5JPH6,EARS2,Human
+Q5JRA6,MIA3,Human
+Q5JRG1,NUPL1,Human
+Q5JRI1,FUSIP1,Human
+Q5JRU8,CASP9,Human
+Q5JRX3,PITRM1,Human
+Q5JS54,PSMG4,Human
+Q5JS74,CASK,Human
+Q5JSH3,WDR44,Human
+Q5JSK7,NSBP1,Human
+Q5JSZ5,PRRC2B,Human
+Q5JTD0,TJAP1,Human
+Q5JTH9,RRP12,Human
+Q5JTJ3,C1orf31,Human
+Q5JTV8,TOR1AIP1,Human
+Q5JTZ9,AARS2,Human
+Q5JU97,ZBTB43,Human
+Q5JUR7,TEX30,Human
+Q5JUX0,SPIN3,Human
+Q5JVF3,PCID2,Human
+Q5JVY0,TRIM32,Human
+Q5JVZ5,ELMO2,Human
+Q5JW30,STAU1,Human
+Q5JW57,C20orf172,Human
+Q5JWM1,ZFP64,Human
+Q5JWM4,TASP1,Human
+Q5JX17,C20orf45,Human
+Q5JY65,CRNKL1,Human
+Q5LJ98,TROVE2,Human
+Q5M775,SPECC1,Human
+Q5PRF9,SAMD4B,Human
+Q5QPC2,TTPAL,Human
+Q5QPE8,C20orf72,Human
+Q5QPK7,TRIT1,Human
+Q5QPL9,RALY,Human
+Q5QPM9,PSMF1,Human
+Q5QPP3,GALE,Human
+Q5QPQ1,LYPLA2,Human
+Q5R3A8,FYN,Human
+Q5R3B4,BRP44,Human
+Q5R3I4,TTC38,Human
+Q5RKV6,EXOSC6,Human
+Q5SQ12,PTGDS,Human
+Q5SQN1,SNAP47,Human
+Q5SR21,DFFB,Human
+Q5SRD1,TIMM23B,Human
+Q5SRE5,NUP188,Human
+Q5SSJ5,HP1BP3,Human
+Q5SVL1,CASP7,Human
+Q5SW02,ZMYM1,Human
+Q5SW24,DACT2,Human
+Q5SW79,CEP170,Human
+Q5SWX3,CAMK2G,Human
+Q5SWX8,C1orf27,Human
+Q5SY16,NOL9,Human
+Q5SZE1,LASS2,Human
+Q5T093,RER1,Human
+Q5T0N5,FNBP1L,Human
+Q5T0W7,RBM47,Human
+Q5T161,RARS2,Human
+Q5T171,PYGO2,Human
+Q5T1C6,THEM4,Human
+Q5T1M3,SLC31A1,Human
+Q5T1M5,FKBP15,Human
+Q5T1N9,GPSM2,Human
+Q5T1V6,DDX59,Human
+Q5T200,ZC3H13,Human
+Q5T280,C9orf114,Human
+Q5T2T1,MPP7,Human
+Q5T370,ARRDC1,Human
+Q5T399,EXO1,Human
+Q5T3I0,GPATCH4,Human
+Q5T4S7,UBR4,Human
+Q5T5U3,ARHGAP21,Human
+Q5T5X7,BEND3,Human
+Q5T5Y3,CAMSAP1,Human
+Q5T653,MRPL2,Human
+Q5T670,MCM10,Human
+Q5T6F2,UBAP2,Human
+Q5T6H7,XPNPEP1,Human
+Q5T6V5,C9orf64,Human
+Q5T6W5,HNRNPK,Human
+Q5T760,SFRS11,Human
+Q5T7A4,CABC1,Human
+Q5T7C4,HMGB1,Human
+Q5T8C6,CDC16,Human
+Q5T8P6,RBM26,Human
+Q5T8P6-3,,Human
+Q5T8V1,C9orf41,Human
+Q5T9W8,HSP90AB1,Human
+Q5TA45,CPSF3L,Human
+Q5TAP6,UTP14A,Human
+Q5TAQ0,MNF1,Human
+Q5TAQ9,DCAF8,Human
+Q5TAV5,TFAP2A,Human
+Q5TAX3,ZCCHC11,Human
+Q5TB53,RP11-34E5.1,Human
+Q5TBB1,RNASEH2B,Human
+Q5TBH8,GNPAT,Human
+Q5TBQ1,LSM14B,Human
+Q5TC82,RC3H1,Human
+Q5TCW7,RNGTT,Human
+Q5TD07,NQO2,Human
+Q5TDH0,DDI2,Human
+Q5TFE4,NT5DC1,Human
+Q5TGY3,AHDC1,Human
+Q5THJ1,PRDM2,Human
+Q5THJ4,VPS13D,Human
+Q5THR1,DHX35,Human
+Q5TIG5,MLLT4,Human
+Q5TKA1,LIN9,Human
+Q5U4P2,ASPHD1,Human
+Q5U5X0,LYRM7,Human
+Q5UIP0,RIF1,Human
+Q5VIR6,VPS53,Human
+Q5VSL9,FAM40A,Human
+Q5VT52,RPRD2,Human
+Q5VT66,MARC1,Human
+Q5VTL8,PRPF38B,Human
+Q5VTR2,RNF20,Human
+Q5VTU3,DYNLT1,Human
+Q5VU43,PDE4DIP,Human
+Q5VU59,TPM3,Human
+Q5VUA4,ZNF318,Human
+Q5VUC6,NMT2,Human
+Q5VV42,CDKAL1,Human
+Q5VV50,ZNF691,Human
+Q5VVD7,PLEKHM2,Human
+Q5VVM0,PPCS,Human
+Q5VW30,NFIB,Human
+Q5VW32,C1orf58,Human
+Q5VW36,FOCAD,Human
+Q5VW38,GPR107,Human
+Q5VW52,RP11-426E5.2,Human
+Q5VWG9,TAF3,Human
+Q5VWQ0,RSBN1,Human
+Q5VWQ8,DAB2IP,Human
+Q5VWU8,PARD3,Human
+Q5VWZ2,LYPLAL1,Human
+Q5VYD6,HAX1,Human
+Q5VYK3,ECM29,Human
+Q5VYS8,ZCCHC6,Human
+Q5VYW8,RCL1,Human
+Q5VZ84,ZEB1,Human
+Q5VZD9,SLC25A15,Human
+Q5VZF2,MBNL2,Human
+Q5VZK9,LRRC16A,Human
+Q5VZL5,ZMYM4,Human
+Q5VZM0,RRAGB,Human
+Q5VZZ6,CUGBP2,Human
+Q5W0Q3,ZMYM2,Human
+Q5W0V3,FAM160B1,Human
+Q5XKP0,QIL1,Human
+Q5XLC2,PFKFB4,Human
+Q63HN8,RNF213,Human
+Q63ZY3,KANK2,Human
+Q643R3,LPCAT4,Human
+Q64LD2,WDR25,Human
+Q658Y4,FAM91A1,Human
+Q66K14,TBC1D9B,Human
+Q66K74,MAP1S,Human
+Q66K89,E4F1,Human
+Q676U5,ATG16L1,Human
+Q68CP9,ARID2,Human
+Q68CQ4,DIEXF,Human
+Q68CZ2,TNS3,Human
+Q68D10,SPTY2D1,Human
+Q68D91,MBLAC2,Human
+Q68DK7,MSL1,Human
+Q68DT0,DKFZp686C18211,Human
+Q68DW7,DKFZp781D1416,Human
+Q68E01,INTS3,Human
+Q68EM7,ARHGAP17,Human
+Q69YH5,CDCA2,Human
+Q69YL0,,Human
+Q69YN2,CWF19L1,Human
+Q69YN4,KIAA1429,Human
+Q69YQ0,SPECC1L,Human
+Q6DD87,ZNF787,Human
+Q6DD88,ATL3,Human
+Q6DKI1,RPL7L1,Human
+Q6DN12,MCTP2,Human
+Q6EEV6,SUMO4,Human
+Q6FI81,CIAPIN1,Human
+Q6GMV2,SMYD5,Human
+Q6GMV3,PTRHD1,Human
+Q6I9Y2,THOC7,Human
+Q6IA69,NADSYN1,Human
+Q6IA86,ELP2,Human
+Q6IAA8,LAMTOR1,Human
+Q6IAN0,DHRS7B,Human
+Q6IBS0,TWF2,Human
+Q6IN85,SMEK1,Human
+Q6IQ22,RAB12,Human
+Q6JHV3,USP3,Human
+Q6JQN1,ACAD10,Human
+Q6KC79,NIPBL,Human
+Q6L8Q7,PDE12,Human
+Q6MZP7,LIN54,Human
+Q6NS38,ALKBH2,Human
+Q6NT76,HMBOX1,Human
+Q6NUM9,RETSAT,Human
+Q6NUQ4,TMEM214,Human
+Q6NVY1,HIBCH,Human
+Q6NW34,C3orf17,Human
+Q6NXE6,ARMC6,Human
+Q6NXR4,TTI2,Human
+Q6NXS1,PPP1R2,Human
+Q6NXT1,ANKRD54,Human
+Q6NYC1,JMJD6,Human
+Q6NZY4,ZCCHC8,Human
+Q6P087,RPUSD3,Human
+Q6P158,DHX57,Human
+Q6P1A2,LPCAT3,Human
+Q6P1J9,CDC73,Human
+Q6P1K2,PMF1,Human
+Q6P1K8,GTF2H2C,Human
+Q6P1L8,MRPL14,Human
+Q6P1M0,SLC27A4,Human
+Q6P1N0,CC2D1A,Human
+Q6P1N9,TATDN1,Human
+Q6P1Q0,LETMD1,Human
+Q6P1R3,MSANTD2,Human
+Q6P1R4,DUS1L,Human
+Q6P1X5,TAF2,Human
+Q6P2C8,MED27,Human
+Q6P2E8,EXOC3,Human
+Q6P2E9,EDC4,Human
+Q6P2H3,CEP85,Human
+Q6P2Q9,PRPF8,Human
+Q6P3W7,SCYL2,Human
+Q6P3X3,TTC27,Human
+Q6P452,ANXA4,Human
+Q6P4R8,NFRKB,Human
+Q6P582,MZT2B,Human
+Q6P587,FAHD1,Human
+Q6P6C2,ALKBH5,Human
+Q6P996,PDXDC1,Human
+Q6P9B6,KIAA1609,Human
+Q6P9B9,INTS5,Human
+Q6PCB5,RSBN1L,Human
+Q6PCE3,PGM2L1,Human
+Q6PD62,CTR9,Human
+Q6PGP7,TTC37,Human
+Q6PHR2,ULK3,Human
+Q6PI48,DARS2,Human
+Q6PI98,INO80C,Human
+Q6PID8,KLHDC10,Human
+Q6PIJ6,FBXO38,Human
+Q6PIU2,NCEH1,Human
+Q6PJ69,TRIM65,Human
+Q6PJG2,C14orf43,Human
+Q6PJG6,BRAT1,Human
+Q6PJI9,WDR59,Human
+Q6PJT7,ZC3H14,Human
+Q6PK04,CCDC137,Human
+Q6PKC3,TXNDC11,Human
+Q6PKG0,LARP1,Human
+Q6PL18,ATAD2,Human
+Q6Q0C0,TRAF7,Human
+Q6R327,RICTOR,Human
+Q6RFH5,WDR74,Human
+Q6SPF0,SAMD1,Human
+Q6STE5,SMARCD3,Human
+Q6UB35,MTHFD1L,Human
+Q6UB99,ANKRD11,Human
+Q6ULP2,AFTPH,Human
+Q6UN15,FIP1L1,Human
+Q6UUV7,CRTC3,Human
+Q6UVJ0,SASS6,Human
+Q6UW50,TOM1,Human
+Q6UW63,KDELC1,Human
+Q6UW68,TMEM205,Human
+Q6UWE0,LRSAM1,Human
+Q6UWP2,DHRS11,Human
+Q6UWW8,CES3,Human
+Q6UWZ7,FAM175A,Human
+Q6UX04,CWC27,Human
+Q6UXN9,WDR82,Human
+Q6VN20,RANBP10,Human
+Q6VY07,PACS1,Human
+Q6WCQ1,MPRIP,Human
+Q6WKZ4,RAB11FIP1,Human
+Q6WWJ7,IL18,Human
+Q6XQN6,NAPRT1,Human
+Q6XZF7,DNMBP,Human
+Q6Y7W6,GIGYF2,Human
+Q6YHK3,CD109,Human
+Q6YHU6,THADA,Human
+Q6YI47,USF2,Human
+Q6YN16,HSDL2,Human
+Q6YP21,CCBL2,Human
+Q6ZNJ1,NBEAL2,Human
+Q6ZNW5,GDPGP1,Human
+Q6ZRP7,QSOX2,Human
+Q6ZRQ5,MMS22L,Human
+Q6ZRS2,SRCAP,Human
+Q6ZS17,FAM65A,Human
+Q6ZT21,TMPPE,Human
+Q6ZTN6,ANKRD13A,Human
+Q6ZU65,UBN2,Human
+Q6ZV73,FGD6,Human
+Q6ZW31,SYDE1,Human
+Q6ZW49,PAXIP1,Human
+Q709C8,VPS13C,Human
+Q709F0,ACAD11,Human
+Q70CQ2,USP34,Human
+Q70UQ0,,Human
+Q71DI3,HIST2H3A,Human
+Q71F56,MED13L,Human
+Q71SY5,MED25,Human
+Q71TU5,CSNK1A1,Human
+Q71UI9,H2AFV,Human
+Q71UM5,RPS27L,Human
+Q75N03,CBLL1,Human
+Q75QN2,INTS8,Human
+Q76FK4,NOL8,Human
+Q7KZ85,SUPT6H,Human
+Q7KZF4,SND1,Human
+Q7KZI7,MARK2,Human
+Q7KZN9,COX15,Human
+Q7L014,DDX46,Human
+Q7L0Y3,RG9MTD1,Human
+Q7L1Q6,BZW1,Human
+Q7L266,ASRGL1,Human
+Q7L2E3,DHX30,Human
+Q7L2H7,EIF3M,Human
+Q7L2J0,MEPCE,Human
+Q7L3T8,PARS2,Human
+Q7L4I2,RSRC2,Human
+Q7L576,CYFIP1,Human
+Q7L592,C2orf56,Human
+Q7L5A8,FA2H,Human
+Q7L5D6,GET4,Human
+Q7L5L3,GDPD3,Human
+Q7L5N1,COPS6,Human
+Q7L5Y1,ENOSF1,Human
+Q7L7V1,DHX32,Human
+Q7L7X3,TAOK1,Human
+Q7L8L6,FASTKD5,Human
+Q7L8W6,ATPBD4,Human
+Q7LBC6,KDM3B,Human
+Q7LBR1,CHMP1B,Human
+Q7LGA3,HS2ST1,Human
+Q7RTS9,DYM,Human
+Q7RTV0,PHF5A,Human
+Q7RTZ1,OVCH2,Human
+Q7Z2E3,APTX,Human
+Q7Z2T5,TRMT1L,Human
+Q7Z2W4,ZC3HAV1,Human
+Q7Z2W9,MRPL21,Human
+Q7Z2Z1,TICRR,Human
+Q7Z2Z2,EFTUD1,Human
+Q7Z309,FAM122B,Human
+Q7Z333,SETX,Human
+Q7Z3B3,KANSL1,Human
+Q7Z3B4,NUP54,Human
+Q7Z3C6,ATG9A,Human
+Q7Z3K3,POGZ,Human
+Q7Z3U7,MON2,Human
+Q7Z401,DENND4A,Human
+Q7Z406,MYH14,Human
+Q7Z434,MAVS,Human
+Q7Z460,CLASP1,Human
+Q7Z478,DHX29,Human
+Q7Z4H3,HDDC2,Human
+Q7Z4H8,KDELC2,Human
+Q7Z4Q2,HEATR3,Human
+Q7Z4S6,KIF21A,Human
+Q7Z4V5,HDGFRP2,Human
+Q7Z4W1,DCXR,Human
+Q7Z589,C11orf30,Human
+Q7Z5J4,RAI1,Human
+Q7Z5K2,WAPAL,Human
+Q7Z5L9,IRF2BP2,Human
+Q7Z5Q1,CPEB2,Human
+Q7Z5Y1,usf1-bd,Human
+Q7Z5Y7,KCTD20,Human
+Q7Z6E9,RBBP6,Human
+Q7Z6J9,TSEN54,Human
+Q7Z6M1,RABEPK,Human
+Q7Z6Z7,HUWE1,Human
+Q7Z739,YTHDF3,Human
+Q7Z784,DNAJC7,Human
+Q7Z7A1,CNTRL,Human
+Q7Z7A3,CTU1,Human
+Q7Z7C8,TAF8,Human
+Q7Z7E8,UBE2Q1,Human
+Q7Z7F0,KIAA0907,Human
+Q7Z7F7,MRPL55,Human
+Q7Z7H8,MRPL10,Human
+Q7Z7K0,CMC1,Human
+Q7Z7K6,CENPV,Human
+Q86SG5,S100A7A,Human
+Q86SW6,NUMB,Human
+Q86SX6,GLRX5,Human
+Q86T03,TMEM55B,Human
+Q86TB9,PATL1,Human
+Q86TI2,DPP9,Human
+Q86TJ2,TADA2B,Human
+Q86TN4,TRPT1,Human
+Q86TV2,LGMN,Human
+Q86TX2,ACOT2,Human
+Q86U38,NOP9,Human
+Q86U42,PABPN1,Human
+Q86U44,METTL3,Human
+Q86U86,PBRM1,Human
+Q86U90,YRDC,Human
+Q86UE4,MTDH,Human
+Q86UK7,ZNF598,Human
+Q86UL3,AGPAT6,Human
+Q86UP2,KTN1,Human
+Q86UR5,RIMS1,Human
+Q86UT6,NLRX1,Human
+Q86UV5,USP48,Human
+Q86UW9,DTX2,Human
+Q86UY0,TXNDC5,Human
+Q86UY5,FAM83A,Human
+Q86V15,CASZ1,Human
+Q86V21,AACS,Human
+Q86V48,LUZP1,Human
+Q86V81,ALYREF,Human
+Q86V87,FAM160B2,Human
+Q86VM9,ZC3H18,Human
+Q86VN1,VPS36,Human
+Q86VP6,CAND1,Human
+Q86VW0,SESTD1,Human
+Q86W42,THOC6,Human
+Q86W50,METTL16,Human
+Q86W56,PARG,Human
+Q86W92,PPFIBP1,Human
+Q86WA6,BPHL,Human
+Q86WA8,LONP2,Human
+Q86WB0,ZC3HC1,Human
+Q86WJ1,CHD1L,Human
+Q86WP2,GPBP1,Human
+Q86X10,RP5-1100H13.1,Human
+Q86X55,CARM1,Human
+Q86X76,NIT1,Human
+Q86X83,COMMD2,Human
+Q86XA9,HEATR5A,Human
+Q86XI2,NCAPG2,Human
+Q86XK2,FBXO11,Human
+Q86XK6,ZNF512,Human
+Q86XL3,ANKLE2,Human
+Q86XM2,ADD1,Human
+Q86XP3,DDX42,Human
+Q86XZ4,SPATS2,Human
+Q86Y07,VRK2,Human
+Q86Y37,C10orf46,Human
+Q86Y56,HEATR2,Human
+Q86Y79,PTRH1,Human
+Q86Y82,STX12,Human
+Q86Y91,KIF18B,Human
+Q86YC2,PALB2,Human
+Q86YD1,PTOV1,Human
+Q86YH7,HDAC4,Human
+Q86YP4,GATAD2A,Human
+Q86YQ8,CPNE8,Human
+Q86YV9,HPS6,Human
+Q8IU81,IRF2BP1,Human
+Q8IU85,CAMK1D,Human
+Q8IUC4,RHPN2,Human
+Q8IUD2,ERC1,Human
+Q8IUF8,MINA,Human
+Q8IUH3,RBM45,Human
+Q8IUI8,CRLF3,Human
+Q8IUQ5,FBXO21,Human
+Q8IUR0,TRAPPC5,Human
+Q8IUR7,ARMC8,Human
+Q8IUW5,RELL1,Human
+Q8IV08,PLD3,Human
+Q8IV48,ERI1,Human
+Q8IV63,VRK3,Human
+Q8IVD9,NUDCD3,Human
+Q8IVF2,AHNAK2,Human
+Q8IVM0,CCDC50,Human
+Q8IVS2,MCAT,Human
+Q8IVT2,C19orf21,Human
+Q8IVV7,C17orf39,Human
+Q8IW52,SLITRK4,Human
+Q8IWA0,WDR75,Human
+Q8IWA4,MFN1,Human
+Q8IWB7,WDFY1,Human
+Q8IWC1,MAP7D3,Human
+Q8IWE2,FAM114A1,Human
+Q8IWI9,MGA,Human
+Q8IWJ2,GCC2,Human
+Q8IWP9,CCDC28A,Human
+Q8IWR0,ZC3H7A,Human
+Q8IWS0,PHF6,Human
+Q8IWT6,LRRC8A,Human
+Q8IWV7,UBR1,Human
+Q8IWV8,UBR2,Human
+Q8IWX8,CHERP,Human
+Q8IWZ3,ANKHD1,Human
+Q8IWZ8,SUGP1,Human
+Q8IX01,SUGP2,Human
+Q8IX04,UEVLD,Human
+Q8IX12,CCAR1,Human
+Q8IX18,DHX40,Human
+Q8IXB1,DNAJC10,Human
+Q8IXH7,TH1L,Human
+Q8IXI2,RHOT1,Human
+Q8IXJ6,SIRT2,Human
+Q8IXK0,PHC2,Human
+Q8IXM2,C17orf49,Human
+Q8IXM3,MRPL41,Human
+Q8IXQ5,KLHL7,Human
+Q8IXS2,CCDC65,Human
+Q8IXT5,RBM12B,Human
+Q8IXU6,SLC35F2,Human
+Q8IY17,PNPLA6,Human
+Q8IY18,SMC5,Human
+Q8IY37,DHX37,Human
+Q8IY57,YAF2,Human
+Q8IY81,FTSJ3,Human
+Q8IYB3,SRRM1,Human
+Q8IYB7,DIS3L2,Human
+Q8IYB8,SUPV3L1,Human
+Q8IYF3,TEX11,Human
+Q8IYI6,EXOC8,Human
+Q8IYN9,PTK2,Human
+Q8IYS1,PM20D2,Human
+Q8IYT2,FTSJD1,Human
+Q8IYU8,EFHA1,Human
+Q8IZ21,PHACTR4,Human
+Q8IZ68,MTX2,Human
+Q8IZ73,RPUSD2,Human
+Q8IZ81,ELMOD2,Human
+Q8IZ83,ALDH16A1,Human
+Q8IZE3,SCYL3,Human
+Q8IZH2,XRN1,Human
+Q8IZL8,PELP1,Human
+Q8IZQ5,SELH,Human
+Q8IZX3,MAD2L1,Human
+Q8N0S6,CENPL,Human
+Q8N0U8,VKORC1L1,Human
+Q8N0W3,FUK,Human
+Q8N0X7,SPG20,Human
+Q8N0Z6,TTC5,Human
+Q8N108,MIER1,Human
+Q8N122,RPTOR,Human
+Q8N163,KIAA1967,Human
+Q8N183,NDUFAF2,Human
+Q8N196,SIX5,Human
+Q8N1B9,NDUFA10,Human
+Q8N1F7,NUP93,Human
+Q8N1G0,ZNF687,Human
+Q8N1G1,REXO1,Human
+Q8N1G2,FTSJD2,Human
+Q8N1G4,LRRC47,Human
+Q8N201,INTS1,Human
+Q8N2K0,ABHD12,Human
+Q8N2M8,CLASRP,Human
+Q8N2U0,C17orf61,Human
+Q8N335,GPD1L,Human
+Q8N3C0,ASCC3,Human
+Q8N3D4,EHBP1L1,Human
+Q8N3E9,PLCD3,Human
+Q8N3U4,STAG2,Human
+Q8N3V7,SYNPO,Human
+Q8N3X1,FNBP4,Human
+Q8N4C8,MINK1,Human
+Q8N4P3,HDDC3,Human
+Q8N4T8,CBR4,Human
+Q8N4V1,MMGT1,Human
+Q8N543,OGFOD1,Human
+Q8N556,AFAP1,Human
+Q8N567,ZCCHC9,Human
+Q8N573,OXR1,Human
+Q8N587,ZNF561,Human
+Q8N5C6,SRBD1,Human
+Q8N5D0,WDTC1,Human
+Q8N5F7,NKAP,Human
+Q8N5L8,RPP25L,Human
+Q8N5M4,TTC9C,Human
+Q8N5N7,MRPL50,Human
+Q8N5S9,CAMKK1,Human
+Q8N5Y2,MSL3,Human
+Q8N680,ZBTB2,Human
+Q8N684,CPSF7,Human
+Q8N6L1,KRTCAP2,Human
+Q8N6M0,OTUD6B,Human
+Q8N6M3,FITM2,Human
+Q8N6N3,C1orf52,Human
+Q8N6R0,METTL13,Human
+Q8N6T3,ARFGAP1,Human
+Q8N6T7,SIRT6,Human
+Q8N6Z9,CD63,Human
+Q8N726,CDKN2A,Human
+Q8N766,EMC1,Human
+Q8N7H5,PAF1,Human
+Q8N8A2,ANKRD44,Human
+Q8N8A6,DDX51,Human
+Q8N8D1,PDCD7,Human
+Q8N8S7,ENAH,Human
+Q8N954,CCDC75,Human
+Q8N960,CEP120,Human
+Q8N983,MRPL43,Human
+Q8N995,HMGCS1,Human
+Q8N999,C12orf29,Human
+Q8N9B5,JMY,Human
+Q8N9M1,C19orf47,Human
+Q8N9N2,ASCC1,Human
+Q8N9N5,BANP,Human
+Q8N9R8,SCAI,Human
+Q8N9T8,KRI1,Human
+Q8NAK9,SRSF2,Human
+Q8NAN6,FOXP1,Human
+Q8NAV1,PRPF38A,Human
+Q8NB01,CRTAP,Human
+Q8NB16,MLKL,Human
+Q8NB28,DCTN3,Human
+Q8NB37,PDDC1,Human
+Q8NB46,ANKRD52,Human
+Q8NB78,KDM1B,Human
+Q8NB90,SPATA5,Human
+Q8NB91,FANCB,Human
+Q8NBF2,NHLRC2,Human
+Q8NBF6,AVL9,Human
+Q8NBJ4,GOLM1,Human
+Q8NBJ5,GLT25D1,Human
+Q8NBJ7,SUMF2,Human
+Q8NBK3,SUMF1,Human
+Q8NBL1,POGLUT1,Human
+Q8NBN7,RDH13,Human
+Q8NBP7,PCSK9,Human
+Q8NBQ5,HSD17B11,Human
+Q8NBT2,SPC24,Human
+Q8NBU8,TMED7-TICAM2,Human
+Q8NBY1,MST4,Human
+Q8NBZ0,INO80E,Human
+Q8NC42,RNF149,Human
+Q8NC51,SERBP1,Human
+Q8NC60,NOA1,Human
+Q8NCA5,FAM98A,Human
+Q8NCE0,TSEN2,Human
+Q8NCG7,DAGLB,Human
+Q8NCM8,DYNC2H1,Human
+Q8NCN4,RNF169,Human
+Q8NCN5,PDPR,Human
+Q8NCW5,APOA1BP,Human
+Q8ND56,LSM14A,Human
+Q8ND76,CCNYL1,Human
+Q8NDA8,HEATR7A,Human
+Q8NDC0,MAPK1IP1L,Human
+Q8NDF8,PAPD5,Human
+Q8NDH3,NPEPL1,Human
+Q8NDI1,EHBP1,Human
+Q8NDT2,RBM15B,Human
+Q8NDW8,TTC21A,Human
+Q8NDX5,PHC3,Human
+Q8NE01,CNNM3,Human
+Q8NE71,ABCF1,Human
+Q8NE86,MCU,Human
+Q8NEB9,PIK3C3,Human
+Q8NEF9,SRFBP1,Human
+Q8NEJ9,NGDN,Human
+Q8NEL9,DDHD1,Human
+Q8NEM2,SHCBP1,Human
+Q8NEM7,FAM48A,Human
+Q8NEW0,SLC30A7,Human
+Q8NEX1,ZNRF2,Human
+Q8NEY8,PPHLN1,Human
+Q8NEZ4,MLL3,Human
+Q8NEZ5,FBXO22,Human
+Q8NF37,LPCAT1,Human
+Q8NF50,DOCK8,Human
+Q8NF91,SYNE1,Human
+Q8NFC6,BOD1L1,Human
+Q8NFD5,ARID1B,Human
+Q8NFF5,FLAD1,Human
+Q8NFH3,NUP43,Human
+Q8NFH4,NUP37,Human
+Q8NFH5,NUP35,Human
+Q8NFI3,ENGASE,Human
+Q8NFQ8,TOR1AIP2,Human
+Q8NFV4,ABHD11,Human
+Q8NFW8,CMAS,Human
+Q8NFZ0,FBXO18,Human
+Q8NG31,CASC5,Human
+Q8NHH9,ATL2,Human
+Q8NHM5,KDM2B,Human
+Q8NHQ9,DDX55,Human
+Q8NI08,NCOA7,Human
+Q8NI22,MCFD2,Human
+Q8NI27,THOC2,Human
+Q8NI36,WDR36,Human
+Q8TA86,RP9,Human
+Q8TAD8,SNIP1,Human
+Q8TAE8,GADD45GIP1,Human
+Q8TAF3,WDR48,Human
+Q8TAG9,EXOC6,Human
+Q8TAP9,MPLKIP,Human
+Q8TAQ2,SMARCC2,Human
+Q8TAT6,NPLOC4,Human
+Q8TB03,CXorf38,Human
+Q8TB40,ABHD4,Human
+Q8TB52,FBXO30,Human
+Q8TB61,SLC35B2,Human
+Q8TB70,TXNDC9,Human
+Q8TBB5,KLHDC4,Human
+Q8TBC3,SHKBP1,Human
+Q8TBC4,UBA3,Human
+Q8TBF4,ZCRB1,Human
+Q8TBM3,ATP6V0A2,Human
+Q8TBQ9,TMEM167A,Human
+Q8TBX8,PIP4K2C,Human
+Q8TC07,TBC1D15,Human
+Q8TC12,RDH11,Human
+Q8TCC3,MRPL30,Human
+Q8TCF1,ZFAND1,Human
+Q8TCJ2,STT3B,Human
+Q8TCS8,PNPT1,Human
+Q8TCT9,HM13,Human
+Q8TCY9,URGCP,Human
+Q8TD19,NEK9,Human
+Q8TD30,GPT2,Human
+Q8TD49,METTL9,Human
+Q8TDD1,DDX54,Human
+Q8TDG4,HELQ,Human
+Q8TDH9,MUTED,Human
+Q8TDJ6,DMXL2,Human
+Q8TDL5,BPIFB1,Human
+Q8TDN6,BRIX1,Human
+Q8TDQ7,GNPDA2,Human
+Q8TDX7,NEK7,Human
+Q8TEB1,DCAF11,Human
+Q8TED0,UTP15,Human
+Q8TED1,GPX8,Human
+Q8TEM1,NUP210,Human
+Q8TEP8,CEP192,Human
+Q8TEQ6,GEMIN5,Human
+Q8TEX9,IPO4,Human
+Q8TF27,AGAP1,Human
+Q8TF66,LRRC15,Human
+Q8WTP8,AEN,Human
+Q8WTS1,ABHD5,Human
+Q8WTS6,SETD7,Human
+Q8WTT2,NOC3L,Human
+Q8WTV0,SCARB1,Human
+Q8WTW3,COG1,Human
+Q8WUA2,PPIL4,Human
+Q8WUA4,GTF3C2,Human
+Q8WUA7,TBC1D22A,Human
+Q8WUA8,TSKU,Human
+Q8WUB8,PHF10,Human
+Q8WUF5,PPP1R13L,Human
+Q8WUF8,FAM172A,Human
+Q8WUH6,C12orf23,Human
+Q8WUK0,PTPMT1,Human
+Q8WUM0,NUP133,Human
+Q8WUM4,PDCD6IP,Human
+Q8WUU5,GATAD1,Human
+Q8WUX1,SLC38A5,Human
+Q8WUX2,CHAC2,Human
+Q8WUX9,CHMP7,Human
+Q8WUY1,THEM6,Human
+Q8WUZ0,BCL7C,Human
+Q8WV22,NSMCE1,Human
+Q8WV60,PTCD2,Human
+Q8WV74,NUDT8,Human
+Q8WVB6,CHTF18,Human
+Q8WVC0,LEO1,Human
+Q8WVC2,RPS21,Human
+Q8WVC6,DCAKD,Human
+Q8WVJ2,NUDCD2,Human
+Q8WVK2,SNRNP27,Human
+Q8WVM0,TFB1M,Human
+Q8WVM8,SCFD1,Human
+Q8WVS4,WDR60,Human
+Q8WVX9,FAR1,Human
+Q8WVY7,UBLCP1,Human
+Q8WW12,PCNP,Human
+Q8WW22,DNAJA4,Human
+Q8WW59,SPRYD4,Human
+Q8WWB7,C1orf85,Human
+Q8WWH5,TRUB1,Human
+Q8WWI1,LMO7,Human
+Q8WWI5,SLC44A1,Human
+Q8WWK9,CKAP2,Human
+Q8WWM7,ATXN2L,Human
+Q8WWV3,RTN4IP1,Human
+Q8WWY3,PRPF31,Human
+Q8WX92,COBRA1,Human
+Q8WX93,PALLD,Human
+Q8WXA9,SREK1,Human
+Q8WXD5,GEMIN6,Human
+Q8WXE1,ATRIP,Human
+Q8WXF1,PSPC1,Human
+Q8WXH0,SYNE2,Human
+Q8WXI7,MUC16,Human
+Q8WXI9,GATAD2B,Human
+Q8WXX0,DNAH7,Human
+Q8WXX5,DNAJC9,Human
+Q8WYA6,CTNNBL1,Human
+Q8WYP5,AHCTF1,Human
+Q8WYQ0,PEX6,Human
+Q8WZ42,TTN,Human
+Q8WZ82,OVCA2,Human
+Q8WZA0,LZIC,Human
+Q92466,DDB2,Human
+Q92499,DDX1,Human
+Q92520,FAM3C,Human
+Q92522,H1FX,Human
+Q92538,GBF1,Human
+Q92541,RTF1,Human
+Q92542,NCSTN,Human
+Q92544,TM9SF4,Human
+Q92547,TOPBP1,Human
+Q92551,IP6K1,Human
+Q92552,MRPS27,Human
+Q92560,BAP1,Human
+Q92572,AP3S1,Human
+Q92575,UBXN4,Human
+Q92576,PHF3,Human
+Q92597,NDRG1,Human
+Q92598,HSPH1,Human
+Q92600,RQCD1,Human
+Q92604,LPGAT1,Human
+Q92609,TBC1D5,Human
+Q92610,ZNF592,Human
+Q92614,MYO18A,Human
+Q92615,LARP4B,Human
+Q92616,GCN1L1,Human
+Q92618,ZNF516,Human
+Q92619,HMHA1,Human
+Q92620,DHX38,Human
+Q92621,NUP205,Human
+Q92625,ANKS1A,Human
+Q92643,PIGK,Human
+Q92665,MRPS31,Human
+Q92667,AKAP1,Human
+Q92674,CENPI,Human
+Q92685,ALG3,Human
+Q92688,ANP32B,Human
+Q92696,RABGGTA,Human
+Q92698,RAD54L,Human
+Q92733,PRCC,Human
+Q92747,ARPC1A,Human
+Q92754,TFAP2C,Human
+Q92759,GTF2H4,Human
+Q92766,RREB1,Human
+Q92769,HDAC2,Human
+Q92783,STAM,Human
+Q92785,DPF2,Human
+Q92793,CREBBP,Human
+Q92796,DLG3,Human
+Q92797,SYMPK,Human
+Q92804,TAF15,Human
+Q92817,EVPL,Human
+Q92820,GGH,Human
+Q92828,CORO2A,Human
+Q92830,KAT2A,Human
+Q92841,DDX17,Human
+Q92878,RAD50,Human
+Q92879,CELF1,Human
+Q92882,OSTF1,Human
+Q92888,ARHGEF1,Human
+Q92889,ERCC4,Human
+Q92890,UFD1L,Human
+Q92896,GLG1,Human
+Q92900,UPF1,Human
+Q92905,COPS5,Human
+Q92917,GPKOW,Human
+Q92922,SMARCC1,Human
+Q92925,SMARCD2,Human
+Q92945,KHSRP,Human
+Q92947,GCDH,Human
+Q92973,TNPO1,Human
+Q92974,ARHGEF2,Human
+Q92979,EMG1,Human
+Q92990,GLMN,Human
+Q92993,KAT5,Human
+Q92995,USP13,Human
+Q93008,USP9X,Human
+Q93009,USP7,Human
+Q93034,CUL5,Human
+Q93050,ATP6V0A1,Human
+Q93052,LPP,Human
+Q93062,RBPMS,Human
+Q93074,MED12,Human
+Q93088,BHMT,Human
+Q93096,PTP4A1,Human
+Q93100,PHKB,Human
+Q93K97,nudF,E. coli
+Q969F9,HPS3,Human
+Q969G3,SMARCE1,Human
+Q969G6,RFK,Human
+Q969H6,POP5,Human
+Q969H8,C19orf10,Human
+Q969N2,PIGT,Human
+Q969Q0,RPL36AL,Human
+Q969Q5,RAB24,Human
+Q969S2,NEIL2,Human
+Q969S3,ZNF622,Human
+Q969S9,GFM2,Human
+Q969T9,WBP2,Human
+Q969U7,PSMG2,Human
+Q969V3,NCLN,Human
+Q969X5,ERGIC1,Human
+Q969X6,CIRH1A,Human
+Q969Z0,TBRG4,Human
+Q96A26,FAM162A,Human
+Q96A33,CCDC47,Human
+Q96A35,MRPL24,Human
+Q96A49,SYAP1,Human
+Q96A65,EXOC4,Human
+Q96A72,MAGOHB,Human
+Q96AB3,ISOC2,Human
+Q96AC1,FERMT2,Human
+Q96AE4,FUBP1,Human
+Q96AG4,LRRC59,Human
+Q96AT1,KIAA1143,Human
+Q96AX1,VPS33A,Human
+Q96AY3,FKBP10,Human
+Q96AZ6,ISG20,Human
+Q96B23,C18orf25,Human
+Q96B26,EXOSC8,Human
+Q96B36,AKT1S1,Human
+Q96BD5,PHF21A,Human
+Q96BJ8,ELMO3,Human
+Q96BK5,PINX1,Human
+Q96BN2,TADA1,Human
+Q96BN8,FAM105B,Human
+Q96BP3,PPWD1,Human
+Q96BR5,SELRC1,Human
+Q96BS2,TESC,Human
+Q96BT3,CENPT,Human
+Q96BW5,PTER,Human
+Q96BW9,TAMM41,Human
+Q96C00,ZBTB9,Human
+Q96C19,EFHD2,Human
+Q96C23,GALM,Human
+Q96C36,PYCR2,Human
+Q96C57,C12orf43,Human
+Q96C86,DCPS,Human
+Q96CB8,INTS12,Human
+Q96CB9,NSUN4,Human
+Q96CM3,RPUSD4,Human
+Q96CM8,ACSF2,Human
+Q96CN7,ISOC1,Human
+Q96CP1,RELA,Human
+Q96CP2,FLYWCH2,Human
+Q96CS3,FAF2,Human
+Q96CU9,FOXRED1,Human
+Q96CW1,AP2M1,Human
+Q96CW5,TUBGCP3,Human
+Q96D46,NMD3,Human
+Q96DA6,DNAJC19,Human
+Q96DB5,FAM82B,Human
+Q96DE5,ANAPC16,Human
+Q96DG6,CMBL,Human
+Q96DH6,MSI2,Human
+Q96DI7,SNRNP40,Human
+Q96DP5,MTFMT,Human
+Q96DT5,DNAH11,Human
+Q96DV4,MRPL38,Human
+Q96DX5,ASB9,Human
+Q96DZ1,ERLEC1,Human
+Q96E11,MRRF,Human
+Q96E22,NUS1,Human
+Q96EA0,BET1,Human
+Q96EB1,ELP4,Human
+Q96EB6,SIRT1,Human
+Q96EE3,SEH1L,Human
+Q96EI5,TCEAL4,Human
+Q96EK4,THAP11,Human
+Q96EK5,KIAA1279,Human
+Q96EK6,GNPNAT1,Human
+Q96EK7,FAM120B,Human
+Q96EK9,KTI12,Human
+Q96EL2,MRPS24,Human
+Q96EL3,MRPL53,Human
+Q96EN8,MOCOS,Human
+Q96EP5,DAZAP1,Human
+Q96ER9,CCDC51,Human
+Q96ES7,CCDC101,Human
+Q96EV2,RBM33,Human
+Q96EY1,DNAJA3,Human
+Q96EY4,TMA16,Human
+Q96EY7,PTCD3,Human
+Q96EY8,MMAB,Human
+Q96EZ8,MCRS1,Human
+Q96F07,CYFIP2,Human
+Q96F86,EDC3,Human
+Q96FF9,CDCA5,Human
+Q96FK6,WDR89,Human
+Q96FS4,SIPA1,Human
+Q96FV9,THOC1,Human
+Q96FW1,OTUB1,Human
+Q96FX7,TRMT61A,Human
+Q96FZ2,C3orf37,Human
+Q96G03,PGM2,Human
+Q96G25,MED8,Human
+Q96G28,CCDC104,Human
+Q96G46,DUS3L,Human
+Q96G61,NUDT11,Human
+Q96G74,OTUD5,Human
+Q96GD4,AURKB,Human
+Q96GG9,DCUN1D1,Human
+Q96GK7,FAHD2A,Human
+Q96GM5,SMARCD1,Human
+Q96GM8,TOE1,Human
+Q96GQ7,DDX27,Human
+Q96GX5,MASTL,Human
+Q96GX9,APIP,Human
+Q96H22,CENPN,Human
+Q96H79,ZC3HAV1L,Human
+Q96HA1,POM121C,Human
+Q96HA7,TONSL,Human
+Q96HA8,WDYHV1,Human
+Q96HC4,PDLIM5,Human
+Q96HE7,ERO1L,Human
+Q96HJ9,LUC7L2,Human
+Q96HN2,AHCYL2,Human
+Q96HP0,DOCK6,Human
+Q96HR3,MED30S,Human
+Q96HR8,NAF1,Human
+Q96HS1,PGAM5,Human
+Q96HV5,TMEM41A,Human
+Q96HW7,INTS4,Human
+Q96HY6,DDRGK1,Human
+Q96HY7,DHTKD1,Human
+Q96I24,FUBP3,Human
+Q96I25,RBM17,Human
+Q96I51,WBSCR16,Human
+Q96I59,NARS2,Human
+Q96I99,SUCLG2,Human
+Q96II6,NDUFB10,Human
+Q96IJ6,GMPPA,Human
+Q96IP4,FAM46A,Human
+Q96IR7,HPDL,Human
+Q96IU4,ABHD14B,Human
+Q96IV0,NGLY1,Human
+Q96IX5,USMG5,Human
+Q96IZ6,METTL2A,Human
+Q96IZ7,RSRC1,Human
+Q96J01,THOC3,Human
+Q96J42,TXNDC15,Human
+Q96J85,LARP4,Human
+Q96JB2,COG3,Human
+Q96JB5,CDK5RAP3,Human
+Q96JC1,VPS39,Human
+Q96JG6,CCDC132,Human
+Q96JH7,VCPIP1,Human
+Q96JJ7,TMX3,Human
+Q96JM3,CHAMP1,Human
+Q96JM4,LRRIQ1,Human
+Q96JN0,LCOR,Human
+Q96JP5,ZFP91,Human
+Q96JY6,PDLIM2,Human
+Q96K17,BTF3L4,Human
+Q96K21,ZFYVE19,Human
+Q96K24,MPDU1,Human
+Q96K37,SLC35E1,Human
+Q96K58,ZNF668,Human
+Q96K76,USP47,Human
+Q96KA5,CLPTM1L,Human
+Q96KB5,PBK,Human
+Q96KC8,DNAJC1,Human
+Q96KG9,SCYL1,Human
+Q96KP1,EXOC2,Human
+Q96KP4,CNDP2,Human
+Q96KQ7,EHMT2,Human
+Q96KR1,ZFR,Human
+Q96L91,EP400,Human
+Q96L92,SNX27,Human
+Q96LD4,TRIM47,Human
+Q96LI5,CNOT6L,Human
+Q96LJ7,DHRS1,Human
+Q96LT9,RNPC3,Human
+Q96LZ3,PPP3R2,Human
+Q96M27,PRRC1,Human
+Q96ME1,FBXL18,Human
+Q96MF7,NSMCE2,Human
+Q96MG7,NDNL2,Human
+Q96MG8,PCMTD1,Human
+Q96MU7,YTHDC1,Human
+Q96MW5,COG8,Human
+Q96MW7,TIGD1,Human
+Q96MY1,C20orf112,Human
+Q96N11,C7orf26,Human
+Q96N67,DOCK7,Human
+Q96NB3,ZNF830,Human
+Q96NC0,ZMAT2,Human
+Q96ND0,FAM210A,Human
+Q96NW4,ANKRD27,Human
+Q96P11,NSUN5,Human
+Q96P47,AGAP3,Human
+Q96P48,ARAP1,Human
+Q96P63,SERPINB12,Human
+Q96P70,IPO9,Human
+Q96PE7,MCEE,Human
+Q96PK6,RBM14,Human
+Q96PU8,QKI,Human
+Q96PV6,LENG8,Human
+Q96PZ0,PUS7,Human
+Q96Q11,TRNT1,Human
+Q96Q15,SMG1,Human
+Q96QC0,PPP1R10,Human
+Q96QE3,ATAD5,Human
+Q96QE5,TEFM,Human
+Q96QG7,MTMR9,Human
+Q96QI9,GOSR1,Human
+Q96QK1,VPS35,Human
+Q96QR8,PURB,Human
+Q96QT6,PHF12,Human
+Q96QU8,XPO6,Human
+Q96R06,SPAG5,Human
+Q96RE7,NACC1,Human
+Q96RK0,CIC,Human
+Q96RL1,UIMC1,Human
+Q96RL7,VPS13A,Human
+Q96RN5,MED15,Human
+Q96RP6,UBE2D3,Human
+Q96RP9,GFM1,Human
+Q96RQ1,ERGIC2,Human
+Q96RS0,TGS1,Human
+Q96RS6,NUDCD1,Human
+Q96RT1,ERBB2IP,Human
+Q96RU2,USP28,Human
+Q96S15,WDR24,Human
+Q96S44,TP53RK,Human
+Q96S52,PIGS,Human
+Q96S55,WRNIP1,Human
+Q96S59,RANBP9,Human
+Q96S66,CLCC1,Human
+Q96S82,UBL7,Human
+Q96S94,CCNL2,Human
+Q96SB4,SRPK1,Human
+Q96SB8,SMC6,Human
+Q96SI1,KCTD15,Human
+Q96SI9,STRBP,Human
+Q96SK2,TMEM209,Human
+Q96SL8,FIZ1,Human
+Q96ST2,IWS1,Human
+Q96ST3,SIN3A,Human
+Q96SU4,OSBPL9,Human
+Q96SY0,C15orf44,Human
+Q96SZ5,ADO,Human
+Q96T37,RBM15,Human
+Q96T51,RUFY1,Human
+Q96T58,SPEN,Human
+Q96T60,PNKP,Human
+Q96T76,MMS19,Human
+Q96T88,UHRF1,Human
+Q96TA1,FAM129B,Human
+Q96TC7,FAM82A2,Human
+Q99417,MYCBP,Human
+Q99426,TBCB,Human
+Q99436,PSMB7,Human
+Q99439,CNN2,Human
+Q99447,PCYT2,Human
+Q99459,CDC5L,Human
+Q99460,PSMD1,Human
+Q99470,SDF2,Human
+Q99471,PFDN5,Human
+Q99496,RNF2,Human
+Q99497,PARK7,Human
+Q99519,NEU1,Human
+Q99536,VAT1,Human
+Q99543,DNAJC2,Human
+Q99547,MPHOSPH6,Human
+Q99549,MPHOSPH8,Human
+Q99567,NUP88,Human
+Q99570,PIK3R4,Human
+Q99575,POP1,Human
+Q99583,MNT,Human
+Q99584,S100A13,Human
+Q99590,SCAF11,Human
+Q99594,TEAD3,Human
+Q99607,ELF4,Human
+Q99611,SEPHS2,Human
+Q99613,EIF3C,Human
+Q99614,TTC1,Human
+Q99622,C12orf57,Human
+Q99623,PHB2,Human
+Q99627,COPS8,Human
+Q99633,PRPF18,Human
+Q99661,KIF2C,Human
+Q99707,MTR,Human
+Q99714,HSD17B10,Human
+Q99717,SMAD5,Human
+Q99720,SIGMAR1,Human
+Q99728,BARD1,Human
+Q99729,HNRNPAB,Human
+Q99732,LITAF,Human
+Q99733,NAP1L4,Human
+Q99755,PIP5K1A,Human
+Q99797,MIPEP,Human
+Q99798,ACO2,Human
+Q99805,TM9SF2,Human
+Q99807,COQ7,Human
+Q99816,TSG101,Human
+Q99829,CPNE1,Human
+Q99832,CCT7,Human
+Q99848,EBNA1BP2,Human
+Q99873,PRMT1,Human
+Q99878,HIST1H2AJ,Human
+Q99880,HIST1H2BL,Human
+Q99956,DUSP9,Human
+Q99961,SH3GL1,Human
+Q99986,VRK1,Human
+Q99996,AKAP9,Human
+Q9BPW8,NIPSNAP1,Human
+Q9BPX3,NCAPG,Human
+Q9BPX5,ARPC5L,Human
+Q9BPX6,MICU1,Human
+Q9BPY3,FAM118B,Human
+Q9BPZ7,MAPKAP1,Human
+Q9BQ04,RBM4B,Human
+Q9BQ15,NABP2,Human
+Q9BQ39,DDX50,Human
+Q9BQ52,ELAC2,Human
+Q9BQ61,C19orf43,Human
+Q9BQ67,GRWD1,Human
+Q9BQ69,MACROD1,Human
+Q9BQ75,C3orf26,Human
+Q9BQA1,WDR77,Human
+Q9BQB6,VKORC1,Human
+Q9BQC3,DPH2,Human
+Q9BQE3,TUBA1C,Human
+Q9BQE9,BCL7B,Human
+Q9BQG0,MYBBP1A,Human
+Q9BQG2,NUDT12,Human
+Q9BQI6,ANKRD32,Human
+Q9BR61,ACBD6,Human
+Q9BR76,CORO1B,Human
+Q9BRA2,TXNDC17,Human
+Q9BRD0,BUD13,Human
+Q9BRF8,CPPED1,Human
+Q9BRJ6,C7orf50,Human
+Q9BRJ7,NUDT16L1,Human
+Q9BRK5,SDF4,Human
+Q9BRP1,PDCD2L,Human
+Q9BRP4,PAAF1,Human
+Q9BRQ8,AIFM2,Human
+Q9BRR6,ADPGK,Human
+Q9BRT6,LLPH,Human
+Q9BRT8,CBWD1,Human
+Q9BRT9,GINS4,Human
+Q9BRX2,PELO,Human
+Q9BRX5,GINS3,Human
+Q9BRX8,FAM213A,Human
+Q9BRZ2,TRIM56,Human
+Q9BS26,ERP44,Human
+Q9BSC4,NOL10,Human
+Q9BSD7,NTPCR,Human
+Q9BSE5,AGMAT,Human
+Q9BSH4,TACO1,Human
+Q9BSJ2,TUBGCP2,Human
+Q9BSJ5,C17orf80,Human
+Q9BSJ8,ESYT1,Human
+Q9BSL1,UBAC1,Human
+Q9BSM1,PCGF1,Human
+Q9BSQ5,CCM2,Human
+Q9BSV6,TSEN34,Human
+Q9BT22,ALG1,Human
+Q9BT40,INPP5K,Human
+Q9BT73,PSMG3,Human
+Q9BT78,COPS4,Human
+Q9BTA9,WAC,Human
+Q9BTC0,DIDO1,Human
+Q9BTC8,MTA3,Human
+Q9BTD8,RBM42,Human
+Q9BTE3,MCMBP,Human
+Q9BTE3-2,,Human
+Q9BTE6,AARSD1,Human
+Q9BTE7,DCUN1D5,Human
+Q9BTL3,FAM103A1,Human
+Q9BTM9,URM1,Human
+Q9BTT0,ANP32E,Human
+Q9BTT4,MED10,Human
+Q9BTT6,LRRC1,Human
+Q9BTU6,PI4K2A,Human
+Q9BTV4,TMEM43,Human
+Q9BTW9,TBCD,Human
+Q9BTX1,TMEM48,Human
+Q9BTY7,FAM203A,Human
+Q9BTZ2,DHRS4,Human
+Q9BU23,LMF2,Human
+Q9BU61,NDUFAF3,Human
+Q9BU76,MMTAG2,Human
+Q9BUB1,PRKAR2A,Human
+Q9BUB7,TMEM70,Human
+Q9BUE0,MED18,Human
+Q9BUF5,TUBB6,Human
+Q9BUH6,C9orf142,Human
+Q9BUI4,POLR3C,Human
+Q9BUJ2,HNRNPUL1,Human
+Q9BUK6,MSTO1,Human
+Q9BUL5,PHF23,Human
+Q9BUL8,PDCD10,Human
+Q9BUL9,RPP25,Human
+Q9BUM1,G6PC3,Human
+Q9BUN8,DERL1,Human
+Q9BUP3,HTATIP2,Human
+Q9BUQ5,PTDSS1,Human
+Q9BUQ8,DDX23,Human
+Q9BUR4,WRAP53,Human
+Q9BUT1,BDH2,Human
+Q9BUZ4,TRAF4,Human
+Q9BV19,C1orf50,Human
+Q9BV20,MRI1,Human
+Q9BV38,WDR18,Human
+Q9BV40,VAMP8,Human
+Q9BV44,THUMPD3,Human
+Q9BV57,ADI1,Human
+Q9BV73,CEP250,Human
+Q9BV86,NTMT1,Human
+Q9BVA1,TUBB2B,Human
+Q9BVC3,DSCC1,Human
+Q9BVC4,MLST8,Human
+Q9BVC5,C2orf49,Human
+Q9BVC6,TMEM109,Human
+Q9BVI0,PHF20,Human
+Q9BVI4,NOC4L,Human
+Q9BVK6,TMED9,Human
+Q9BVL4,SELO,Human
+Q9BVP2,GNL3,Human
+Q9BVQ7,SPATA5L1,Human
+Q9BVS4,RIOK2,Human
+Q9BVS5,TRMT61B,Human
+Q9BVW5,TIPIN,Human
+Q9BW19,KIFC1,Human
+Q9BW27,NUP85,Human
+Q9BW60,ELOVL1,Human
+Q9BW66,CINP,Human
+Q9BW71,HIRIP3,Human
+Q9BW83,IFT27,Human
+Q9BW91,NUDT9,Human
+Q9BW92,TARS2,Human
+Q9BWD1,ACAT2,Human
+Q9BWE0,REPIN1,Human
+Q9BWF3,RBM4,Human
+Q9BWG6,SCNM1,Human
+Q9BWH6,RPAP1,Human
+Q9BWJ5,SF3B5,Human
+Q9BWN1,PRR14,Human
+Q9BWS9,CHID1,Human
+Q9BWT6,MND1,Human
+Q9BWU0,SLC4A1AP,Human
+Q9BWW4,SSBP3,Human
+Q9BX10,GTPBP2,Human
+Q9BX68,HINT2,Human
+Q9BXB4,OSBPL11,Human
+Q9BXB5,OSBPL10,Human
+Q9BXF6,RAB11FIP5,Human
+Q9BXJ9,NAA15,Human
+Q9BXK1,KLF16,Human
+Q9BXL6,CARD14,Human
+Q9BXP5,SRRT,Human
+Q9BXR0,QTRT1,Human
+Q9BXS5,AP1M1,Human
+Q9BXS6,NUSAP1,Human
+Q9BXT5,TEX15,Human
+Q9BXW6,OSBPL1A,Human
+Q9BXW7,CECR5,Human
+Q9BXW9,FANCD2,Human
+Q9BXY0,MAK16,Human
+Q9BY44,EIF2A,Human
+Q9BY77,POLDIP3,Human
+Q9BY89,KIAA1671,Human
+Q9BYB4,GNB1L,Human
+Q9BYD1,MRPL13,Human
+Q9BYD2,MRPL9,Human
+Q9BYD3,MRPL4,Human
+Q9BYD6,MRPL1,Human
+Q9BYG3,MKI67IP,Human
+Q9BYJ9,YTHDF1,Human
+Q9BYK8,PRIC285,Human
+Q9BYN0,SRXN1,Human
+Q9BYT8,NLN,Human
+Q9BYX2,TBC1D2,Human
+Q9BZ23,PANK2,Human
+Q9BZ29,DOCK9,Human
+Q9BZ95,WHSC1L1,Human
+Q9BZE1,MRPL37,Human
+Q9BZE2,PUS3,Human
+Q9BZE4,GTPBP4,Human
+Q9BZF1,OSBPL8,Human
+Q9BZF9,UACA,Human
+Q9BZG8,DPH1,Human
+Q9BZH6,WDR11,Human
+Q9BZK7,TBL1XR1,Human
+Q9BZQ6,EDEM3,Human
+Q9BZU3,CKS1B,Human
+Q9BZX2,UCK2,Human
+Q9BZZ5,API5,Human
+Q9C005,DPY30,Human
+Q9C086,INO80B,Human
+Q9C0B1,FTO,Human
+Q9C0B7,TMCO7,Human
+Q9C0C2,TNKS1BP1,Human
+Q9C0C4,SEMA4C,Human
+Q9C0C7,AMBRA1,Human
+Q9C0C9,UBE2O,Human
+Q9C0D3,ZYG11B,Human
+Q9C0D5,TANC1,Human
+Q9C0D9,EPT1,Human
+Q9C0J8,WDR33,Human
+Q9C0K1,SLC39A8,Human
+Q9GZL7,WDR12,Human
+Q9GZM3,POLR2J3,Human
+Q9GZN1,ACTR6,Human
+Q9GZN2,TGIF2,Human
+Q9GZN8,C20orf27,Human
+Q9GZP4,PITHD1,Human
+Q9GZQ3,COMMD5,Human
+Q9GZQ8,MAP1LC3B,Human
+Q9GZR1,SENP6,Human
+Q9GZR2,REXO4,Human
+Q9GZR7,DDX24,Human
+Q9GZS1,POLR1E,Human
+Q9GZS3,WDR61,Human
+Q9GZT3,SLIRP,Human
+Q9GZT8,NIF3L1,Human
+Q9GZT9,EGLN1,Human
+Q9GZY8,MFF,Human
+Q9GZZ1,NAA50,Human
+Q9H000,MKRN2,Human
+Q9H061,TMEM126A,Human
+Q9H074,PAIP1,Human
+Q9H078,CLPB,Human
+Q9H081,MIS12,Human
+Q9H089,LSG1,Human
+Q9H093,NUAK2,Human
+Q9H0A0,NAT10,Human
+Q9H0C8,ILKAP,Human
+Q9H0D6,XRN2,Human
+Q9H0E2,TOLLIP,Human
+Q9H0E3,SAP130,Human
+Q9H0E9,BRD8,Human
+Q9H0G5,NSRP1,Human
+Q9H0H0,INTS2,Human
+Q9H0H5,RACGAP1,Human
+Q9H0J9,PARP12,Human
+Q9H0K6,PUS7L,Human
+Q9H0L4,CSTF2T,Human
+Q9H0N5,PCBD2,Human
+Q9H0P0,NT5C3,Human
+Q9H0R4,HDHD2,Human
+Q9H0R6,QRSL1,Human
+Q9H0S4,DDX47,Human
+Q9H0U3,MAGT1,Human
+Q9H0U4,RAB1B,Human
+Q9H0U6,MRPL18,Human
+Q9H0W8,SMG9,Human
+Q9H0W9,C11orf54,Human
+Q9H0X4,ITFG3,Human
+Q9H147,DNTTIP1,Human
+Q9H173,SIL1,Human
+Q9H1A3-2,,Human
+Q9H1A4,ANAPC1,Human
+Q9H1C4,UNC93B1,Human
+Q9H1D9,POLR3F,Human
+Q9H1E5,TMX4,Human
+Q9H1H9,KIF13A,Human
+Q9H1I8,ASCC2,Human
+Q9H1K1,ISCU,Human
+Q9H1Y0,ATG5,Human
+Q9H1Z4,WDR13,Human
+Q9H201,EPN3,Human
+Q9H204,MED28,Human
+Q9H267,VPS33B,Human
+Q9H269,VPS16,Human
+Q9H270,VPS11,Human
+Q9H2C0,GAN,Human
+Q9H2G2,SLK,Human
+Q9H2H8,PPIL3,Human
+Q9H2H9,SLC38A1,Human
+Q9H2J4,PDCL3,Human
+Q9H2K8,TAOK3,Human
+Q9H2M9,RAB3GAP2,Human
+Q9H2P0,ADNP,Human
+Q9H2P9,DPH5,Human
+Q9H2U1,DHX36,Human
+Q9H2U2,PPA2,Human
+Q9H2W6,MRPL46,Human
+Q9H2Y7,ZFP106,Human
+Q9H307,PNN,Human
+Q9H330,TMEM245,Human
+Q9H3G5,CPVL,Human
+Q9H3H3,C11orf68,Human
+Q9H3K6,BOLA2,Human
+Q9H3N1,TMX1,Human
+Q9H3P2,WHSC2,Human
+Q9H3P7,ACBD3,Human
+Q9H3U1,UNC45A,Human
+Q9H444,CHMP4B,Human
+Q9H446,RWDD1,Human
+Q9H488,POFUT1,Human
+Q9H490,PIGU,Human
+Q9H496,IFRG15,Human
+Q9H4A3,WNK1,Human
+Q9H4A4,RNPEP,Human
+Q9H4A6,GOLPH3,Human
+Q9H4H8,FAM83D,Human
+Q9H4I2,ZHX3,Human
+Q9H4K7,GTPBP5,Human
+Q9H4L4,SENP3,Human
+Q9H4L5,OSBPL3,Human
+Q9H4L7,SMARCAD1,Human
+Q9H4M9,EHD1,Human
+Q9H501,ESF1,Human
+Q9H568,ACTL8,Human
+Q9H582,ZNF644,Human
+Q9H583,HEATR1,Human
+Q9H5N1,RABEP2,Human
+Q9H5Q4,TFB2M,Human
+Q9H5X1,FAM96A,Human
+Q9H6A9,PCNXL3,Human
+Q9H6E5,TUT1,Human
+Q9H6F5,CCDC86,Human
+Q9H6H4,REEP4,Human
+Q9H6R0,DHX33,Human
+Q9H6R4,NOL6,Human
+Q9H6R7,C2orf44,Human
+Q9H6S0,YTHDC2,Human
+Q9H6S3,EPS8L2,Human
+Q9H6T3,RPAP3,Human
+Q9H6V9,C2orf43,Human
+Q9H6Y2,WDR55,Human
+Q9H6Z4,RANBP3,Human
+Q9H773,DCTPP1,Human
+Q9H788,SH2D4A,Human
+Q9H792,PEAK1,Human
+Q9H7B2,RPF2,Human
+Q9H7D0,DOCK5,Human
+Q9H7D7,WDR26,Human
+Q9H7E9,C8orf33,Human
+Q9H7N4,SCAF1,Human
+Q9H7Z3,C14orf102,Human
+Q9H7Z6,KAT8,Human
+Q9H7Z7,PTGES2,Human
+Q9H814,PHAX,Human
+Q9H832,UBE2Z,Human
+Q9H840,GEMIN7,Human
+Q9H845,ACAD9,Human
+Q9H857,NT5DC2,Human
+Q9H871,RMND5A,Human
+Q9H8H0,NOL11,Human
+Q9H8H2,DDX31,Human
+Q9H8H3,METTL7A,Human
+Q9H8R6,THG1L,Human
+Q9H8S9,MOB1A,Human
+Q9H8V3,ECT2,Human
+Q9H8Y5,ANKZF1,Human
+Q9H8Y8,GORASP2,Human
+Q9H900,ZWILCH,Human
+Q9H944,MED20,Human
+Q9H967,WDR76,Human
+Q9H974,QTRTD1,Human
+Q9H977,WDR54,Human
+Q9H981,ACTR8,Human
+Q9H993,C6orf211,Human
+Q9H9A5,CNOT10,Human
+Q9H9A6,LRRC40,Human
+Q9H9C1,SPE39,Human
+Q9H9F9,ACTR5,Human
+Q9H9J2,MRPL44,Human
+Q9H9J4,USP42,Human
+Q9H9L3,ISG20L2,Human
+Q9H9L4,KANSL2,Human
+Q9H9Q2,COPS7B,Human
+Q9H9Q4,NHEJ1,Human
+Q9H9T3,ELP3,Human
+Q9H9Y6,POLR1B,Human
+Q9HA77,CARS2,Human
+Q9HAJ7,SAP30L,Human
+Q9HAN9,NMNAT1,Human
+Q9HAP2,MLXIP,Human
+Q9HAS0,C17orf75,Human
+Q9HAU0,PLEKHA5,Human
+Q9HAU5,UPF2,Human
+Q9HAV0,GNB4,Human
+Q9HAV4,XPO5,Human
+Q9HAV7,GRPEL1,Human
+Q9HAW4,CLSPN,Human
+Q9HB07,C12orf10,Human
+Q9HB71,CACYBP,Human
+Q9HBE1,PATZ1,Human
+Q9HBH0,RHOF,Human
+Q9HBH5,RDH14,Human
+Q9HBI1,PARVB,Human
+Q9HBL8,NMRAL1,Human
+Q9HBM1,SPC25,Human
+Q9HC35,EML4,Human
+Q9HC36,RNMTL1,Human
+Q9HC38,GLOD4,Human
+Q9HCC0,MCCC2,Human
+Q9HCD5,NCOA5,Human
+Q9HCE1,MOV10,Human
+Q9HCE3,ZNF532,Human
+Q9HCG8,CWC22,Human
+Q9HCI6,KIAA1586,Human
+Q9HCI7,MSL2,Human
+Q9HCJ3,RAVER2,Human
+Q9HCK8,CHD8,Human
+Q9HCM7,FBRSL1,Human
+Q9HCN4,GPN1,Human
+Q9HCN8,SDF2L1,Human
+Q9HCS7,XAB2,Human
+Q9HCU5,PREB,Human
+Q9HCU9,BRMS1,Human
+Q9HD15,SRA1,Human
+Q9HD26,GOPC,Human
+Q9HD33-3,,Human
+Q9HD67,MYO10,Human
+Q9HDC9,APMAP,Human
+Q9NNW5,WDR6,Human
+Q9NNW7,TXNRD2,Human
+Q9NP50,FAM60A,Human
+Q9NP58,ABCB6,Human
+Q9NP66,HMG20A,Human
+Q9NP72,RAB18,Human
+Q9NP73,ALG13,Human
+Q9NP77,SSU72,Human
+Q9NP79,VTA1,Human
+Q9NP81,SARS2,Human
+Q9NP92,MRPS30,Human
+Q9NP97,DYNLRB1,Human
+Q9NPA8,ENY2,Human
+Q9NPD3,EXOSC4,Human
+Q9NPD8,UBE2T,Human
+Q9NPE2,NGRN,Human
+Q9NPE3,NOP10,Human
+Q9NPF0,CD320,Human
+Q9NPF4,OSGEP,Human
+Q9NPF5,DMAP1,Human
+Q9NPG3,UBN1,Human
+Q9NPI1,BRD7,Human
+Q9NPI6,DCP1A,Human
+Q9NPJ3,ACOT13,Human
+Q9NPJ6,MED4,Human
+Q9NPJ8,NXT2,Human
+Q9NPQ8,RIC8A,Human
+Q9NQ29,LUC7L,Human
+Q9NQ50,MRPL40,Human
+Q9NQ55,PPAN,Human
+Q9NQ88,TIGAR,Human
+Q9NQC3,RTN4,Human
+Q9NQG5,RPRD1B,Human
+Q9NQH7,XPNPEP3,Human
+Q9NQP4,PFDN4,Human
+Q9NQR4,NIT2,Human
+Q9NQT4,EXOSC5,Human
+Q9NQT5,EXOSC3,Human
+Q9NQV6,PRDM10,Human
+Q9NQW6,ANLN,Human
+Q9NR09,BIRC6,Human
+Q9NR12,PDLIM7,Human
+Q9NR28,DIABLO,Human
+Q9NR30,DDX21,Human
+Q9NR31,SAR1A,Human
+Q9NR45,NANS,Human
+Q9NR46,SH3GLB2,Human
+Q9NR50,EIF2B3,Human
+Q9NR56,MBNL1,Human
+Q9NR56-3,MBNL1,Human
+Q9NRC8,SIRT7,Human
+Q9NRF8,CTPS2,Human
+Q9NRF9,POLE3,Human
+Q9NRG0,CHRAC1,Human
+Q9NRG4,SMYD2,Human
+Q9NRG9,AAAS,Human
+Q9NRL2,BAZ1A,Human
+Q9NRN7,AASDHPPT,Human
+Q9NRP0,OSTC,Human
+Q9NRR5,UBQLN4,Human
+Q9NRV9,HEBP1,Human
+Q9NRW1,RAB6A,Human
+Q9NRW3,APOBEC3C,Human
+Q9NRW7,VPS45,Human
+Q9NRX1,PNO1,Human
+Q9NRX2,MRPL17,Human
+Q9NRX4,PHPT1,Human
+Q9NRY2,INIP,Human
+Q9NRY4,ARHGAP35,Human
+Q9NRY5,FAM114A2,Human
+Q9NRZ7,AGPAT3,Human
+Q9NRZ9,HELLS,Human
+Q9NS18,GLRX2,Human
+Q9NS69,TOMM22,Human
+Q9NS73,MBIP,Human
+Q9NS86,LANCL2,Human
+Q9NS87,KIF15,Human
+Q9NS91,RAD18,Human
+Q9NSD9,FARSB,Human
+Q9NSE4,IARS2,Human
+Q9NSI2,FAM207A,Human
+Q9NSU2,TREX1,Human
+Q9NSV4,DIAPH3,Human
+Q9NT62,ATG3,Human
+Q9NTI5,PDS5B,Human
+Q9NTJ3,SMC4,Human
+Q9NTJ5,SACM1L,Human
+Q9NTK5,OLA1,Human
+Q9NTM9,CUTC,Human
+Q9NTX5,ECHDC1,Human
+Q9NTZ6,RBM12,Human
+Q9NU22,MDN1,Human
+Q9NUA8,ZBTB40,Human
+Q9NUJ1,ABHD10,Human
+Q9NUJ3,TCP11L1,Human
+Q9NUL7,DDX28,Human
+Q9NUP9,LIN7C,Human
+Q9NUQ3,TXLNG,Human
+Q9NUQ6,SPATS2L,Human
+Q9NUQ7,UFSP2,Human
+Q9NUQ8,ABCF3,Human
+Q9NUQ9,FAM49B,Human
+Q9NUU7,DDX19A,Human
+Q9NUW8,TDP1,Human
+Q9NUX5,POT1,Human
+Q9NV06,DCAF13,Human
+Q9NV31,IMP3,Human
+Q9NV35,NUDT15,Human
+Q9NV56,MRGBP,Human
+Q9NV66,TYW1,Human
+Q9NV70,EXOC1,Human
+Q9NV88,INTS9,Human
+Q9NV96,TMEM30A,Human
+Q9NVA1,UQCC,Human
+Q9NVC6,MED17,Human
+Q9NVE7,PANK4,Human
+Q9NVG8,TBC1D13,Human
+Q9NVH2,INTS7,Human
+Q9NVI1,FANCI,Human
+Q9NVI7,ATAD3A,Human
+Q9NVJ2,ARL8B,Human
+Q9NVM4,PRMT7,Human
+Q9NVM6,DNAJC17,Human
+Q9NVM9,Asun,Human
+Q9NVN8,GNL3L,Human
+Q9NVP1,DDX18,Human
+Q9NVP2,ASF1B,Human
+Q9NVR2,INTS10,Human
+Q9NVS9,PNPO,Human
+Q9NVT9,ARMC1,Human
+Q9NVU0,POLR3E,Human
+Q9NVU7,SDAD1,Human
+Q9NVV4,MTPAP,Human
+Q9NVV9,THAP1,Human
+Q9NVX2,NLE1,Human
+Q9NW08,POLR3B,Human
+Q9NW13,RBM28,Human
+Q9NW64,RBM22,Human
+Q9NW68,BSDC1,Human
+Q9NW82,WDR70,Human
+Q9NWA0,MED9,Human
+Q9NWB6,ARGLU1,Human
+Q9NWH9,SLTM,Human
+Q9NWK9,ZNHIT6,Human
+Q9NWM8,FKBP14,Human
+Q9NWT1,PAK1IP1,Human
+Q9NWU1,OXSM,Human
+Q9NWU2,C20orf11,Human
+Q9NWV8,BABAM1,Human
+Q9NWZ3,IRAK4,Human
+Q9NWZ8,GEMIN8,Human
+Q9NX00,TMEM160,Human
+Q9NX05,FAM120C,Human
+Q9NX08,COMMD8,Human
+Q9NX18,SDHAF2,Human
+Q9NX20,MRPL16,Human
+Q9NX24,NHP2,Human
+Q9NX40,OCIAD1,Human
+Q9NX58,LYAR,Human
+Q9NX63,CHCHD3,Human
+Q9NX70,MED29,Human
+Q9NX74,DUS2L,Human
+Q9NX76,CMTM6,Human
+Q9NX84,EPB41L4B,Human
+Q9NXA8,SIRT5,Human
+Q9NXE4,SMPD4,Human
+Q9NXF1,TEX10,Human
+Q9NXF7,DCAF16,Human
+Q9NXG2,THUMPD1,Human
+Q9NXG6,P4HTM,Human
+Q9NXH8,TOR4A,Human
+Q9NXH9,TRMT1,Human
+Q9NXK8,FBXL12,Human
+Q9NXN4,GDAP2,Human
+Q9NXR1,NDE1,Human
+Q9NXR7,BRE,Human
+Q9NXS2,QPCTL,Human
+Q9NXV6,CDKN2AIP,Human
+Q9NXX6,NSMCE4A,Human
+Q9NY12,GAR1,Human
+Q9NY27,PPP4R2,Human
+Q9NY33,DPP3,Human
+Q9NY61,AATF,Human
+Q9NY93,DDX56,Human
+Q9NYB0,TERF2IP,Human
+Q9NYC9,DNAH9,Human
+Q9NYF8,BCLAF1,Human
+Q9NYG2,ZDHHC3,Human
+Q9NYH9,UTP6,Human
+Q9NYK5,MRPL39,Human
+Q9NYL2,ZAK,Human
+Q9NYL4,FKBP11,Human
+Q9NYL9,TMOD3,Human
+Q9NYP3,,Human
+Q9NYP7,ELOVL5,Human
+Q9NYU2,UGGT1,Human
+Q9NYV4,CDK12,Human
+Q9NYV6,RRN3,Human
+Q9NYY8,FASTKD2,Human
+Q9NYZ3,GTSE1,Human
+Q9NZ01,TECR,Human
+Q9NZ08,ERAP1,Human
+Q9NZ32,ACTR10,Human
+Q9NZ43,USE1,Human
+Q9NZ45,CISD1,Human
+Q9NZ63,C9orf78,Human
+Q9NZB2,FAM120A,Human
+Q9NZC9,SMARCAL1,Human
+Q9NZD2,GLTP,Human
+Q9NZD8,SPG21,Human
+Q9NZI7,UBP1,Human
+Q9NZI8,IGF2BP1,Human
+Q9NZJ0,DTL,Human
+Q9NZJ6,COQ3,Human
+Q9NZL4,HSPBP1,Human
+Q9NZL9,MAT2B,Human
+Q9NZM1,MYOF,Human
+Q9NZM3,ITSN2,Human
+Q9NZN4,EHD2,Human
+Q9NZQ3,NCKIPSD,Human
+Q9NZT1,CALML5,Human
+Q9P000,COMMD9,Human
+Q9P003,CNIH4,Human
+Q9P013,CWC15,Human
+Q9P015,MRPL15,Human
+Q9P016,THYN1,Human
+Q9P032,NDUFAF4,Human
+Q9P035,PTPLAD1,Human
+Q9P086,MED11,Human
+Q9P0J1,PDP1,Human
+Q9P0J7,KCMF1,Human
+Q9P0K7,RAI14,Human
+Q9P0L0,VAPA,Human
+Q9P0L2,MARK1,Human
+Q9P0M9,MRPL27,Human
+Q9P0V9,SEPT10,Human
+Q9P0W2,HMG20B,Human
+Q9P1F3,ABRACL,Human
+Q9P206,KIAA1522,Human
+Q9P209,CEP72,Human
+Q9P215,POGK,Human
+Q9P225,DNAH2,Human
+Q9P253,VPS18,Human
+Q9P258,RCC2,Human
+Q9P265,DIP2B,Human
+Q9P270,SLAIN2,Human
+Q9P275,USP36,Human
+Q9P287,BCCIP,Human
+Q9P2B2,PTGFRN,Human
+Q9P2D0,IBTK,Human
+Q9P2D1,CHD7,Human
+Q9P2D3,HEATR5B,Human
+Q9P2E9,RRBP1,Human
+Q9P2I0,CPSF2,Human
+Q9P2J5,LARS,Human
+Q9P2K3,RCOR3,Human
+Q9P2N5,RBM27,Human
+Q9P2N6,KANSL3,Human
+Q9P2N7,KLHL13,Human
+Q9P2R3,ANKFY1,Human
+Q9P2R7,SUCLA2,Human
+Q9P2X0,DPM3,Human
+Q9UBB4,ATXN10,Human
+Q9UBB5,MBD2,Human
+Q9UBB6,NCDN,Human
+Q9UBB9,TFIP11,Human
+Q9UBC2,EPS15L1,Human
+Q9UBD5,ORC3,Human
+Q9UBD8,CLN3,Human
+Q9UBE0,SAE1,Human
+Q9UBF2,COPG2,Human
+Q9UBF8,PI4KB,Human
+Q9UBI1,COMMD3,Human
+Q9UBI6,GNG12,Human
+Q9UBK8,MTRR,Human
+Q9UBK9,UXT,Human
+Q9UBL3,ASH2L,Human
+Q9UBM7,DHCR7,Human
+Q9UBP0,SPAST,Human
+Q9UBP6,METTL1,Human
+Q9UBQ0,VPS29,Human
+Q9UBQ5,EIF3K,Human
+Q9UBQ7,GRHPR,Human
+Q9UBR2,CTSZ,Human
+Q9UBS0,RPS6KB2,Human
+Q9UBS4,DNAJB11,Human
+Q9UBT2,UBA2,Human
+Q9UBT7,CTNNAL1,Human
+Q9UBU8,MORF4L1,Human
+Q9UBU9,NXF1,Human
+Q9UBV2,SEL1L,Human
+Q9UBV8,PEF1,Human
+Q9UBW8,COPS7A,Human
+Q9UDT1,WUGSC:H_RG122E10.2a,Human
+Q9UDY2,TJP2,Human
+Q9UDY4,DNAJB4,Human
+Q9UEE9,CFDP1,Human
+Q9UEL6,MPZL1,Human
+Q9UER7,DAXX,Human
+Q9UEY8,ADD3,Human
+Q9UFC0,LRWD1,Human
+Q9UFN0,NIPSNAP3A,Human
+Q9UFW8,CGGBP1,Human
+Q9UG56,PISD,Human
+Q9UG63,ABCF2,Human
+Q9UGI8,TES,Human
+Q9UGJ1,TUBGCP4,Human
+Q9UGP8,SEC63,Human
+Q9UGR2,ZC3H7B,Human
+Q9UGU5,HMG2L1,Human
+Q9UGV2,NDRG3,Human
+Q9UH65,SWAP70,Human
+Q9UH92,MLX,Human
+Q9UH99,SUN2,Human
+Q9UHB6,LIMA1,Human
+Q9UHB7,AFF4,Human
+Q9UHB9,SRP68,Human
+Q9UHD1,CHORDC1,Human
+Q9UHD8,SEPT9,Human
+Q9UHD9,UBQLN2,Human
+Q9UHG3,PCYOX1,Human
+Q9UHI6,DDX20,Human
+Q9UHI8,ADAMTS1,Human
+Q9UHJ6,SHPK,Human
+Q9UHK6,AMACR,Human
+Q9UHL9,GTF2IRD1,Human
+Q9UHN1,POLG2,Human
+Q9UHQ4,BCAP29,Human
+Q9UHQ9,CYB5R1,Human
+Q9UHR4,BAIAP2L1,Human
+Q9UHR5,SAP30BP,Human
+Q9UHV7,MED13,Human
+Q9UHV9,PFDN2,Human
+Q9UHX1-5,,Human
+Q9UHX1-6,,Human
+Q9UHY1,NRBP1,Human
+Q9UHY7,ENOPH1,Human
+Q9UHY8,FEZ2,Human
+Q9UI10,EIF2B4,Human
+Q9UI12,ATP6V1H,Human
+Q9UI14,RABAC1,Human
+Q9UI26,IPO11,Human
+Q9UI30,TRMT112,Human
+Q9UI43,FTSJ2,Human
+Q9UIA9,XPO7,Human
+Q9UID3,FFR,Human
+Q9UID6,ZNF639,Human
+Q9UIG0,BAZ1B,Human
+Q9UIJ7,AK3,Human
+Q9UIQ6,LNPEP,Human
+Q9UIU6,SIX4,Human
+Q9UIV1,CNOT7,Human
+Q9UJ68,MSRA,Human
+Q9UJ70,NAGK,Human
+Q9UJ83,HACL1,Human
+Q9UJA5,TRMT6,Human
+Q9UJF2,RASAL2,Human
+Q9UJK0,TSR3,Human
+Q9UJS0,SLC25A13,Human
+Q9UJU6,DBNL,Human
+Q9UJV9,DDX41,Human
+Q9UJW0,DCTN4,Human
+Q9UJX2,CDC23,Human
+Q9UJX3,ANAPC7,Human
+Q9UJX4,ANAPC5,Human
+Q9UJX5,ANAPC4,Human
+Q9UJX6,ANAPC2,Human
+Q9UJY1,HSPB8,Human
+Q9UJY5,GGA1,Human
+Q9UJZ1,STOML2,Human
+Q9UK22,FBXO2,Human
+Q9UK45,LSM7,Human
+Q9UK58,CCNL1,Human
+Q9UK59,DBR1,Human
+Q9UK76,HN1,Human
+Q9UK97,FBXO9,Human
+Q9UK99,FBXO3,Human
+Q9UKD2,MRTO4,Human
+Q9UKF6,CPSF3,Human
+Q9UKG1,APPL1,Human
+Q9UKK3,PARP4,Human
+Q9UKK9,NUDT5,Human
+Q9UKL0,RCOR1,Human
+Q9UKL3,CASP8AP2,Human
+Q9UKM7,MAN1B1,Human
+Q9UKN8,GTF3C4,Human
+Q9UKS6,PACSIN3,Human
+Q9UKV3,ACIN1,Human
+Q9UKV8,EIF2C2,Human
+Q9UKX7,NUP50,Human
+Q9UKY1,ZHX1,Human
+Q9UKY7,CDV3,Human
+Q9UL03,INTS6,Human
+Q9UL15,BAG5,Human
+Q9UL25,RAB21,Human
+Q9UL40,ZNF346,Human
+Q9UL46,PSME2,Human
+Q9ULA0,DNPEP,Human
+Q9ULC4,MCTS1,Human
+Q9ULF5,SLC39A10,Human
+Q9ULG1,INO80,Human
+Q9ULH0,KIDINS220,Human
+Q9ULH7,MKL2,Human
+Q9ULK4,MED23,Human
+Q9ULL5,PRR12,Human
+Q9ULM3,YEATS2,Human
+Q9ULR0,ISY1,Human
+Q9ULT8,HECTD1,Human
+Q9ULU4,ZMYND8,Human
+Q9ULV4,CORO1C,Human
+Q9ULW0,TPX2,Human
+Q9ULX3,NOB1,Human
+Q9ULX6,AKAP8L,Human
+Q9ULX9,MAFF,Human
+Q9UM00,TMCO1,Human
+Q9UM13,ANAPC10,Human
+Q9UM54,MYO6,Human
+Q9UMN6,WBP7,Human
+Q9UMS0,NFU1,Human
+Q9UMS4,PRPF19,Human
+Q9UMX0,UBQLN1,Human
+Q9UMX5,NENF,Human
+Q9UMY1,NOL7,Human
+Q9UMY4,SNX12,Human
+Q9UN37,VPS4A,Human
+Q9UN86,G3BP2,Human
+Q9UNE7,STUB1,Human
+Q9UNF0,PACSIN2,Human
+Q9UNF1,MAGED2,Human
+Q9UNH7,SNX6,Human
+Q9UNI6,DUSP12,Human
+Q9UNL2,SSR3,Human
+Q9UNM6,PSMD13,Human
+Q9UNN5,FAF1,Human
+Q9UNN8,PROCR,Human
+Q9UNP9,PPIE,Human
+Q9UNQ0,ABCG2,Human
+Q9UNQ2,DIMT1,Human
+Q9UNS1,TIMELESS,Human
+Q9UNS2,COPS3,Human
+Q9UNX4,WDR3,Human
+Q9UNY4,TTF2,Human
+Q9UNZ2,NSFL1C,Human
+Q9UNZ5,C19orf53,Human
+Q9UP83,COG5,Human
+Q9UPN3,MACF1,Human
+Q9UPN4,AZI1,Human
+Q9UPN6,SCAF8,Human
+Q9UPN7,PPP6R1,Human
+Q9UPN9,TRIM33,Human
+Q9UPP1,PHF8,Human
+Q9UPQ0,LIMCH1,Human
+Q9UPT5,EXOC7,Human
+Q9UPT8,ZC3H4,Human
+Q9UPU5,USP24,Human
+Q9UPW0,FOXJ3,Human
+Q9UPW5,AGTPBP1,Human
+Q9UPY3,DICER1,Human
+Q9UQ13,SHOC2,Human
+Q9UQ35,SRRM2,Human
+Q9UQ80,PA2G4,Human
+Q9UQB8,BAIAP2,Human
+Q9UQE7,SMC3,Human
+Q9UQR0,SCML2,Human
+Q9UQR1,ZNF148,Human
+Q9Y221,NIP7,Human
+Q9Y224,C14orf166,Human
+Q9Y230,RUVBL2,Human
+Q9Y232,CDYL,Human
+Q9Y237,PIN4,Human
+Q9Y244,POMP,Human
+Q9Y248,GINS2,Human
+Q9Y251,HPSE,Human
+Q9Y255,PRELID1,Human
+Q9Y262,EIF3L,Human
+Q9Y263,PLAA,Human
+Q9Y265,RUVBL1,Human
+Q9Y266,NUDC,Human
+Q9Y276,BCS1L,Human
+Q9Y277,VDAC3,Human
+Q9Y281,CFL2,Human
+Q9Y282,ERGIC3,Human
+Q9Y285,FARSA,Human
+Q9Y289,SLC5A6,Human
+Q9Y295,DRG1,Human
+Q9Y2A7,NCKAP1,Human
+Q9Y2B0,CNPY2,Human
+Q9Y2D9,ZNF652,Human
+Q9Y2E4,DIP2C,Human
+Q9Y2G8,DNAJC16,Human
+Q9Y2G9,SBNO1,Human
+Q9Y2H6,FNDC3A,Human
+Q9Y2K7,KDM2A,Human
+Q9Y2L1,DIS3,Human
+Q9Y2L5,TRAPPC8,Human
+Q9Y2L9,LRCH1,Human
+Q9Y2Q3,GSTK1,Human
+Q9Y2Q9,MRPS28,Human
+Q9Y2R0,CCDC56,Human
+Q9Y2R4,DDX52,Human
+Q9Y2R9,MRPS7,Human
+Q9Y2S0,POLR1D,Human
+Q9Y2S7,POLDIP2,Human
+Q9Y2T2,AP3M1,Human
+Q9Y2T3,GDA,Human
+Q9Y2U8,LEMD3,Human
+Q9Y2U9,KLHDC2,Human
+Q9Y2V0,C15orf41,Human
+Q9Y2V2,CARHSP1,Human
+Q9Y2W1,THRAP3,Human
+Q9Y2W2,WBP11,Human
+Q9Y2X0,MED16,Human
+Q9Y2X3,NOP58,Human
+Q9Y2X7,GIT1,Human
+Q9Y2X9,ZNF281,Human
+Q9Y2Y0,ARL2BP,Human
+Q9Y2Z0,SUGT1,Human
+Q9Y2Z2,MTO1,Human
+Q9Y2Z4,YARS2,Human
+Q9Y2Z9,COQ6,Human
+Q9Y303,AMDHD2,Human
+Q9Y305,ACOT9,Human
+Q9Y312,C20orf4,Human
+Q9Y314,NOSIP,Human
+Q9Y315,DERA,Human
+Q9Y316,MEMO1,Human
+Q9Y320,TMX2,Human
+Q9Y333,LSM2,Human
+Q9Y371,SH3GLB1,Human
+Q9Y376,CAB39,Human
+Q9Y383,LUC7L2,Human
+Q9Y388,RBMX2,Human
+Q9Y394,DHRS7,Human
+Q9Y399,MRPS2,Human
+Q9Y3A4,RRP7A,Human
+Q9Y3A5,SBDS,Human
+Q9Y3A6,TMED5,Human
+Q9Y3B2,EXOSC1,Human
+Q9Y3B4,SF3B14,Human
+Q9Y3B7,MRPL11,Human
+Q9Y3B8,REXO2,Human
+Q9Y3B9,RRP15,Human
+Q9Y3C4,TPRKB,Human
+Q9Y3C6,PPIL1,Human
+Q9Y3C7,MED31,Human
+Q9Y3C8,UFC1,Human
+Q9Y3D0,FAM96B,Human
+Q9Y3D3,MRPS16,Human
+Q9Y3D5,MRPS18C,Human
+Q9Y3D6,FIS1,Human
+Q9Y3D8,TAF9,Human
+Q9Y3D9,MRPS23,Human
+Q9Y3E0,GOLT1B,Human
+Q9Y3E5,PTRH2,Human
+Q9Y3F4,STRAP,Human
+Q9Y3I0,C22orf28,Human
+Q9Y3L5,RAP2C,Human
+Q9Y3P9,RABGAP1,Human
+Q9Y3Q3,TMED3,Human
+Q9Y3Q8,TSC22D4,Human
+Q9Y3T6,R3HCC1,Human
+Q9Y3T9,NOC2L,Human
+Q9Y3U8,RPL36,Human
+Q9Y3Y2,CHTOP,Human
+Q9Y3Z3,SAMHD1,Human
+Q9Y446,PKP3,Human
+Q9Y450,HBS1L,Human
+Q9Y478,PRKAB1,Human
+Q9Y483,MTF2,Human
+Q9Y490,TLN1,Human
+Q9Y4A5,TRRAP,Human
+Q9Y4B5,SOGA2,Human
+Q9Y4B6,VPRBP,Human
+Q9Y4C2,FAM115A,Human
+Q9Y4C8,RBM19,Human
+Q9Y4D8,C12orf51,Human
+Q9Y4E5,ZNF451,Human
+Q9Y4E8,USP15,Human
+Q9Y4G6,TLN2,Human
+Q9Y4H2,IRS2,Human
+Q9Y4L1,HYOU1,Human
+Q9Y4P1,ATG4B,Human
+Q9Y4P3,TBL2,Human
+Q9Y4R8,TELO2,Human
+Q9Y4W2,LAS1L,Human
+Q9Y4W6,AFG3L2,Human
+Q9Y4X5,ARIH1,Human
+Q9Y4Y9,LSM5,Human
+Q9Y4Z0,LSM4,Human
+Q9Y508,RNF114,Human
+Q9Y512,SAMM50,Human
+Q9Y520,PRRC2C,Human
+Q9Y547,HSPB11,Human
+Q9Y570,PPME1,Human
+Q9Y597,KCTD3,Human
+Q9Y5A7,NUB1,Human
+Q9Y5A9,YTHDF2,Human
+Q9Y5B6,GCFC1,Human
+Q9Y5B8,NME7,Human
+Q9Y5B9,SUPT16H,Human
+Q9Y5I4,PCDHAC2,Human
+Q9Y5J1,UTP18,Human
+Q9Y5K5,UCHL5,Human
+Q9Y5K6,CD2AP,Human
+Q9Y5K8,ATP6V1D,Human
+Q9Y5L0,TNPO3,Human
+Q9Y5L4,TIMM13,Human
+Q9Y5M8,SRPRB,Human
+Q9Y5N6,ORC6,Human
+Q9Y5P4,COL4A3BP,Human
+Q9Y5P6,GMPPB,Human
+Q9Y5Q0,FADS1,Human
+Q9Y5Q8,GTF3C5,Human
+Q9Y5Q9,GTF3C3,Human
+Q9Y5S2,CDC42BPB,Human
+Q9Y5S9,RBM8A,Human
+Q9Y5T5,USP16,Human
+Q9Y5V0,ZNF706,Human
+Q9Y5W7,SNX14,Human
+Q9Y5X1,SNX9,Human
+Q9Y5X3,SNX5,Human
+Q9Y5Y2,NUBP2,Human
+Q9Y5Z7,HCFC2,Human
+Q9Y602,CSAD,Human
+Q9Y606,PUS1,Human
+Q9Y608,LRRFIP2,Human
+Q9Y613,FHOD1,Human
+Q9Y617,PSAT1,Human
+Q9Y618,NCOR2,Human
+Q9Y624,F11R,Human
+Q9Y672,ALG6,Human
+Q9Y676,MRPS18B,Human
+Q9Y678,COPG1,Human
+Q9Y679,AUP1,Human
+Q9Y696,CLIC4,Human
+Q9Y697,NFS1,Human
+Q9Y6A4,C16orf80,Human
+Q9Y6B6,SAR1B,Human
+Q9Y6C9,MTCH2,Human
+Q9Y6D5,ARFGEF2,Human
+Q9Y6D6,ARFGEF1,Human
+Q9Y6D9,MAD1L1,Human
+Q9Y6E0,STK24,Human
+Q9Y6E2,BZW2,Human
+Q9Y6G5,COMMD10,Human
+Q9Y6G9,DYNC1LI1,Human
+Q9Y6H1,CHCHD2,Human
+Q9Y6I3,EPN1,Human
+Q9Y6J0,CABIN1,Human
+Q9Y6J9,TAF6L,Human
+Q9Y6K5,OAS3,Human
+Q9Y6K9,IKBKG,Human
+Q9Y6M0,PRSS21,Human
+Q9Y6M5,SLC30A1,Human
+Q9Y6M7,SLC4A7,Human
+Q9Y6M9,NDUFB9,Human
+Q9Y6N1,COX11,Human
+Q9Y6N5,SQRDL,Human
+Q9Y6N7,ROBO1,Human
+Q9Y6V7,DDX49,Human
+Q9Y6W3,CAPN7,Human
+Q9Y6X3,MAU2,Human
+Q9Y6X9,MORC2,Human
+Q9Y6Y0,IVNS1ABP,Human
+Q9Y6Y8,SEC23IP,Human

@@ -48,11 +48,11 @@ const NULL_DESIGNS = 4
  * (surfaceNull.ts; fixed seeds, so a re-run gives the same p) — and q is BH over the run. The
  * fitted cells and the peak become the 4PL's.
  *
- * Benchmarked (bench/surface4pl.ts, surface4pl_adjF.ts) against the spline surface: ~28% fewer
+ * Benchmarked (local/bench/surface4pl.ts, surface4pl_adjF.ts) against the spline surface: ~28% fewer
  * responders found (a third of the non-monotonic ones), about equal on sigmoid surfaces, far more
- * compute — offered as a choice, not the default. Its FDR holds where the effects carry no pattern
- * shared by every gene (a normalisation artifact inflates it, as it would any per-gene test); with
- * a vehicle at t₀ only it is conservative.
+ * compute. It is the 4PL method's detector for a surface (Hybrid's is the spline). Its FDR holds
+ * where the effects carry no pattern shared by every gene (a normalisation artifact inflates it,
+ * as it would any per-gene test); with a vehicle at t₀ only it is conservative.
  */
 export function* scoreJoint4pl(
   rows: SplineRow[],

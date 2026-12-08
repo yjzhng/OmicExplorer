@@ -3,10 +3,14 @@ import type { CurveFitConfig } from '../../graph/types'
 import { CURVECURATOR_THRESHOLD } from '../../graph/config/compare'
 import { DEFAULT_THRESHOLD } from '../../engine'
 import { defineSpec } from '../contract'
+import { compareMethods } from '../compare/methods'
+import { compareRoles } from '../compare/roles'
 
 export const curveFitSpec = defineSpec<'curveFit'>({
   kind: 'curveFit',
   label: 'Curve fit',
+  methods: compareMethods,
+  roles: compareRoles,
   subtitle: 'dose / time curves',
   category: 'processing',
   input: { accepts: ['quantity'], max: 2 },

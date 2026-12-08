@@ -8,27 +8,32 @@
 import type { Edge } from '@xyflow/react'
 
 import { categoryOf, NODE_SPECS, outputKindOf, stepTitle, wiredKindOf } from '../registry'
-import { type GraphNode, isStep, type NodeKind, type PlotGroupConfig } from '../types'
+import {
+  type GraphNode,
+  isStep,
+  type NodeKind,
+  type PlotGroupConfig,
+  plotResultKey
+} from '../types'
 
-/** Separator between a group id and a subcard id in an expanded panel id. */
-export const CHILD_SEP = '::'
-
-/** A dashboard panel is either a whole node or one subcard of a group tile. */
+/** A dashboard panel is either a whole node or one plot of a plot tile. */
 export type PanelRef = { nodeId: string; childId?: string }
 
-/** Encode/decode the `${groupId}::${childId}` panel id used by the dashboard layout. */
+/** A plot's dashboard panel id: its address, `${tileId}/${plotId}` — the key its result is kept
+ *  under too (plotResultKey). Files from before 0.6.2 wrote it `${tileId}::${plotId}` (upgraded on
+ *  read, upgrades.ts). */
 export const childPanelId = (groupId: string, childId: string): string =>
-  `${groupId}${CHILD_SEP}${childId}`
+  plotResultKey(groupId, childId)
 export function parsePanelId(panelId: string): PanelRef {
-  const i = panelId.indexOf(CHILD_SEP)
+  const i = panelId.indexOf('/')
   return i < 0
     ? { nodeId: panelId }
-    : { nodeId: panelId.slice(0, i), childId: panelId.slice(i + 2) }
+    : { nodeId: panelId.slice(0, i), childId: panelId.slice(i + 1) }
 }
 
 /**
  * Expand analysis members into dashboard panel ids: a plot group is transparent here,
- * contributing one panel per subcard (`${groupId}::${childId}`); every other member maps
+ * contributing one panel per subcard (`${groupId}/${childId}`); every other member maps
  * to itself. Members whose node is gone are dropped. Processing steps (the group root:
  * standardize/compare/contrast) produce NO tile — their results are viewed via a separate
  * Data table (or plot) node, so the root would only be an empty tile.

@@ -1,4 +1,5 @@
 import { type ReactNode, useMemo } from 'react'
+import { condLabel, contextOf, contrastBarAxes, contrastBarAxis } from '../../engine'
 import { useGraph } from '../../graph/store'
 import { barColoring, conditionColorWrite, primaryColorLevels } from '../../graph/config/coloring'
 import type { BarConfig } from '../../graph/config/genePlots'
@@ -29,6 +30,8 @@ export function GeneBarPanel({ config, update, edgeNodeId }: PlotPanelProps<BarC
     const upId = s.edges.find((e) => e.target === edgeNodeId)?.source
     return upId ? s.results[upId] : undefined
   })
+  // off a Contrast the bars are its two sides, coloured as such: nothing to colour by
+  const fromContrast = upstream?.kind === 'contrast'
   const active = useMemo(
     () => (upstream?.kind === 'standardize' ? upstream.std.activeConditions : CONDS),
     [upstream]
@@ -37,6 +40,15 @@ export function GeneBarPanel({ config, update, edgeNodeId }: PlotPanelProps<BarC
   const levels = upstream?.kind === 'standardize' ? primaryColorLevels(upstream.std) : 0
   // the data's numeric conditions (its schema): what the fade can take
   const numeric = useMemo(() => numericOfResult(upstream), [upstream])
+  // off a Contrast: the conditions its contexts differ by — one along the axis, the rest switched
+  const axes = useMemo(
+    () => (upstream?.kind === 'contrast' ? contrastBarAxes(contextOf(upstream.ctr).rows) : []),
+    [upstream]
+  )
+  const axis =
+    upstream?.kind === 'contrast'
+      ? contrastBarAxis(contextOf(upstream.ctr).rows, numeric, config.axis)
+      : undefined
   // coloured by condition: the colour conditions and fade (picked, or the default); null by value
   const coloring = barColoring(config, active, levels, numeric)
   const byCondition = coloring != null
@@ -48,7 +60,21 @@ export function GeneBarPanel({ config, update, edgeNodeId }: PlotPanelProps<BarC
     <PlotSections
       general={
         <>
-          <SampleOrderField config={config} update={update} label="condition order" />
+          {!fromContrast && (
+            <SampleOrderField config={config} update={update} label="condition order" />
+          )}
+          {axis && axes.length > 1 && (
+            <Field
+              label="axis"
+              aside={<QuickToggle config={config} field="axis" update={update} />}
+            >
+              <Select
+                value={axis}
+                onChange={(v) => update({ axis: v as BarConfig['axis'] })}
+                options={axes.map((c) => ({ value: c, label: condLabel(c) }))}
+              />
+            </Field>
+          )}
           {/* what the error bars stand for — a statistic, not a look */}
           <Field label="error bars">
             <Select
@@ -174,24 +200,26 @@ export function GeneBarPanel({ config, update, edgeNodeId }: PlotPanelProps<BarC
       }
       colours={
         <CategoricalRows config={config} update={update}>
-          <Field label="colour by">
-            <Select
-              value={byCondition ? 'condition' : 'value'}
-              onChange={(v) =>
-                update(
-                  v === 'value'
-                    ? { colorBy: 'value' }
-                    : // (what was picked before, else the default: conditionColoring)
-                      { colorBy: 'condition' }
-                )
-              }
-              options={[
-                { value: 'value', label: 'value' },
-                { value: 'condition', label: 'condition' }
-              ]}
-            />
-          </Field>
-          {coloring && (
+          {!fromContrast && (
+            <Field label="colour by">
+              <Select
+                value={byCondition ? 'condition' : 'value'}
+                onChange={(v) =>
+                  update(
+                    v === 'value'
+                      ? { colorBy: 'value' }
+                      : // (what was picked before, else the default: conditionColoring)
+                        { colorBy: 'condition' }
+                  )
+                }
+                options={[
+                  { value: 'value', label: 'value' },
+                  { value: 'condition', label: 'condition' }
+                ]}
+              />
+            </Field>
+          )}
+          {coloring && !fromContrast && (
             <ColorFadeFields
               active={active}
               numeric={numeric}

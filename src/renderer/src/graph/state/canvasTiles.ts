@@ -2,6 +2,7 @@
  *  step or a plot group), deleting, renaming and changing a tile's op, and which tile / subcard is
  *  selected. */
 import { withoutTiles } from '../canvas/frames'
+import { plotId, tileId } from '../ids'
 import { isLonePlot, wrapPlot } from '../results/plotGroups'
 import { canConnect, categoryOf, wiredKindOf } from '../registry'
 import type { Getter, GraphState, StoreSet } from '../store'
@@ -35,12 +36,12 @@ export function canvasTilesSlice(
   return {
     addNode: (op, opts) => {
       get().commit()
-      const id = `${op}-${get().nextId}`
+      const id = tileId(get().nextId)
       const pos = opts?.position ?? { x: 120 + Math.min(get().nodes.length, 8) * 24, y: 340 }
       // A visualisation comes as a plot group of one (its subcard takes the next id).
       const plain = makeNode(id, op, pos)
       const lone = isLonePlot(plain)
-      const node = lone ? wrapPlot(plain, `sub-${get().nextId + 1}`) : plain
+      const node = lone ? wrapPlot(plain, plotId(get().nextId + 1)) : plain
       set((s) => ({
         nodes: [...s.nodes, node],
         nextId: s.nextId + (lone ? 2 : 1),
@@ -65,7 +66,7 @@ export function canvasTilesSlice(
     },
     addPlaceholder: (source, ops, position) => {
       // No commit: a placeholder is UI-only until resolved, so it stays out of history.
-      const id = `step-${get().nextId}`
+      const id = tileId(get().nextId)
       const ph: PlaceholderNode = {
         id,
         type: 'placeholder',

@@ -33,6 +33,7 @@ import { enrichView } from './enrich/View'
 import { enrichMapView } from './enrichMap/View'
 import { setCompareView } from './setCompare/View'
 import { stringView } from './string/View'
+import { pathwayMapView } from './pathwayMap/View'
 import { qcView } from './qc/View'
 import { corrView } from './corr/View'
 import { tableView } from './table/View'
@@ -67,6 +68,7 @@ export const VIEWS: Record<NodeKind, ViewFn | null> = {
   enrichMap: enrichMapView,
   setCompare: setCompareView,
   string: stringView,
+  pathwayMap: pathwayMapView,
   qc: qcView,
   corr: corrView,
   table: tableView,

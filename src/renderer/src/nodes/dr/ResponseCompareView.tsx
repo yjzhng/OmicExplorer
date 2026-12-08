@@ -1,11 +1,12 @@
 import { useMemo, type ReactNode } from 'react'
 
 import {
+  type ConditionKey,
   condLabel,
+  type ContrastResultRow,
   contrastYRange,
   ctxNum,
-  type ConditionKey,
-  type ContrastResultRow,
+  rowsOfGene,
   type ValueScale
 } from '../../engine'
 import { drLook, type DRLook } from '../../graph/config/dr'
@@ -67,7 +68,7 @@ export function ResponseCompareView({
 
   const series = useMemo(() => {
     if (!gene) return null
-    const mine = rows.filter((r) => r.uniqID === gene && ctxNum(r, axis) != null)
+    const mine = rowsOfGene(rows, gene).filter((r) => ctxNum(r, axis) != null)
     if (mine.length === 0) return null
     // Mean per axis value (collapses any residual within-facet duplicates into one point per x).
     // ae/be collect each side's uncertainty (fold-change SE or abundance SD) for the error band,
@@ -155,8 +156,7 @@ export function ResponseCompareView({
         ...(plainScale
           ? plainTicks(
               plainScale,
-              yRange ??
-                rangeOf(rows.filter((r) => r.uniqID === gene).flatMap((r) => [r.FC1, r.FC2]))
+              yRange ?? rangeOf(rowsOfGene(rows, gene).flatMap((r) => [r.FC1, r.FC2]))
             )
           : null),
         ...(yRange ? { range: yRange, autorange: false } : null)

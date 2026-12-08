@@ -17,7 +17,7 @@ describe("a linear cutoff starts at each side's Compare", () => {
   it('significance: its stat floor, above only', () => {
     expect(cutoffDefaults(a, b, 'p')).toEqual({ aUp: 1.3, bUp: 2 })
   })
-  it("a SAM curve: its FC asymptote (each side's while asymmetric) and P_lim", () => {
+  it("a hyperbolic boundary: its FC asymptote (each side's while asymmetric) and P_lim", () => {
     const sam = thr({ type: 'non-linear', s0: -0.3, statMin: 1.3 })
     const asym = thr({ type: 'non-linear', s0: -0.3, s0Down: -0.6, statMin: 2 })
     expect(cutoffDefaults(sam, asym, 'value')).toEqual({

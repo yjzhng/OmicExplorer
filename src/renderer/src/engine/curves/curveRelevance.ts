@@ -3,7 +3,13 @@
  * relevance score and its call, the decision boundary and fold-change wall it draws on a volcano,
  * and a curve-fit row's final model — the 4PL, or flat (M0) when its F-test doesn't reject.
  */
-import { applyThreshold, type ThresholdCall, type ThresholdConfig } from '../stats/stats'
+import {
+  applyThreshold,
+  type ThresholdCall,
+  type ThresholdConfig,
+  validFilterPasses,
+  type ReplicateCoverage
+} from '../stats/stats'
 import { curveDofs, F_LOC, fSurvival } from './curveFit'
 
 // ── CurveCurator's significance: the relevance score (thresholding.py) ───────────────────────
@@ -129,12 +135,21 @@ export function classifyCompareRow(
     log2FC: number | null
     pP: number | null
     pQ: number | null
+    incomplete?: boolean
+    coverage?: ReplicateCoverage
+    sam?: { incomplete?: boolean; rawPGate?: number | null }
     curve?: CcTest
     rs?: { cc?: CcTest }
   },
   t: ThresholdConfig
 ): ThresholdCall {
-  const call = classifyCall(r, t)
+  const call = validFilterPasses(
+    t,
+    r.coverage,
+    r.incomplete || (t.type === 'sam_fdr' && r.sam?.incomplete)
+  )
+    ? classifyCall(r, t)
+    : { signf: false, effect: 'none' as const }
   return r.curve ? { ...call, model: curveModel(r, t) } : call
 }
 
@@ -193,9 +208,14 @@ function classifyCall(
   t: ThresholdConfig
 ): ThresholdCall {
   const fc = r.log2FC ?? NaN
-  // SAM: called when its permutation q-value (pQ) is within the FDR.
+  // SAM: require its permutation q and the raw-p curve to pass, then apply the validity mask.
+  // For complete proteins the two scores agree, so only incomplete rows need a separate gate.
   if (t.type === 'sam_fdr') {
-    const signf = Number.isFinite(fc) && (r.pQ ?? -Infinity) >= t.statMin
+    const signf =
+      Number.isFinite(fc) &&
+      Number.isFinite(r.pP) &&
+      (r.pQ ?? -Infinity) >= t.statMin &&
+      (!r.sam?.incomplete || (r.sam.rawPGate ?? -Infinity) >= t.statMin)
     return { signf, effect: signf ? (fc > 0 ? 'up' : fc < 0 ? 'down' : 'none') : 'none' }
   }
   if (t.type === 'curvecurator') {

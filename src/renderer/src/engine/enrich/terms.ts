@@ -40,7 +40,7 @@ export const ENRICH_SOURCE_LABEL: Record<EnrichSource, string> = {
   cog_group: 'COG group',
   kog: 'KOG (human)',
   msigdb: 'MSigDB',
-  reactome: 'Reactome (human)'
+  reactome: 'Reactome'
 }
 /** Enrichment method. `ora` is over-representation (hypergeometric on the significant set);
  *  `gsea` is ranked gene-set enrichment (weighted running-sum over the log2FC-ranked list with

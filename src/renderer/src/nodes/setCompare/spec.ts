@@ -4,6 +4,8 @@
 import type { NodeResult } from '../../graph/types'
 import type { SetCompareConfig } from '../../graph/config/enrich'
 import { defineSpec } from '../contract'
+import { setCompareMethods } from './methods'
+import { setCompareRoles } from './roles'
 import { enrichSpec } from '../enrich/spec'
 
 /** Whether a run result holds what a config draws: the sets' base for its upstream (any run does),
@@ -14,6 +16,8 @@ export const runCovers = (cfg: SetCompareConfig, r: NodeResult | undefined): boo
 export const setCompareSpec = defineSpec<'setCompare'>({
   kind: 'setCompare',
   label: 'Venn & UpSet plot',
+  methods: setCompareMethods,
+  roles: setCompareRoles,
   subtitle: 'Overlaps between sets',
   category: 'plotting',
   input: { accepts: ['quantity', 'comparison', 'curves'] },

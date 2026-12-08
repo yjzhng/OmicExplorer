@@ -30,7 +30,7 @@ const frames: CanvasFrame[] = [
   { id: 'frame-8', label: 'Input', members: ['load-1', 'std-2'] }
 ]
 const groupLayouts: Record<string, PanelLayoutItem[]> = {
-  'plotGroup-5': [{ i: 'plotGroup-5::sub-6', x: 0, y: 0, w: 6, h: 4 }]
+  'plotGroup-5': [{ i: 'plotGroup-5/sub-6', x: 0, y: 0, w: 6, h: 4 }]
 }
 const g = { nodes, edges, frames, groupLayouts }
 
@@ -75,7 +75,7 @@ describe('tile clipboard', () => {
     // the group's plot gets a fresh id and its layout follows
     const child = (p.nodes[2].data.config as { children: { id: string }[] }).children[0].id
     expect(child).not.toBe('sub-6')
-    expect(p.layouts[grp]).toEqual([{ i: `${grp}::${child}`, x: 0, y: 0, w: 6, h: 4 }])
+    expect(p.layouts[grp]).toEqual([{ i: `${grp}/${child}`, x: 0, y: 0, w: 6, h: 4 }])
     expect(p.frames).toEqual([
       { id: expect.stringMatching(/^frame-/), label: 'Stats', members: [cmp, ctr] }
     ])

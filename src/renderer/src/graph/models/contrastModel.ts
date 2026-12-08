@@ -241,6 +241,17 @@ export function contrastLine(m: ContrastModel, base?: { a: string; b: string }):
   )
 }
 
+/** A correlated Contrast's band, as the % of genes outside it on ONE side (the top or the bottom
+ *  edge): its stored level is a two-sided prediction-band confidence, so each side holds half of
+ *  1 − confidence (a 99% band: 0.5% above, 0.5% below). */
+export const sideTailPct = (conf: number): number =>
+  Math.round(Math.max(0, (1 - conf) / 2) * 1e5) / 1e3
+/** The band's finest level: 0.001% outside it on a side. */
+export const MAX_BAND_CONF = 0.99998
+/** A side's tail % back to the band's confidence, within 25% (a 50% band) to 0.001% per side. */
+export const confOfSideTail = (pct: number): number =>
+  Math.min(MAX_BAND_CONF, Math.max(0.5, 1 - (2 * pct) / 100))
+
 /** A tail %'s arrow-key step: 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1 — then by 0.5 to 50. A value
  *  between two rungs steps to the next one in that direction. */
 const TAIL_RUNGS = [0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1]

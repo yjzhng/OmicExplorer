@@ -9,7 +9,8 @@ import { plotComputes, plotLabel } from '../registry'
 import { unmetRequirement } from '../run/requirements'
 import { plotStatusInfo, RunControl, StatusDot } from './StatusDot'
 import { useGraph } from '../store'
-import { isStep, type PlotGroupConfig } from '../types'
+import { isQueuedRun } from '../state/run'
+import { isStep, plotResultKey, type PlotGroupConfig } from '../types'
 import { useUpstreamFacts } from '../run/useUpstreamFacts'
 import { dropLine, foldBtn, grip, subCard, subLabel, subList, subRun } from './graphNodeStyles'
 
@@ -166,7 +167,8 @@ export function GroupBody({
                       {...plotStatusInfo(
                         c.status ?? 'idle',
                         c.error,
-                        unmet ?? (facts.result ? null : 'Run the step it reads from first')
+                        unmet ?? (facts.result ? null : 'Run the step it reads from first'),
+                        isQueuedRun(plotResultKey(id, c.id))
                       )}
                     />
                     <span style={subLabel}>{plotLabel(c.kind, c.config)}</span>

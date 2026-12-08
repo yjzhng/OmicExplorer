@@ -1,10 +1,14 @@
 /** pca: its node contract (see nodes/contract.ts). */
 import { type ClusterConfig, clusterRunMatches } from '../../graph/config/cluster'
 import { defineSpec } from '../contract'
+import { pcaMethods } from './methods'
+import { pcaRoles } from './roles'
 
 export const pcaSpec = defineSpec<'pca'>({
   kind: 'pca',
   label: 'Cluster',
+  methods: pcaMethods,
+  roles: pcaRoles,
   category: 'plotting',
   // Sample-level embedding of the clean intensities only; a fold-change "responsome" embedding
   // (Compare-fed) reads differently enough that it isn't offered here.

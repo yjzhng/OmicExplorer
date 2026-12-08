@@ -1,11 +1,15 @@
 /** heatmap: its node contract (see nodes/contract.ts). */
 import type { HeatmapConfig } from '../../graph/config/heatmap'
 import { defineSpec } from '../contract'
+import { heatmapMethods } from './methods'
+import { heatmapRoles } from './roles'
 import { fcHeatmapRunKey } from './runKey'
 
 export const heatmapSpec = defineSpec<'heatmap'>({
   kind: 'heatmap',
   label: 'Heatmap',
+  methods: heatmapMethods,
+  roles: heatmapRoles,
   category: 'plotting',
   // Standardize → intensity heatmap; Compare / Curve fit → log2FC heatmap (same tile, upstream
   // decides).

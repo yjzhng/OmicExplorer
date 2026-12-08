@@ -195,7 +195,7 @@ export function thresholdForDetection(
 /** The threshold a Compare should carry after switching its analysis from `from` to `to` — or null
  *  when it can stay. A curve fit starts on CurveCurator's relevance score (its own defaults); a
  *  method the new analysis can't run (CurveCurator outside a curve fit, SAM outside a t-test)
- *  falls back to the p-value route's hyperbolic boundary, FDR-controlled. */
+ *  falls back to the p-value route's hyperbolic boundary on raw p-values. */
 export function thresholdForAnalysis(
   from: CompareConfig['analysis'],
   to: CompareConfig['analysis'],
@@ -204,7 +204,7 @@ export function thresholdForAnalysis(
   if (to === 'curve_fit' && from !== 'curve_fit') return { ...t, ...CURVECURATOR_THRESHOLD }
   const unsupported =
     (t.type === 'curvecurator' && to !== 'curve_fit') || (t.type === 'sam_fdr' && to !== 'compare')
-  return unsupported ? { ...t, type: 'non-linear', statType: 'pQ' } : null
+  return unsupported ? { ...t, type: 'non-linear', statType: 'pP' } : null
 }
 
 export interface EffectLabels {

@@ -2,7 +2,7 @@
  * The n-way ANOVA: per gene, a linear model on abundance — log₂, or the values as they are when
  * Clean data presents them unlogged (as the t-test follows it) — with every compared condition a
  * categorical factor at all its levels, terms up to an interaction-order cap (2 by default: the main
- * effects and every two-way interaction). See docs/general_factor_testing.md, stage 1.
+ * effects and every two-way interaction). See local/docs/general_factor_testing.md, stage 1.
  *
  * Per gene and context slice (the other conditions, matched like-for-like as the 2-way contrast
  * always matched them), it gives:
@@ -108,6 +108,7 @@ export interface AnovaInput {
 /** One gene's fit in one slice. */
 export interface AnovaGene {
   uniqID: string
+  coverage?: import('../stats/stats').ReplicateCoverage
   /** observations, and the residual df (observations − the fit's rank) */
   n: number
   dfResid: number
@@ -147,6 +148,7 @@ export interface AnovaGene {
 /** A contrast's result for one gene in one slice. */
 export interface AnovaContrastGene {
   uniqID: string
+  coverage?: import('../stats/stats').ReplicateCoverage
   /** on the model's scale, and its SE (what the test reads) */
   estimate: number
   se: number
@@ -173,6 +175,7 @@ export interface AnovaSlice {
 }
 
 export interface AnovaRun {
+  replicateGroupSize?: number
   /** the model's scale */
   scale: 'log2' | 'linear'
   factors: AnovaFactor[]

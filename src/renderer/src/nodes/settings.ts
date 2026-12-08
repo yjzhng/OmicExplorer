@@ -35,6 +35,7 @@ import { Settings as enrich } from './enrich/Settings'
 import { Settings as enrichMap } from './enrichMap/Settings'
 import { Settings as setCompare } from './setCompare/Settings'
 import { Settings as string } from './string/Settings'
+import { Settings as pathwayMap } from './pathwayMap/Settings'
 import { Settings as qc } from './qc/Settings'
 import { Settings as corr } from './corr/Settings'
 import { Settings as table } from './table/Settings'
@@ -82,6 +83,7 @@ export const SETTINGS: Record<NodeKind, SettingsEntry> = {
   enrichMap: { plot: enrichMap },
   setCompare: { plot: setCompare },
   string: { plot: string },
+  pathwayMap: { plot: pathwayMap },
   qc: { plot: qc },
   corr: { plot: corr },
   table: { plot: table },

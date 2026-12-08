@@ -107,8 +107,8 @@ describe('expandMembers (group tiles → dashboard panels)', () => {
     ]
     // compare-6 (a processing step) produces NO tile — its table lives in a separate Data table node.
     expect(expandMembers(['compare-6', 'plotGroup-9', 'heatmap-4'], nodes)).toEqual([
-      'plotGroup-9::sub-3',
-      'plotGroup-9::sub-4',
+      'plotGroup-9/sub-3',
+      'plotGroup-9/sub-4',
       'heatmap-4'
     ])
   })

@@ -2,8 +2,9 @@
  *  renaming — selecting tiles, moving a step or item in the list order, and tidy / cascade layouts. */
 import { dropOrder } from '../canvas/frameOrder'
 import { editMembers, groupInto, ungroupFrom } from '../canvas/frames'
+import { frameId } from '../ids'
 import type { Getter, GraphState, StoreSet } from '../store'
-import { tidyLayout } from '../canvas/tidy'
+import { estimatedTileHeight, tidyLayout } from '../canvas/tidy'
 import { isStep, type PlotGroupConfig, type StepNode } from '../types'
 import { nextGroupName, sortStepsByWiring } from './canvasHelpers'
 
@@ -30,7 +31,7 @@ export function canvasArrangeSlice(
       const steps = new Set(nodes.filter(isStep).map((n) => n.id))
       const frameIds = new Set(frames.map((f) => f.id))
       const next = groupInto(frames, ids, (id) => steps.has(id) || frameIds.has(id), {
-        id: `frame-${nextId}`,
+        id: frameId(nextId),
         // Named Group 1, Group 2, …: the first number no frame in this workflow is using.
         label: nextGroupName(frames)
       })
@@ -129,10 +130,11 @@ export function canvasArrangeSlice(
       // plot group grows a row per plot.
       const height = (n: StepNode): number =>
         n.measured?.height ??
-        120 +
-          (n.data.kind === 'plotGroup'
-            ? ((n.data.config as PlotGroupConfig).children?.length ?? 0) * 30
-            : 0)
+        estimatedTileHeight(
+          n.data.kind === 'plotGroup'
+            ? ((n.data.config as PlotGroupConfig).children?.length ?? 0)
+            : 0
+        )
       const pos = tidyLayout(
         sel.map((n) => ({ id: n.id, x: n.position.x, y: n.position.y, h: height(n) })),
         get().edges

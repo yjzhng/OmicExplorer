@@ -39,6 +39,8 @@ export interface DirectInput {
 export interface CompareTableResult {
   rows: CompareResultRow[]
   comparisons: string[]
+  /** Replicates per group when all groups across this result have the same size. */
+  replicateGroupSize?: number
   /** curve fit only: the simulated null (decoy) curves per comparison group (curveGroupKey) — kept
    *  so CurveCurator's q-values follow its threshold without a re-run */
   decoys?: Record<string, import('../curves/curveFdr').DecoyCurve[]>

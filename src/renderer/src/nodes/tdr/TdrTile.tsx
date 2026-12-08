@@ -5,13 +5,14 @@
 import { useMemo } from 'react'
 
 import {
+  type CompareResultRow,
   comparisonOf,
+  type ConditionKey,
   ctxNum,
   detectAxisScale,
   replicateLog2FCs,
-  type StdLookup,
-  type CompareResultRow,
-  type ConditionKey
+  rowsOfGene,
+  type StdLookup
 } from '../../engine'
 import type { ResponseLook } from '../../graph/config/response'
 import type { PaletteRef } from '../../ui/color/palettes'
@@ -56,7 +57,7 @@ export function TdrBody({
   // Each level pair of the gene: its log₂FC, the fold change's SE and its replicates.
   const measured = useMemo(() => {
     const geneStd = std?.get(gene) ?? []
-    const mine = rows.filter((r) => r.uniqID === gene)
+    const mine = rowsOfGene(rows, gene)
     const cells: MeasuredCell[] = []
     for (const r of mine) {
       const x = ctxNum(r, ax)

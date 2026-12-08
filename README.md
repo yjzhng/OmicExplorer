@@ -35,9 +35,9 @@
   - **Contrast**: two comparisons side by side.
   - **Curve fit**: dose and time responses, with 4PL curves, a spline detector, the CurveCurator
     score and two-condition response surfaces.
-- **Plots**: volcano, MA, scatter, heatmap, PCA / UMAP / t-SNE, enrichment, STRING network,
-  dose/time response, 3-D response surfaces, ANOVA variance and interaction, curve potency and
-  metrics, sample QC and correlation.
+- **Plots**: volcano, MA, scatter, heatmap, PCA / UMAP / t-SNE, enrichment, KEGG / Reactome
+  pathway maps, STRING network, dose/time response, 3-D response surfaces, ANOVA variance and
+  interaction, curve potency and metrics, sample QC and correlation.
 - **Linked exploration**: hover or pin a gene to highlight it in every plot. Search genes and
   pathways, and save gene groups.
 - **Results dashboard**: drag and resize tiles, and switch dose, time or any other condition for
@@ -78,6 +78,18 @@ sample correlation and the table.
 **Built-in User guide.** Every step and plot explained, and searchable.
 
 ![User guide searching for "batch"](.github/screenshots/guide.png)
+
+### Example projects
+
+The Home page's **Example project** button opens a ready-made project, with the analysis and plots
+already set up. Each one uses a small cut of published data:
+
+| Example              | Data                                                          | Reference                                                                                                                                                     |
+| -------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Basic comparison     | MaxLFQ benchmark: HeLa with an E. coli spike-in               | Cox et al. 2014, _Mol Cell Proteomics_ · [PXD000279](https://www.ebi.ac.uk/pride/archive/projects/PXD000279) · [doi](https://doi.org/10.1074/mcp.M113.031591) |
+| Three-factor ANOVA   | Mouse liver, brain and muscle × sex × age                     | Wang et al. 2024, _Nat Commun_ · [PXD041400](https://www.ebi.ac.uk/pride/archive/projects/PXD041400) · [doi](https://doi.org/10.1038/s41467-024-50183-6)      |
+| Dose × time response | decryptM: bortezomib, 5 doses × 5 times in RPMI 8226 cells    | Zecha et al. 2023, _Science_ · [PXD037285](https://www.ebi.ac.uk/pride/archive/projects/PXD037285) · [doi](https://doi.org/10.1126/science.ade3925)           |
+| Curve fitting        | Kinobeads: dasatinib, imatinib and afatinib, EC50 per protein | Klaeger et al. 2017, _Science_ · [PXD005336](https://www.ebi.ac.uk/pride/archive/projects/PXD005336) · [doi](https://doi.org/10.1126/science.aan4368)         |
 
 ## Install
 
@@ -122,7 +134,8 @@ cd $HOME\OmicExplorer; powershell -ExecutionPolicy Bypass -File scripts\install-
 3. Add a **Load data** step and pick your files, or use **Interactive** import on a raw export.
 4. Add **Clean data**, then **Compare**, then the plots you want, and press **Run**.
 
-The in-app **User guide** (the book icon in the top bar) covers every step and plot.
+To see a finished analysis first, open an **Example project** from the Home page. The in-app
+**User guide** (the book icon in the top bar) covers every step and plot.
 
 ## Input data
 
@@ -170,7 +183,8 @@ paste into a bug report.
 [Electron](https://www.electronjs.org) · [React](https://react.dev) ·
 [React Flow](https://reactflow.dev) · [Plotly](https://plotly.com/javascript/) ·
 [react-grid-layout](https://github.com/react-grid-layout/react-grid-layout) ·
-[umap-js](https://github.com/PAIR-code/umap-js) · [PapaParse](https://www.papaparse.com) ·
+[umap-js](https://github.com/PAIR-code/umap-js) · [ELK](https://eclipse.dev/elk/) ·
+[PapaParse](https://www.papaparse.com) ·
 [Zustand](https://github.com/pmndrs/zustand) · [Vite](https://vitejs.dev)
 
 ## License

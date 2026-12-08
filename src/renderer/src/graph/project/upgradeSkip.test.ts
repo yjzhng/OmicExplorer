@@ -30,3 +30,39 @@ describe('upgradeProjectFile', () => {
     expect(legacyOf(upgradeProjectFile(file('0.3.4'), ctx))).toEqual({ condition: 'strain' })
   })
 })
+
+describe('0.6.2: a plot’s dashboard panel by its address', () => {
+  const laid = (appVersion: string): RawProject =>
+    ({
+      appVersion,
+      folders: [
+        {
+          id: 'fd-0',
+          workflows: [
+            {
+              id: 'wf-0',
+              doc: {
+                version: 4,
+                nodes: [],
+                edges: [],
+                groupLayouts: {
+                  'compare-3': [
+                    { i: 'plotGroup-5::sub-6', x: 0, y: 0, w: 6, h: 4 },
+                    { i: 'table-7', x: 6, y: 0, w: 6, h: 4 }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }) as RawProject
+  const panels = (raw: RawProject): string[] =>
+    (raw.folders![0].workflows![0].doc!.groupLayouts!['compare-3'] ?? []).map((it) => it.i)
+
+  it('rewrites tile::plot as tile/plot, leaving a whole tile’s panel and an upgraded file as they are', () => {
+    const once = upgradeProjectFile(laid('0.6.1'), ctx)
+    expect(panels(once)).toEqual(['plotGroup-5/sub-6', 'table-7'])
+    expect(panels(upgradeProjectFile(once, ctx))).toEqual(['plotGroup-5/sub-6', 'table-7'])
+  })
+})

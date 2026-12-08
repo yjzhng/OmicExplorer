@@ -462,6 +462,21 @@ export interface ThresholdConfig {
   samS0?: number
   /** sam_fdr only: label shuffles for the permutation FDR (absent = 250) */
   permutations?: number
+  /** Legacy grouped permutation toggle. */
+  samPermuteByGroup?: boolean
+  /** Legacy single grouping condition. */
+  samPermutationGroup?: import('../types').ConditionKey
+  /** Conditions whose combined values define each permutation group. */
+  samPermutationGroups?: import('../types').ConditionKey[]
+  /** Legacy SAM-only setting; read when no general valid filter has been set. */
+  samCompleteCases?: boolean
+  /** Mask significance for proteins missing a replicate; does not change the tests. */
+  validFilter?: boolean
+  validFilterUnit?: 'count' | 'pct'
+  /** Minimum valid replicates per group in count mode; absent requires all. */
+  validFilterCount?: number
+  /** Minimum valid percentage per group in percentage mode; absent means 100%. */
+  validFilterPct?: number
   fcLow: number
   fcHigh: number
   statMin: number
@@ -509,7 +524,8 @@ export const DEFAULT_THRESHOLD: ThresholdConfig = {
   fcLow: -1.0,
   fcHigh: 1.0,
   statMin: -Math.log10(DEFAULT_P_CUTOFF),
-  // SAM curve, stored as a hyperbola with a positive FC asymptote FC_lim = −s0 (see applyThreshold).
+  // The hyperbolic boundary, stored with a positive FC asymptote FC_lim = −s0 (see applyThreshold).
+  // Not SAM: SAM's fudge factor is samS0, used only by the sam_fdr method.
   // Defaults: P_lim (statMin) = −log10(0.05), FC_lim = 0.3 (s0 = −0.3), b = 0.2.
   b: 0.2,
   s0: -0.3,
@@ -539,11 +555,39 @@ export function thresholdLabel(cfg: ThresholdConfig): string {
   if (cfg.type === 'linear') {
     return `linear, log2FC ∉ (${pyFloat(cfg.fcLow)}, ${pyFloat(cfg.fcHigh)}) and ${sc} > ${pyFloat(cfg.statMin)}`
   }
-  // SAM hyperbola with a positive FC asymptote FC_lim = −s0 and P asymptote P_lim = statMin.
+  // The hyperbolic boundary, with a positive FC asymptote FC_lim = −s0 and P asymptote P_lim = statMin.
   // An asymmetric down-side asymptote is spelled out only when it differs (keeps legacy labels).
   const down =
     cfg.s0Down != null && cfg.s0Down !== cfg.s0 ? `, FC_lim_down=${pyFloat(-cfg.s0Down)}` : ''
-  return `non-linear (SAM), ${sc} > P_lim + b/(|FC| − FC_lim)  [P_lim=${pyFloat(cfg.statMin)}, FC_lim=${pyFloat(-cfg.s0)}${down}, b=${pyFloat(cfg.b)}]`
+  return `hyperbolic, ${sc} > P_lim + b/(|FC| − FC_lim)  [P_lim=${pyFloat(cfg.statMin)}, FC_lim=${pyFloat(-cfg.s0)}${down}, b=${pyFloat(cfg.b)}]`
+}
+
+export function validFilterOn(t: ThresholdConfig): boolean {
+  return t.validFilter ?? (t.type === 'sam_fdr' && t.samCompleteCases !== false)
+}
+
+export function samPermutationConditions(t: ThresholdConfig): import('../types').ConditionKey[] {
+  if (t.samPermuteByGroup === false) return []
+  return t.samPermutationGroups ?? (t.samPermutationGroup ? [t.samPermutationGroup] : [])
+}
+
+export interface ReplicateCoverage {
+  /** Smallest count and smallest fraction across the groups used by the test. */
+  count: number
+  fraction: number
+}
+
+export function validFilterPasses(
+  t: ThresholdConfig,
+  coverage: ReplicateCoverage | undefined,
+  incomplete?: boolean
+): boolean {
+  if (!validFilterOn(t)) return true
+  if (!coverage) return !incomplete // saved results from before counts were recorded
+  if (t.validFilterUnit === 'count' && t.validFilterCount != null)
+    return coverage.count >= t.validFilterCount
+  const percent = t.validFilterUnit === 'count' ? 100 : (t.validFilterPct ?? 100)
+  return coverage.fraction >= percent / 100
 }
 
 export type Effect = 'up' | 'down' | 'none'
@@ -569,7 +613,7 @@ export function applyThreshold(log2FC: number, stat: number, cfg: ThresholdConfi
     if (cfg.type === 'linear') {
       signf = (log2FC < cfg.fcLow || log2FC > cfg.fcHigh) && stat >= cfg.statMin
     } else {
-      // SAM boundary as a hyperbola with a positive FC asymptote: stat = statMin + b/(|FC| − FC_lim),
+      // The hyperbolic boundary, with a positive FC asymptote: stat = statMin + b/(|FC| − FC_lim),
       // stored with s0 = −FC_lim. Genes at/inside the FC floor (|FC| ≤ FC_lim ⇒ denom ≤ 0) are never
       // significant, however significant — the required stat there is infinite. (For the legacy
       // s0 ≥ 0 form the denominator is always positive, so this is unchanged.)

@@ -1,6 +1,6 @@
 /**
  * The joint model of a two-axis response surface — one model over every treated cell, on log₂
- * effects relative to the cell's vehicle — built from a model per axis (docs/curve_fit_framework.md
+ * effects relative to the cell's vehicle — built from a model per axis (local/docs/curve_fit_framework.md
  * §4):
  *
  *   e(a, b) = A · f_b(b; m_b + β_b·(a − ā)) · f_a(a; m_a + β_a·(b − b̄))

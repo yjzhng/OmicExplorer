@@ -277,6 +277,8 @@ export interface CompareInput {
   /** the batches the samples were measured in (Clean data's StandardizeResult.batches): each
    *  t-test blocks on them (batch.ts blockedTTest). Absent = none. */
   batches?: Record<string, string>
+  /** Upstream batch labels for SAM permutation groups, independent of t-test batch blocking. */
+  samBatches?: Record<string, string>
   /** the compared conditions, stated by the Compare dialog (several allowed). Absent = inferred from
    *  the pins: the one condition both sides pin to different values (configs saved before). */
   compared?: ConditionKey[]
@@ -381,6 +383,9 @@ export interface CompareResultRow {
   pP: number | null
   pQ: number | null
   thrsh: string
+  /** Legacy results stored incomplete instead of per-group coverage. */
+  incomplete?: true
+  coverage?: import('./stats/stats').ReplicateCoverage
   signf: boolean
   effect: 'up' | 'down' | 'none'
   /** two-way ANOVA only: a model term's row — `comparison` is the term ("cmpd", "cmpd × cell"),
@@ -430,7 +435,7 @@ export interface CompareResultRow {
   }
   /** SAM permutation FDR only: the moderated difference d and the pooled t's degrees of freedom
    *  (pP is that t-test; pQ the permutation q-value) */
-  sam?: { d: number; df: number }
+  sam?: { d: number; df: number; incomplete?: true; rawPGate?: number | null }
   /** Curve fit by the response surface method only (detection model Spline): the spline test and
    *  its description. log2FC is the fitted curve's / surface's peak, pP its moderated-F p, pQ its
    *  q (BH × Storey's π₀ over the run). Never set together with `curve` (the CurveCurator
@@ -513,6 +518,8 @@ export interface ResponseFit {
 
 export interface VehNormResult {
   rows: CompareResultRow[]
+  /** Replicates per group when all groups across this result have the same size. */
+  replicateGroupSize?: number
   /** the comparisons present, e.g. ["E28 | DMSO"] */
   comparisons: string[]
   /** the threshold the rows' calls were made with (see CompareTableResult; absent on results

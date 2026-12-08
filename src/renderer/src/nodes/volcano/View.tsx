@@ -24,8 +24,8 @@ import { curvePointCounts, facetAlpha } from '../kit/views/helpers'
 import { styles } from '../kit/views/styles'
 import { VolcanoView } from './VolcanoView'
 
-/** Where SAM's permutation FDR put the cutoff on |d| for the comparison a facet shows: the
- *  smallest |d| it called (from every gene, not just a selection on show), and the pooled t's
+/** The plotted SAM cutoff on |d|: between the last rejected and first called score (from every
+ *  gene, not just the selection on show), and the pooled t's
  *  usual degrees of freedom there — what the volcano needs to draw the boundary. Read off the
  *  result's columns (no row built) and cached per result, facet and cutoff, so each render hands
  *  the volcano the same object. */
@@ -50,20 +50,31 @@ export function samCutoff(
   const has = nestedPresent(all, 'sam')
   const sd = nestedCol(all, 'sam', 'd')
   const sdf = nestedCol(all, 'sam', 'df')
-  let c = Infinity
+  const incomplete = nestedCol(all, 'sam', 'incomplete')
+  let weakestCalled = Infinity
+  let strongestUncalled = -Infinity
   const dfs = new Map<number, number>()
   for (let i = 0; i < v.n; i++) {
-    if (!has(i)) continue
+    if (!has(i) || incomplete(i)) continue
     if (!keys.has(key([...ctx.map((col) => col(i)), JSON.stringify(extra(i) ?? {})]))) continue
     const df = sdf(i) as number
     dfs.set(df, (dfs.get(df) ?? 0) + 1)
-    if (((pQ(i) as number | null | undefined) ?? -Infinity) >= statMin)
-      c = Math.min(c, Math.abs(sd(i) as number))
+    const qScore = pQ(i)
+    const score = Math.abs(sd(i) as number)
+    if (typeof qScore !== 'number' || Number.isNaN(qScore) || !Number.isFinite(score)) continue
+    if (qScore >= statMin) weakestCalled = Math.min(weakestCalled, score)
+    else strongestUncalled = Math.max(strongestUncalled, score)
   }
   let df = 0
   let most = 0
   for (const [d, n] of dfs) if (n > most) [df, most] = [d, n]
-  const out = Number.isFinite(c) && df > 0 ? { c, df } : undefined
+  // Don't pin the line to a hit when the observed calls only constrain it to an interval.
+  // If there is no separating interval (e.g. a facet combines comparisons), keep the old guide.
+  const c =
+    Number.isFinite(strongestUncalled) && strongestUncalled < weakestCalled
+      ? strongestUncalled + (weakestCalled - strongestUncalled) / 2
+      : weakestCalled
+  const out = Number.isFinite(c) && c > 0 && df > 0 ? { c, df } : undefined
   m.set(ck, out)
   return out
 }
@@ -75,7 +86,7 @@ export function volcanoView(v: ViewContext): ReactNode {
     return <Empty text="Connect a Compare or Curve fit tile and run it." />
   const cfg = cfgSource as VolcanoConfig
   const dm = upstream.displayMap
-  // The guide geometry (linear lines vs SAM curve) comes from the threshold the RESULT's calls
+  // The guide geometry (linear lines vs hyperbolic curve) comes from the threshold the RESULT's calls
   // were made with — carried on the result itself — so the drawn boundary can never disagree
   // with the colours, even while the Compare config has moved on (an FDR-method change awaiting
   // a re-run). The node config is only the fallback for a result saved before it carried one.
@@ -87,72 +98,74 @@ export function volcanoView(v: ViewContext): ReactNode {
   return (
     <div style={styles.chart}>
       <FacetedPlot numeric={numeric} rows={subSource(upstream.cmp)} facetSel={facetSel}>
-        {(rows) => (
-          <Built
-            name="volcano"
-            build={() =>
-              buildVolcano(rows, {
-                statType: threshold.statType,
-                fcLow: threshold.fcLow,
-                fcHigh: threshold.fcHigh,
-                statMin: threshold.statMin,
-                displayMap: dm,
-                untestedAtZero: !!cfg.untestedAtZero
-              })
-            }
-            deps={[
-              rows,
-              threshold.statType,
-              threshold.fcLow,
-              threshold.fcHigh,
-              threshold.statMin,
-              dm,
-              cfg.untestedAtZero
-            ]}
-          >
-            {(volcano) => {
-              if (volcano.points.length === 0 && rows.length > 0)
+        {(rows) => {
+          const samCut =
+            threshold.type === 'sam_fdr' && threshold.statType === 'pP'
+              ? plotCached('samCut', [rows, upstream.cmp, threshold.statMin], () =>
+                  samCutoff(upstream.cmp, rows, threshold.statMin)
+                )
+              : undefined
+          return (
+            <Built
+              name="volcano"
+              build={() =>
+                buildVolcano(rows, {
+                  statType: threshold.statType,
+                  fcLow: threshold.fcLow,
+                  fcHigh: threshold.fcHigh,
+                  statMin: threshold.statMin,
+                  displayMap: dm,
+                  untestedAtZero: !!cfg.untestedAtZero
+                })
+              }
+              deps={[
+                rows,
+                threshold.statType,
+                threshold.fcLow,
+                threshold.fcHigh,
+                threshold.statMin,
+                dm,
+                cfg.untestedAtZero
+              ]}
+            >
+              {(volcano) => {
+                if (volcano.points.length === 0 && rows.length > 0)
+                  return (
+                    <Empty
+                      text={
+                        descriptor && undescribedIn(rows) === rows.length
+                          ? 'No gene here has a description — switch the model to detector.'
+                          : untestedNote(upstream.cmp, rows, threshold.statType)
+                      }
+                    />
+                  )
                 return (
-                  <Empty
-                    text={
-                      descriptor && undescribedIn(rows) === rows.length
-                        ? 'No gene here has a description — switch the model to detector.'
-                        : untestedNote(upstream.cmp, rows, threshold.statType)
+                  <VolcanoView
+                    volcano={volcano}
+                    threshold={threshold}
+                    curveNs={curvePointCounts(rows)}
+                    samCut={samCut}
+                    ccAlpha={
+                      threshold.type === 'curvecurator' && threshold.ccCallBy === 'fdr'
+                        ? facetAlpha(upstream.cmp.ccAlpha, rows)
+                        : undefined
+                    }
+                    effectLabels={effectLabelsOf(upCfg)}
+                    effectColors={effectsOf(cfg)}
+                    labelTop={labelCapOn(cfg) ? cfg.labelTop : 0}
+                    style={cfg.style}
+                    // Dragging a guide live-rethresholds the upstream Compare (re-classifies genes).
+                    onThresholdChange={
+                      upId
+                        ? (partial) => useGraph.getState().setCompareThreshold(upId, partial)
+                        : undefined
                     }
                   />
                 )
-              return (
-                <VolcanoView
-                  volcano={volcano}
-                  threshold={threshold}
-                  curveNs={curvePointCounts(rows)}
-                  samCut={
-                    threshold.type === 'sam_fdr'
-                      ? plotCached('samCut', [rows, upstream.cmp, threshold.statMin], () =>
-                          samCutoff(upstream.cmp, rows, threshold.statMin)
-                        )
-                      : undefined
-                  }
-                  ccAlpha={
-                    threshold.type === 'curvecurator' && threshold.ccCallBy === 'fdr'
-                      ? facetAlpha(upstream.cmp.ccAlpha, rows)
-                      : undefined
-                  }
-                  effectLabels={effectLabelsOf(upCfg)}
-                  effectColors={effectsOf(cfg)}
-                  labelTop={labelCapOn(cfg) ? cfg.labelTop : 0}
-                  style={cfg.style}
-                  // Dragging a guide live-rethresholds the upstream Compare (re-classifies genes).
-                  onThresholdChange={
-                    upId
-                      ? (partial) => useGraph.getState().setCompareThreshold(upId, partial)
-                      : undefined
-                  }
-                />
-              )
-            }}
-          </Built>
-        )}
+              }}
+            </Built>
+          )
+        }}
       </FacetedPlot>
     </div>
   )

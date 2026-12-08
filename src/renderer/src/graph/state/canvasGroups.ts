@@ -2,6 +2,7 @@
  *  results and dashboard slots carried over), adding, removing and reordering a group's plots, and
  *  folding groups. */
 import { type Edge } from '@xyflow/react'
+import { tileId } from '../ids'
 import { childPanelId } from '../results/groups'
 import { categoryOf } from '../registry'
 import type { Getter, GraphState, StoreSet } from '../store'
@@ -57,7 +58,7 @@ export function canvasGroupsSlice(
           : [{ kind: n.data.kind, config: n.data.config }]
       )
       // Each spec's CURRENT dashboard panel id, parallel to `specs`: a group subcard is
-      // `${groupId}::${childId}`; a plain plot is its own node id. Remapped onto the new subcard
+      // `${groupId}/${childId}`; a plain plot is its own node id. Remapped onto the new subcard
       // ids below so the tiles keep their saved grid position/size across the regroup.
       const oldPanelIds = sel.flatMap((n) =>
         n.data.kind === 'plotGroup'
@@ -72,7 +73,7 @@ export function canvasGroupsSlice(
       )
       const startId = get().nextId
       const children = toChildren(specs, startId)
-      const groupId = `plotGroup-${startId + specs.length}`
+      const groupId = tileId(startId + specs.length)
       const layoutRemap = new Map<string, string>()
       children.forEach((c, i) => layoutRemap.set(oldPanelIds[i], childPanelId(groupId, c.id)))
       // Anchor the group at the top-left-most selected tile.
@@ -124,7 +125,7 @@ export function canvasGroupsSlice(
       const addEdges: Edge[] = []
       const removeIds = new Set<string>()
       // Each subcard becomes its own plot group of one (every visualisation tile is a group); carry
-      // its saved grid slot over by remapping its `${groupId}::${childId}` panel id to the new tile's.
+      // its saved grid slot over by remapping its `${groupId}/${childId}` panel id to the new tile's.
       const layoutRemap = new Map<string, string>()
       // Each plot's run result follows it to its new tile.
       const resultRemap = new Map<string, string>()
@@ -132,7 +133,7 @@ export function canvasGroupsSlice(
         const upstream = edges.find((e) => e.target === g.id)?.source
         const kids = (g.data.config as PlotGroupConfig).children
         kids.forEach((c, i) => {
-          const nid = `plotGroup-${nextId++}`
+          const nid = tileId(nextId++)
           addNodes.push(
             makeGroupNode(nid, { x: g.position.x + i * 28, y: g.position.y + i * 46 }, [
               { ...c, config: structuredClone(c.config) }

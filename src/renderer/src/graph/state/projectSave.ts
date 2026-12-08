@@ -7,6 +7,7 @@ import type { Getter, GraphState, StoreSet } from '../store'
 import { buildTemplate, serializeTemplate, TEMPLATE_EXT } from '../project/template'
 import { syncActiveSlot } from './shared'
 import { applyDiskLayout } from './projectDisk'
+import { buildMethods, methodsSheet } from '../methods/summary'
 import {
   buildProjectFile,
   layoutWarning,
@@ -22,7 +23,12 @@ export function projectSaveSlice(
   get: Getter
 ): Pick<
   GraphState,
-  'clearSaveError' | 'saveProject' | 'saveProjectAs' | 'saveTemplate' | 'newFromTemplate'
+  | 'clearSaveError'
+  | 'saveProject'
+  | 'saveProjectAs'
+  | 'saveTemplate'
+  | 'newFromTemplate'
+  | 'exportMethods'
 > {
   return {
     clearSaveError: () => set({ saveError: null, saveWarning: null }),
@@ -58,6 +64,24 @@ export function projectSaveSlice(
       const name = (path.split(/[/\\]/).pop() ?? 'project').replace(/\.omicexplorer$/i, '')
       syncActiveSlot(get, set)
       const prevPath = get().projectPath
+      // A folder that points into the session scratch (an example project's) would leave its data
+      // there, removed on quit: on the first save it moves next to the project file — its input
+      // files are in the project's data folder (scratch/<folder id>), which the save takes along.
+      if (!prevPath) {
+        const scratch = get().scratchRoot
+        const here = path.replace(/[/\\][^/\\]*$/, '')
+        const inScratch = (p: string): boolean =>
+          !!scratch &&
+          (p === scratch || p.startsWith(`${scratch}/`) || p.startsWith(`${scratch}\\`))
+        if (get().folders.some((f) => f.path && inScratch(f.path))) {
+          set({
+            folders: get().folders.map((f) =>
+              f.path && inScratch(f.path) ? { ...f, path: here } : f
+            )
+          })
+          if (get().dataDir && inScratch(get().dataDir as string)) set({ dataDir: here })
+        }
+      }
       set({ projectPath: path, projectName: name })
       set({ saving: true })
       let warnings: string[]
@@ -100,6 +124,48 @@ export function projectSaveSlice(
         await window.api.saveProject(path, serializeTemplate(tpl))
       } catch (err) {
         set({ saveError: saveErrorText(err) })
+        return false
+      }
+      return true
+    },
+    exportMethods: async () => {
+      // the window opens in the project's folder (beside its .omicexplorer file); an unsaved
+      // project has none, so it opens where the system last saved
+      const file = `${get().projectName} methods.xlsx`
+      const at = get().projectPath
+      const cutAt = at ? Math.max(at.lastIndexOf('/'), at.lastIndexOf('\\')) : -1
+      const path = await window.api.pickSavePath({
+        defaultPath: cutAt >= 0 ? `${at!.slice(0, cutAt + 1)}${file}` : file,
+        ext: 'xlsx',
+        typeName: 'Excel workbook'
+      })
+      if (!path) return false
+      syncActiveSlot(get, set)
+      const app = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null
+      const cut = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'))
+      const sheet = methodsSheet(buildMethods(get().folders, app), {
+        project: get().projectName,
+        app
+      })
+      try {
+        const res = await window.api.exportTables({
+          baseDir: path.slice(0, cut),
+          format: 'xlsx',
+          items: [
+            {
+              relPath: path.slice(cut + 1),
+              sheetName: 'Methods',
+              columns: sheet.columns,
+              rows: sheet.rows,
+              layout: sheet.styles
+            }
+          ]
+        })
+        if (res.errors.length) throw new Error(res.errors.join('; '))
+      } catch (err) {
+        set({
+          saveError: `Couldn't export the methods: ${reportError(err, { where: 'export-methods' })}`
+        })
         return false
       }
       return true

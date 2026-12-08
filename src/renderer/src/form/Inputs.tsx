@@ -4,7 +4,7 @@
  */
 import type { CSSProperties, ReactNode } from 'react'
 
-import { canConnect, maxInputsFor, plotLabel, wiredKindOf } from '../graph/registry'
+import { canConnect, maxInputsFor, stepTitle, wiredKindOf } from '../graph/registry'
 import { eligibleInputs } from '../graph/canvas/sequence'
 import { useGraph } from '../graph/store'
 import { isStep, type StepNode } from '../graph/types'
@@ -36,6 +36,23 @@ function Inputs({ node }: { node: StepNode }): ReactNode {
         !!n && canConnect(wiredKindOf({ nodes, edges }, n.id) ?? n.data.kind, kind)
     )
 
+  // Each step by its title; two that share one are numbered in the form's order ("Compare #2").
+  const titles = new Map<string, string>()
+  const seen = new Map<string, number>()
+  const all = order.map((s) => byId.get(s)!)
+  for (const n of all) {
+    const t = stepTitle(n)
+    seen.set(t, (seen.get(t) ?? 0) + 1)
+    titles.set(n.id, t)
+  }
+  const nth = new Map<string, number>()
+  for (const n of all) {
+    const t = titles.get(n.id)!
+    if (seen.get(t)! < 2) continue
+    nth.set(t, (nth.get(t) ?? 0) + 1)
+    titles.set(n.id, `${t} #${nth.get(t)}`)
+  }
+
   const slots: (string | null)[] = [...incoming.map((e) => e.source)]
   if (slots.length < cap) slots.push(null) // one empty slot to add the next input
 
@@ -53,7 +70,7 @@ function Inputs({ node }: { node: StepNode }): ReactNode {
               ...(src ? [{ value: '', label: '— remove —' }] : []),
               ...eligible.map((n) => ({
                 value: n.id,
-                label: `${plotLabel(n.data.kind, n.data.config)} · ${n.id}`
+                label: titles.get(n.id) ?? stepTitle(n)
               }))
             ]}
             onChange={(next) => {

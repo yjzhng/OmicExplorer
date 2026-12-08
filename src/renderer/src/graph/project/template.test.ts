@@ -169,6 +169,58 @@ describe('templates', () => {
     expect(t.geneSets?.map((g) => g.name)).toEqual(['Hits'])
   })
 
+  it('keeps each setting by its role, wherever the tile is', () => {
+    const d = doc()
+    const pca = {
+      ...NODE_SPECS.pca.defaultConfig(),
+      method: 'umap',
+      clusterK: 4,
+      display: 'centroid'
+    }
+    d.nodes.push({ id: 'pca-5', position: { x: 4, y: 0 }, data: { kind: 'pca', config: pca } })
+    const std = d.nodes.find((n) => n.id === 'std-2')!.data
+    std.config = { ...std.config, logTransform: 'log2', logDisplay: 'plain' } as typeof std.config
+    const p = project()
+    p.folders[0].workflows[0].doc = d
+    const only = (analysis: boolean, plotSettings: boolean): WorkflowDoc =>
+      buildTemplate(p, { ...DEFAULT_TEMPLATE_SECTIONS, analysis, plotSettings }, 'T').folders[0]
+        .workflows[0].doc
+    const fresh = NODE_SPECS.pca.defaultConfig()
+    // analysis without display: a plot's own computation stays, its look goes
+    const a = only(true, false)
+    expect(nodeCfg<typeof pca>(a, 'pca-5')).toEqual(
+      expect.objectContaining({ method: 'umap', clusterK: 4, display: fresh.display })
+    )
+    // and a step's display setting goes with the display settings, its analysis stays
+    expect(nodeCfg<Record<string, unknown>>(a, 'std-2')).toEqual(
+      expect.objectContaining({ logTransform: 'log2' })
+    )
+    expect(nodeCfg<Record<string, unknown>>(a, 'std-2').logDisplay).toBeUndefined()
+    // display without analysis: the reverse
+    const v = only(false, true)
+    expect(nodeCfg<typeof pca>(v, 'pca-5')).toEqual(
+      expect.objectContaining({
+        method: fresh.method,
+        clusterK: fresh.clusterK,
+        display: 'centroid'
+      })
+    )
+    expect(nodeCfg<Record<string, unknown>>(v, 'std-2')).toEqual(
+      expect.objectContaining({ logDisplay: 'plain' })
+    )
+  })
+
+  it('always keeps what a tile is: a Response plot stays over its own condition', () => {
+    const d = doc()
+    const dr = { ...NODE_SPECS.dr.defaultConfig(), axis: 'time' }
+    d.nodes.push({ id: 'dr-5', position: { x: 4, y: 0 }, data: { kind: 'dr', config: dr } })
+    const p = project()
+    p.folders[0].workflows[0].doc = d
+    const none = { analysis: false, importMapping: false, plotLayout: false, plotSettings: false }
+    const t = buildTemplate(p, { ...DEFAULT_TEMPLATE_SECTIONS, ...none }, 'T')
+    expect(nodeCfg<{ axis: string }>(t.folders[0].workflows[0].doc, 'dr-5').axis).toBe('time')
+  })
+
   it('opens as a new project with folders waiting for data', () => {
     const t = buildTemplate(project(), DEFAULT_TEMPLATE_SECTIONS, 'T')
     const p = projectFromTemplate(serializeTemplate(t))

@@ -33,7 +33,9 @@
  */
 import type { ConditionKey } from '../engine'
 import type { CompareConfig } from '../graph/config/compare'
+import type { SettingRoles } from '../graph/config/roles'
 import type { NodeCategory, NodeConfig, NodeConfigMap, NodeKind, NodeResult } from '../graph/types'
+import type { MethodRow, MethodsInput } from '../graph/methods/types'
 
 /** The kinds of data that flow along an edge (see the table above). */
 export type DataContract = 'import' | 'quantity' | 'comparison' | 'curves' | 'contrast'
@@ -144,6 +146,13 @@ export interface NodeSpec<K extends NodeKind = NodeKind> {
   requirement?(u: UpstreamFacts, config: unknown): string | null
   /** a plot's facts (plots only) */
   plot?: PlotFacts
+  /** the settings that change what it computes, as a methods section states them, defaults spelled
+   *  out (graph/methods). Unset: it computes nothing of its own (a view of its input). `inputs`:
+   *  its wired inputs, for a step whose settings pick among them by id (Contrast). */
+  methods?(config: unknown, inputs?: MethodsInput[]): MethodRow[]
+  /** every setting's role — data, import, analysis or look (graph/config/roles.ts): how a
+   *  template keeps them and what a methods section may read */
+  roles: SettingRoles<NodeConfigMap[K]>
 }
 
 /** Declare a kind's spec. A plot's settings never make its result stale unless it says so (a

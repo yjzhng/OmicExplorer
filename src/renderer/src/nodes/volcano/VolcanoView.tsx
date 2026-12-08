@@ -66,7 +66,7 @@ export function VolcanoView({
    *  placement layer keep as many as fit */
   labelTop?: number
   /** the compare's threshold — drives the guide geometry: linear (vertical FC + horizontal stat
-   *  lines) vs non-linear SAM (a single curved boundary). Falls back to linear when absent. */
+   *  lines) vs hyperbolic (a single curved boundary). Falls back to linear when absent. */
   threshold?: ThresholdConfig
   /** when set, the guide lines become draggable; a drag commits the moved boundary back as a
    *  threshold patch (fcLow/fcHigh/statMin), which live-reclassifies the genes. */
@@ -228,7 +228,7 @@ export function VolcanoView({
     const xFarHi = xHi + xPad + FAR * (xHi - xLo + 2 * xPad)
     const yFar = yMax * 1.08 * (FAR + 1)
 
-    // Guide geometry follows the threshold TYPE. Non-linear (SAM): a hyperbola boundary
+    // Guide geometry follows the threshold TYPE. Hyperbolic ('non-linear'): the boundary
     //   stat = P_lim + b/(|log₂FC| − FC_lim)     (stored as statMin=P_lim, s0=−FC_lim)
     // defined by three draggable anchors — the P asymptote (a horizontal floor line), the FC
     // asymptote (two vertical wall lines at ±FC_lim), and a `b` handle sitting on the curve one
@@ -258,7 +258,7 @@ export function VolcanoView({
       const asym = -s0v // FC asymptote |FC| = −s0 (positive in the normal FC-limit regime)
       const asymL = -s0L
       const xRight = xFarHi
-      // Build the SAM boundary path for a given b (uses the actual s0, so it matches applyThreshold).
+      // Build the hyperbolic boundary path for a given b (uses the actual s0, so it matches applyThreshold).
       // Sample the RIGHT branch from where the curve meets the plot top (avoiding the blow-up near the
       // asymptote) out to the edge, never left of x=0; the LEFT branch mirrors it. Re-sampling on each
       // preview (not scaling a snapshot) keeps the drag preview matching the committed shape.

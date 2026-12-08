@@ -35,8 +35,6 @@ export function PanelBody(props: PanelBodyProps): ReactNode {
   const ctx = usePlotContext(props)
   const { kind, child, node, results, upId, selectedOnly, genes, facetSel } = ctx
 
-  if (SUBSET_TOGGLE_KINDS.has(kind) && selectedOnly && genes.length === 0)
-    return <Empty text="No genes selected — pick genes in the gene menu or click them in a plot." />
   // A plot is viewed from its run (graph/run/plotRun.ts) — what the canvas shows green. Until it has
   // run, the tile says why it isn't drawn: not run yet, running, or the reason its run failed (a
   // requirement the upstream data doesn't meet, no species …).
@@ -58,6 +56,8 @@ export function PanelBody(props: PanelBodyProps): ReactNode {
         />
       )
   }
+  if (SUBSET_TOGGLE_KINDS.has(kind) && selectedOnly && genes.length === 0)
+    return <Empty text="No genes selected — pick genes in the gene menu or click them in a plot." />
   // A 2-way ANOVA's two plot sets, each following the group's `show` pick: the overall 2×2 fold
   // changes (the directional plots) and the factors (variance, interaction). A tile of the other set
   // says so rather than drawing the wrong rows.

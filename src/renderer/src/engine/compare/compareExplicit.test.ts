@@ -13,10 +13,57 @@ import { previewCompare } from './comparePreview'
 import { runCompare } from './compareExplicit'
 import { runDirect } from './direct'
 import { runVehNorm } from './compare'
+import { DEFAULT_THRESHOLD } from '../stats/stats'
 import type { CompareResultRow, StandardRow } from '../types'
 
 const byDose = (rows: CompareResultRow[]): Map<number | null, CompareResultRow> =>
   new Map(rows.map((r) => [r.dose, r]))
+
+it('masks incomplete t-test calls without changing p-values or FDR', () => {
+  const rows: StandardRow[] = ['complete', 'partial'].flatMap((uniqID) =>
+    ['Drug', 'Control'].flatMap((cmpd) =>
+      [1, 2, 3, 4].map((rep) => ({
+        uniqID,
+        cmpd,
+        cell: '',
+        dose: null,
+        time: null,
+        rep,
+        value:
+          uniqID === 'partial' && rep === 3 && cmpd === 'Drug'
+            ? null
+            : (cmpd === 'Drug' ? 16 : 1) * (1 + rep / 10)
+      }))
+    )
+  )
+  const input = {
+    rows,
+    num: { cmpd: ['Drug'] },
+    den: { cmpd: ['Control'] },
+    match: [],
+    activeConditions: ['cmpd' as const],
+    numericConditions: []
+  }
+  const threshold = { ...DEFAULT_THRESHOLD, statType: 'pP' as const }
+  const off = runCompare({ ...input, threshold }).rows
+  const filter = { ...threshold, validFilter: true }
+  const { rows: on, replicateGroupSize } = runCompare({ ...input, threshold: filter })
+  expect(replicateGroupSize).toBe(4)
+  expect(off.find((r) => r.uniqID === 'partial')).toMatchObject({
+    signf: true,
+    coverage: { count: 3, fraction: 0.75 }
+  })
+  expect(on).toEqual(
+    off.map((r) => (r.uniqID === 'partial' ? { ...r, signf: false, effect: 'none' } : r))
+  )
+  for (const cutoff of [
+    { validFilterUnit: 'count' as const, validFilterCount: 3 },
+    { validFilterUnit: 'pct' as const, validFilterPct: 75 }
+  ]) {
+    expect(runCompare({ ...input, threshold: { ...filter, ...cutoff } }).rows).toEqual(off)
+  }
+  expect(runCompare({ ...input, threshold: { ...filter, validFilterPct: 76 } }).rows).toEqual(on)
+})
 
 describe('runCompare parity with runDirect (match all)', () => {
   const row = (

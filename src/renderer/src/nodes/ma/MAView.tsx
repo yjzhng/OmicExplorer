@@ -55,8 +55,8 @@ export function MAView({
   effectLabels?: EffectLabels
   /** the upstream Compare's effect colours — what each group's automatic colour follows */
   effectColors?: EffectColors
-  /** upstream compare uses a non-linear (SAM) threshold — hide the fold-change guide lines, which
-   *  imply a fixed FC cutoff that SAM doesn't have (SAM depends on the stat, absent from MA axes). */
+  /** upstream compare uses a hyperbolic ('non-linear') threshold — hide the fold-change guide lines, which
+   *  imply a fixed FC cutoff it doesn't have (its FC cutoff depends on the stat, absent from MA axes). */
   samThreshold?: boolean
   /** when set (linear mode only), the fold-change lines drag to update the SHARED compare threshold —
    *  the same fcLow/fcHigh volcano uses — so MA and volcano stay in sync. */

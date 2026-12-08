@@ -144,7 +144,7 @@ export function pasteTiles(
     return id
   }
   const ids = new Map<string, string>()
-  for (const n of clip.nodes) ids.set(n.id, mint(n.kind))
+  for (const n of clip.nodes) ids.set(n.id, mint('tile'))
   const x0 = Math.min(...clip.nodes.map((n) => n.position.x))
   const y0 = Math.min(...clip.nodes.map((n) => n.position.y))
   const layouts: Record<string, PanelLayoutItem[]> = {}
@@ -162,7 +162,7 @@ export function pasteTiles(
     if (n.kind === 'plotGroup') {
       const src = (config as unknown as PlotGroupConfig).children
       const children = src.map((c): PlotChild => ({
-        id: mint('sub'),
+        id: mint('plot'),
         kind: c.kind,
         config: c.config
       }))

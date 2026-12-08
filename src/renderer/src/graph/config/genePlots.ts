@@ -79,6 +79,9 @@ export interface BarConfig {
   yScale?: 'global' | 'gene'
   /** the conditions along the axis: natural by condition (default) or the data's own order */
   sampleOrder?: SampleOrder
+  /** off a Contrast: the condition along the axis (the others on the context switches); unset or
+   *  not one its contexts differ by = contrastBarAxis' default */
+  axis?: ConditionKey
   /** which settings the tile surfaces as quick-access switch bars (unset = all) */
   quick?: QuickAccess
   /** each replicate drawn as a dot over its bar (on for a new tile — the spec's default) */

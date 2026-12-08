@@ -4,7 +4,7 @@
  *  export into a flat list of render jobs (spec × facet × all/selected). No React imports. */
 import type { Edge } from '@xyflow/react'
 
-import { contextOf, facetCompareRows, facetDims, facetPaired } from '../engine'
+import { contextOf, contrastBarAxis, facetCompareRows, facetDims, facetPaired } from '../engine'
 import type { ConditionKey, ContextRow } from '../engine'
 import { type NodeKind, type NodeResult, numericOfResult } from '../graph/types'
 import type { ExportSpec } from './specs'
@@ -22,7 +22,9 @@ const FACETED_KINDS = new Set<NodeKind>([
   'response',
   'bubble',
   'dumbbell',
-  'scatter'
+  'scatter',
+  // off a Contrast: a file per feature and context but its axis (off Clean data: one file)
+  'geneBar'
 ])
 
 export interface FacetView {
@@ -53,9 +55,18 @@ export function facetViews(
         ? contextOf(upstream.ctr).rows
         : null
   if (!rows) return SINGLE
-  // DR/bubble consume one condition as their axis, so it isn't a facet dimension.
+  // DR/bubble — and a bar off a Contrast — consume one condition as their axis, so it isn't a
+  // facet dimension (the bar's: the one it resolves to, none when its contexts are one).
+  const barAxis =
+    kind === 'geneBar'
+      ? contrastBarAxis(rows, numericOfResult(upstream), (config as { axis?: ConditionKey }).axis)
+      : undefined
   const exclude =
-    kind === 'dr' || kind === 'bubble' ? [(config as { axis: ConditionKey }).axis] : undefined
+    kind === 'dr' || kind === 'bubble'
+      ? [(config as { axis: ConditionKey }).axis]
+      : barAxis
+        ? [barAxis]
+        : undefined
   const dims = facetDims(rows, exclude)
   if (dims.length === 0) return SINGLE
   // One-sided contrast tuples (outer-join rows with nothing to pair) are greyed out in the

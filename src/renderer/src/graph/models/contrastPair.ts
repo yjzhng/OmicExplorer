@@ -70,7 +70,7 @@ function potencyLabel(linear: boolean, axis: ConditionKey, units: CondUnits | un
 }
 
 /** A Compare threshold's fold-change limits, [up, down], as its Statistic panel shows them: a
- *  linear (or CurveCurator) cutoff's fcHigh / fcLow; a SAM curve's asymptote FC_lim (stored as
+ *  linear (or CurveCurator) cutoff's fcHigh / fcLow; a hyperbolic boundary's asymptote FC_lim (stored as
  *  s0 = −FC_lim, the down side's s0Down while asymmetric) — its fcHigh / fcLow are unused there.
  *  SAM's permutation FDR has none. */
 function fcLimits(t: ThresholdConfig | undefined): [number | undefined, number | undefined] {

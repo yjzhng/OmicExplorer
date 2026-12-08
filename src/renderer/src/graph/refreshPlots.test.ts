@@ -69,6 +69,52 @@ describe('refreshing the plots below a step', () => {
 })
 
 describe('plots waiting their turn', () => {
+  it.each([
+    ['done', false],
+    ['error', false],
+    ['error', true]
+  ] as const)(
+    'queues standalone and grouped plots during a Compare rerun (%s, previously run: %s)',
+    async (outcome, previouslyRun) => {
+      const standalone = group('solo', [])
+      standalone.data = { ...standalone.data, kind: 'volcano', config: {} } as GraphNode['data']
+      wire([group('a', ['volcano', 'heatmap']), standalone])
+      if (previouslyRun) await useGraph.getState().refreshDownstream('cmp')
+      const { runNode } = useGraph.getState()
+      let finishCompare!: () => void
+      const compare = new Promise<void>((resolve) => {
+        finishCompare = resolve
+      })
+      useGraph.setState({
+        runNode: async (id) => {
+          if (id !== 'cmp') return runNode(id)
+          await compare
+          if (outcome === 'done') useGraph.getState().invalidateDownstream(id)
+          useGraph.setState(({ nodes }) => ({
+            nodes: nodes.map((n) =>
+              n.id === id && n.type === 'step' ? { ...n, data: { ...n.data, status: outcome } } : n
+            )
+          }))
+        }
+      })
+      const run = useGraph.getState().rerunFrom('cmp')
+      const soloStatus = () => useGraph.getState().nodes.find((n) => n.id === 'solo')?.data.status
+      try {
+        expect(plotStatuses('a')).toEqual(['running', 'running'])
+        expect(soloStatus()).toBe('running')
+        expect(['a/a-0', 'a/a-1', 'solo'].every(isQueuedRun)).toBe(true)
+      } finally {
+        finishCompare()
+        await run
+        useGraph.setState({ runNode })
+      }
+      const status = outcome === 'done' || previouslyRun ? 'done' : 'idle'
+      expect(plotStatuses('a')).toEqual([status, status])
+      expect(soloStatus()).toBe(status)
+      expect(['a/a-0', 'a/a-1', 'solo'].some(isQueuedRun)).toBe(false)
+    }
+  )
+
   it('show as queued — not "not run yet" — until their turn, then run', async () => {
     wire([group('a', ['volcano', 'heatmap']), group('b', ['volcano'])])
     const run = useGraph.getState().refreshDownstream('cmp')

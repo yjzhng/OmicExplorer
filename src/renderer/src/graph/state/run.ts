@@ -19,6 +19,7 @@ import {
   type StepStatus
 } from '../types'
 import { withChildStatuses } from './shared'
+import { stampRun } from '../methods/stamp'
 
 /** The runs waiting on a running input (by node id, or a group's subcard key — see waitForInputs):
  *  stopping one only stands it down, it doesn't cancel the engine (that's the input's run). */
@@ -63,7 +64,7 @@ export const isQueuedRun = (key: string): boolean => waitingRuns.has(key)
 export const plotRunSeq = new Map<string, number>()
 /** The steps whose downstream is being refreshed (refreshDownstream), each flagged when another
  *  refresh was asked for meanwhile. */
-export const refreshing = new Map<string, { again: boolean }>()
+export const refreshing = new Map<string, { again: boolean; rerun: boolean }>()
 /** The target runs in progress (runTargets): what each still runs for, the step it's on, and
  *  whether it was stopped. */
 interface TargetRun {
@@ -142,24 +143,31 @@ export function runSlice(
   /** Queue these plots' runs: each shown as running while it waits its turn (as a step queued by
    *  Run shows), so it reads as part of the run and offers no Run of its own — a click on one would
    *  run it now and again when its turn came. A group tile: each plot its run will run. Not those
-   *  running already, nor those done (their charts stay up until their turn re-runs them). Returns
+   *  running already. Done plots keep their charts unless an upstream run will clear them. Returns
    *  how to put back what's still queued at the end (never reached: stopped, or below a failure) —
    *  as it was. */
   const queueRuns = (
-    ids: string[]
+    ids: string[],
+    invalidated: ReadonlySet<string> = new Set()
   ): { unqueue: () => void; groups: Set<string>; steps: Set<string> } => {
-    const steps: string[] = []
+    const steps = new Map<string, { status: StepStatus; error?: string }>()
     const plots = new Map<string, Map<string, { status: StepStatus; error?: string }>>()
     for (const id of ids) {
       const n = get().nodes.find((x) => x.id === id)
       if (!n || !isStep(n) || !runsIn(get(), id)) continue
       if (n.data.kind === 'plotGroup') {
         const prev = new Map<string, { status: StepStatus; error?: string }>()
-        for (const c of groupTodo(n)) {
+        const children = invalidated.has(id)
+          ? (n.data.config as PlotGroupConfig).children
+          : groupTodo(n)
+        for (const c of children) {
           const k = plotResultKey(id, c.id)
-          // running, or queued already (by the run that reaches this group: it puts those back);
-          // or done — its chart stays up until its turn re-runs it
-          if (c.status === 'running' || c.status === 'done' || waitingRuns.has(k)) continue
+          if (
+            c.status === 'running' ||
+            (c.status === 'done' && !invalidated.has(id)) ||
+            waitingRuns.has(k)
+          )
+            continue
           waitingRuns.add(k)
           prev.set(c.id, { status: c.status ?? 'idle', error: c.error })
         }
@@ -167,17 +175,18 @@ export function runSlice(
       } else if (
         categoryOf(n.data.kind) === 'plotting' &&
         n.data.status !== 'running' &&
-        n.data.status !== 'done'
+        (n.data.status !== 'done' || invalidated.has(id)) &&
+        !waitingRuns.has(id)
       ) {
         waitingRuns.add(id)
-        steps.push(id)
+        steps.set(id, { status: n.data.status, error: n.data.error })
       }
     }
-    if (steps.length || plots.size)
+    if (steps.size || plots.size)
       set((s) => ({
         nodes: s.nodes.map((n) => {
           if (!isStep(n)) return n
-          if (steps.includes(n.id))
+          if (steps.has(n.id))
             return { ...n, data: { ...n.data, status: 'running', error: undefined } }
           const prev = plots.get(n.id)
           return prev
@@ -190,7 +199,7 @@ export function runSlice(
         })
       }))
     const unqueue = (): void => {
-      const backSteps = steps.filter((id) => waitingRuns.delete(id))
+      const backSteps = new Set([...steps.keys()].filter((id) => waitingRuns.delete(id)))
       const backPlots = new Map<string, Map<string, { status: StepStatus; error?: string }>>()
       for (const [gid, prev] of plots) {
         const left = new Map(
@@ -198,24 +207,26 @@ export function runSlice(
         )
         if (left.size) backPlots.set(gid, left)
       }
-      if (!backSteps.length && !backPlots.size) return
+      if (!backSteps.size && !backPlots.size) return
+      const restore = (key: string, old: { status: StepStatus; error?: string }) =>
+        old.status === 'done' && !get().results[key] ? { status: 'idle' as const } : old
       set((s) => ({
         nodes: s.nodes.map((n) => {
           if (!isStep(n)) return n
-          if (backSteps.includes(n.id) && n.data.status === 'running')
-            return { ...n, data: { ...n.data, status: 'idle', error: undefined } }
+          if (backSteps.has(n.id) && n.data.status === 'running')
+            return { ...n, data: { ...n.data, ...restore(n.id, steps.get(n.id)!) } }
           const prev = backPlots.get(n.id)
           return prev
             ? withChildStatuses(n, (c) =>
                 prev.has(c.id) && c.status === 'running'
-                  ? prev.get(c.id)!
+                  ? restore(plotResultKey(n.id, c.id), prev.get(c.id)!)
                   : { status: c.status ?? 'idle', error: c.error }
               )
             : n
         })
       }))
     }
-    return { unqueue, groups: new Set(plots.keys()), steps: new Set(steps) }
+    return { unqueue, groups: new Set(plots.keys()), steps: new Set(steps.keys()) }
   }
   /** Whether a queued run is still queued — not taken out of the run by its Stop meanwhile. */
   const stillQueued = (id: string): boolean => {
@@ -226,6 +237,76 @@ export function runSlice(
           (c) => c.status === 'running' && waitingRuns.has(plotResultKey(id, c.id))
         )
       : n.data.status === 'running'
+  }
+  /** Queue the plots before an upstream rerun starts, and release any it never reaches. */
+  const refreshOnce = async (id: string, rerun: boolean): Promise<void> => {
+    const { nodes, edges } = get()
+    const downstream = downstreamOf(id, edges)
+    // The node list keeps every step after its inputs (sortStepsByWiring), so its order runs
+    // each downstream step after what it reads.
+    // Below a failed step, steps would only fail too, so they're skipped — but a failed plot
+    // skips nothing (nothing reads from it), and the other branches still run (as runAll).
+    const skipped = new Set<string>()
+    // The plots it will reach shown as queued meanwhile (queueRuns) — not "not run yet" with a
+    // Run that would run them now and again when their turn came.
+    const order = nodes.filter((n) => downstream.has(n.id)).map((n) => n.id)
+    // A processing run can clear the plots below it, even when they still have charts now.
+    const invalidated = rerun ? downstream : new Set<string>()
+    if (!rerun)
+      for (const n of nodes)
+        if (
+          downstream.has(n.id) &&
+          isStep(n) &&
+          categoryOf(n.data.kind) !== 'plotting' &&
+          runsIn(get(), n.id)
+        )
+          for (const nid of downstreamOf(n.id, edges)) invalidated.add(nid)
+    const q = queueRuns(order, invalidated)
+    try {
+      if (rerun) {
+        await get().runNode(id)
+        if (get().nodes.find((n) => n.id === id && isStep(n))?.data.status !== 'done') return
+      }
+      for (const nid of order) {
+        if (skipped.has(nid)) continue
+        const kind = get().nodeKind(nid)
+        if (!kind || !runsIn(get(), nid)) continue
+        // a plot queued here: its turn — unless its Stop took it out meanwhile (a group's plots
+        // leave their marks for its own run, which takes them in turn)
+        if (q.steps.has(nid) && waitingRuns.delete(nid) && !stillQueued(nid)) continue
+        if (q.groups.has(nid) && !stillQueued(nid)) continue
+        await get().runNode(nid)
+        if (
+          categoryOf(kind) !== 'plotting' &&
+          get().nodes.find((x) => x.id === nid && isStep(x))?.data.status === 'error'
+        )
+          for (const d of downstreamOf(nid, get().edges)) skipped.add(d)
+      }
+    } finally {
+      q.unqueue()
+    }
+  }
+
+  const refresh = async (id: string, rerun: boolean): Promise<void> => {
+    // Coalesce edits while a refresh is running so the latest settings are applied in order.
+    const busy = refreshing.get(id)
+    if (busy) {
+      busy.again = true
+      busy.rerun ||= rerun
+      return
+    }
+    const state = { again: false, rerun }
+    refreshing.set(id, state)
+    try {
+      do {
+        state.again = false
+        const runSource = state.rerun
+        state.rerun = false
+        await refreshOnce(id, runSource)
+      } while (state.again)
+    } finally {
+      refreshing.delete(id)
+    }
   }
   return {
     runNode: async (id) => {
@@ -259,7 +340,10 @@ export function runSlice(
       // A finished run stores new results, and results are saved in the project — so it's an unsaved
       // change: without marking it, Save stayed disabled ("All changes saved") after a run, and
       // closing didn't offer to save.
-      const setStatus = (status: NodeData['status'], error?: string, note?: string) =>
+      // The settings this run reads, recorded on its result when it finishes (runStamp).
+      const runConfig = node.data.config
+      const setStatus = (status: NodeData['status'], error?: string, note?: string) => {
+        if (status === 'done') stampRun(get().results[id], runConfig)
         set((s) => {
           // a run ended (or restarted): its progress goes
           const { [id]: _gone, ...progress } = s.progress
@@ -272,6 +356,7 @@ export function runSlice(
             ...(status === 'done' ? { dirty: true } : {})
           }
         })
+      }
       // the engine's progress for this run, while it's still the one running
       const onProgress = (p: Progress): void =>
         set((s) =>
@@ -325,6 +410,7 @@ export function runSlice(
           )
           if (get().nodes.find((n) => n.id === id)?.data.status !== 'running') return // cancelled
           if (plotRunSeq.get(id) !== seq) return // superseded by a newer run of this plot
+          stampRun(r, runConfig)
           set((s) => ({ results: { ...s.results, [id]: r } }))
           setStatus('done')
         } catch (err) {
@@ -458,6 +544,7 @@ export function runSlice(
         )
         if (childOf()?.status !== 'running') return // cancelled
         if (plotRunSeq.get(key) !== seq) return // superseded by a newer run of this plot
+        stampRun(r, child.config)
         set((s) => ({ results: { ...s.results, [key]: r } }))
         setChild('done')
       } catch (err) {
@@ -470,77 +557,9 @@ export function runSlice(
       }
     },
 
-    rerunFrom: async (id) => {
-      await get().runNode(id)
-      if (get().nodes.find((n) => n.id === id && isStep(n))?.data.status !== 'done') return
-      await get().refreshDownstream(id)
-    },
+    rerunFrom: (id) => refresh(id, true),
 
-    refreshDownstream: async (id) => {
-      // Coalesced per step: a drag landing while the last one's refresh still runs doesn't start a
-      // second (two runs of one Contrast could finish out of order) — the running one goes round
-      // once more when done, so the last cutoff always wins.
-      const busy = refreshing.get(id)
-      if (busy) {
-        busy.again = true
-        return
-      }
-      const state = { again: false }
-      refreshing.set(id, state)
-      try {
-        do {
-          state.again = false
-          await refreshOnce()
-        } while (state.again)
-      } finally {
-        refreshing.delete(id)
-      }
-      async function refreshOnce(): Promise<void> {
-        const { edges } = get()
-        const downstream = new Set<string>()
-        let frontier = [id]
-        while (frontier.length) {
-          const next: string[] = []
-          for (const f of frontier)
-            for (const e of edges)
-              if (e.source === f && !downstream.has(e.target)) {
-                downstream.add(e.target)
-                next.push(e.target)
-              }
-          frontier = next
-        }
-        // The node list keeps every step after its inputs (sortStepsByWiring), so its order runs
-        // each downstream step after what it reads.
-        // Below a failed step, steps would only fail too, so they're skipped — but a failed plot
-        // skips nothing (nothing reads from it), and the other branches still run (as runAll).
-        const skipped = new Set<string>()
-        // The plots it will reach shown as queued meanwhile (queueRuns) — not "not run yet" with a
-        // Run that would run them now and again when their turn came.
-        const order = get()
-          .nodes.filter((n) => downstream.has(n.id))
-          .map((n) => n.id)
-        const q = queueRuns(order)
-        try {
-          for (const nid of order) {
-            if (skipped.has(nid)) continue
-            const kind = get().nodeKind(nid)
-            if (!kind || !runsIn(get(), nid)) continue
-            // a plot queued here: its turn — unless its Stop took it out meanwhile (a group's plots
-            // leave their marks for its own run, which takes them in turn)
-            if (q.steps.has(nid) && waitingRuns.delete(nid) && !stillQueued(nid)) continue
-            if (q.groups.has(nid) && !stillQueued(nid)) continue
-            await get().runNode(nid)
-            if (
-              categoryOf(kind) !== 'plotting' &&
-              get().nodes.find((x) => x.id === nid && isStep(x))?.data.status === 'error'
-            )
-              for (const d of downstreamOf(nid, get().edges)) skipped.add(d)
-          }
-        } finally {
-          q.unqueue()
-        }
-      }
-    },
+    refreshDownstream: (id) => refresh(id, false),
 
     runTargets: async (ids) => {
       const g = get()

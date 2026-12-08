@@ -2,10 +2,12 @@
 import type { MAConfig } from '../../graph/config/pointPlots'
 import { defineSpec } from '../contract'
 import { anova, NO_GROUP_MEANS } from '../kit/requirements'
+import { maRoles } from './roles'
 
 export const maSpec = defineSpec<'ma'>({
   kind: 'ma',
   label: 'MA',
+  roles: maRoles,
   category: 'plotting',
   input: { accepts: ['comparison'] },
   output: null,

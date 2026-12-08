@@ -4,7 +4,7 @@
  * per-organism interaction files. Version-stamped so a stale entry can be refreshed against the
  * live source, but otherwise served offline.
  *
- *   <userData>/reference-cache/uniprot/store.json           accession → { fields, release }
+ *   <userData>/reference-cache/uniprot/store.json           accession → { fields, release, src }
  *   <userData>/reference-cache/string/<taxon>/manifest.json { version }
  *   <userData>/reference-cache/string/<taxon>/links.v<ver>.tsv
  *   <userData>/reference-cache/string/<taxon>/info.v<ver>.tsv

@@ -11,6 +11,7 @@ import type { StatusKind } from '../../../ui/controls/StatusNote'
 import { stringTaxon } from '../../kit/requirements'
 import { colsForIds, sourceIds } from './annotationFields'
 import { activeFiltersOf, rowPasses } from './keptRows'
+import { keptProvenance } from './provenance'
 
 export async function fetchAnnotations({
   selectedIds,
@@ -84,13 +85,18 @@ export async function fetchAnnotations({
       res.keggCategories && Object.keys(res.keggCategories).length
         ? { ...annotations?.keggCategories, ...res.keggCategories }
         : annotations?.keggCategories
+    // A source fetched now replaces its earlier record; one not asked for this time keeps it, while
+    // its columns are kept.
+    const fields = colsForIds(selectedIds)
+    const provenance = keptProvenance({ ...annotations?.provenance, ...res.provenance }, fields)
     save({
       source: 'uniprot',
-      fields: colsForIds(selectedIds),
+      fields,
       byId,
       taxon,
       keggOrg,
-      keggCategories
+      keggCategories,
+      ...(Object.keys(provenance).length ? { provenance } : null)
     })
     const n = Object.keys(byId).length
     const sp = taxon ? ` • species taxon ${taxon}` : ''

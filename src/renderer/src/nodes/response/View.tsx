@@ -7,6 +7,7 @@ import {
   condLabel,
   distinctOf,
   holderWhereNested,
+  rowsOfGene,
   shiftReference,
   someNested
 } from '../../engine'
@@ -246,7 +247,7 @@ export function responseView(v: ViewContext): ReactNode {
               <FacetedPlot numeric={numeric} rows={{ of: surfaces }} facetSel={facetSel}>
                 {(rows, facetKey) => (
                   <ResponseSurfaceView
-                    row={rows.find((r) => r.uniqID === gene)}
+                    row={rowsOfGene(rows, gene)[0]}
                     model={modelViewOf(upCompareCfg)}
                     dim={dim}
                     show={show}

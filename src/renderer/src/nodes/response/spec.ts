@@ -3,12 +3,14 @@ import type { ResponseConfig } from '../../graph/config/response'
 import { condLabel, type ConditionKey } from '../../engine'
 import { defineSpec } from '../contract'
 import { responsePairVariants } from '../kit/variants'
+import { responseRoles } from './roles'
 
 export const responseSpec = defineSpec<'response'>({
   kind: 'response',
   // Shown under the same name as the Compare's dose × time plot (tdr): each tile only appears
   // for its own input, so the two never sit side by side.
   label: 'Dose & Time response',
+  roles: responseRoles,
   category: 'plotting',
   // A Curve fit's dose × time surfaces (the response surface method), one gene at a time.
   input: { accepts: ['curves'] },

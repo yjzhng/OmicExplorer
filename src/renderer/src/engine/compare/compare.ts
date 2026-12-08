@@ -16,6 +16,8 @@ import {
   fdrMethodOf,
   DEFAULT_THRESHOLD,
   thresholdLabel,
+  validFilterPasses,
+  type ReplicateCoverage,
   welchTTest,
   type ThresholdConfig
 } from '../stats/stats'
@@ -55,6 +57,47 @@ export function log2Pos(v: number | null): number {
   return v != null && Number.isFinite(v) && v > 0 ? Math.log2(v) : NaN
 }
 
+/** Distinct samples in this test and how many of them each protein was measured in. A duplicate
+ *  measurement cannot stand in for a missing replicate. */
+export function replicateCoverage(
+  rows: readonly StandardRow[],
+  sampleOf: (row: StandardRow) => string,
+  valueOf: (row: StandardRow) => number
+): { total: number; count: (uniqID: string) => number } {
+  const samples = new Set<string>()
+  const measured = new Map<string, Set<string>>()
+  for (const row of rows) {
+    const sample = sampleOf(row)
+    samples.add(sample)
+    if (!Number.isFinite(valueOf(row))) continue
+    let seen = measured.get(row.uniqID)
+    if (!seen) measured.set(row.uniqID, (seen = new Set()))
+    seen.add(sample)
+  }
+  const counts = new Map<string, number>()
+  for (const [id, seen] of measured) counts.set(id, seen.size)
+  return { total: samples.size, count: (uniqID) => counts.get(uniqID) ?? 0 }
+}
+
+export function minimumCoverage(
+  groups: ReturnType<typeof replicateCoverage>[],
+  uniqID: string
+): ReplicateCoverage {
+  let count = Infinity
+  let fraction = 1
+  for (const group of groups) {
+    if (!group.total) continue
+    const valid = group.count(uniqID)
+    count = Math.min(count, valid)
+    fraction = Math.min(fraction, valid / group.total)
+  }
+  return { count: Number.isFinite(count) ? count : 0, fraction }
+}
+
+export function comparisonSample(row: StandardRow, active: readonly ConditionKey[]): string {
+  return groupKey([...active.map((c) => condValue(row, c)), row.rep])
+}
+
 /** One pre-FDR comparison record. Any condition key may be attached as context;
  *  `finaliseCompare` pools FDR by whichever conditions are actually present. */
 export interface RawStatRow {
@@ -74,6 +117,7 @@ export interface RawStatRow {
   log2FC: number
   pVal: number
   fcSE?: number
+  coverage?: ReplicateCoverage
 }
 
 // ── shared data-access seam ─────────────────────────────────────────────────
@@ -260,7 +304,9 @@ export function finaliseCompare(raw: RawStatRow[], threshold: ThresholdConfig): 
     const pP = negLog10(r.pVal)
     const pQ = negLog10(qVals[i])
     const stat = threshold.statType === 'pP' ? pP : pQ
-    const { signf, effect } = applyThreshold(r.log2FC, stat, threshold)
+    const { signf, effect } = validFilterPasses(threshold, r.coverage)
+      ? applyThreshold(r.log2FC, stat, threshold)
+      : { signf: false, effect: 'none' as const }
     return {
       uniqID: r.uniqID,
       cell: r.cell ?? undefined,
@@ -279,6 +325,7 @@ export function finaliseCompare(raw: RawStatRow[], threshold: ThresholdConfig): 
       pP: Number.isFinite(pP) ? pP : null,
       pQ: Number.isFinite(pQ) ? pQ : null,
       thrsh: label,
+      ...(r.coverage ? { coverage: r.coverage } : null),
       signf,
       effect
     }

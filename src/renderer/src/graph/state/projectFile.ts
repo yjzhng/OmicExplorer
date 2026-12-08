@@ -13,6 +13,7 @@ import type { Getter, Setter } from '../store'
 import { projectFromTemplate } from '../project/template'
 import type { NodeResult } from '../types'
 import { loadSlot, parkQueue } from './shared'
+import { buildMethods } from '../methods/summary'
 
 /** A failed save's reason, for the message by the Save button. */
 export function saveErrorText(err: unknown): string {
@@ -82,6 +83,7 @@ export function buildProjectFile(get: Getter): ProjectFile {
     ...(typeof __APP_VERSION__ === 'string' ? { appVersion: __APP_VERSION__ } : null),
     ...(s.projectCreatedWith ? { createdWith: s.projectCreatedWith } : null),
     name: s.projectName,
+    methods: buildMethods(s.folders, typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : null),
     folders: s.projectPath ? withRelPaths(s.folders, s.projectPath) : s.folders,
     activeFolderId: s.activeFolderId ?? s.folders[0]?.id ?? '',
     // Persist which page the user was on so opening the project resumes it (see openProject).

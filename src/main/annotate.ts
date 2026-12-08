@@ -5,7 +5,7 @@
  *
  *   KEGG      xref_kegg    → KEGG REST (gene → pathway names, BRITE top-level categories)
  *   COG       xref_eggnog  → NCBI COG2020 + KOG defs (group name + functional category)
- *   Reactome  accession    → Reactome's UniProt2Reactome map (lowest-level pathway names)
+ *   Reactome  accession    → UniProt2Reactome (the accession's own species), rolled up to level 3
  *   MSigDB    gene symbol  → the hallmark GMT for the protein's species (human / mouse only)
  *
  * Results are cached app-wide (see cache.ts) keyed by accession + UniProt release, so the same
@@ -32,8 +32,20 @@ import {
 import { addKeggPathways, buildKeggCategories, resetBriteMemo } from './annotateKegg'
 import { addReactomePathways, resetReactomeMemo } from './annotateReactome'
 import { addCogGroups, resetCogMemo } from './annotateCog'
-import { addMsigdbSets, resetMsigMemo } from './annotateMsigdb'
+import { addMsigdbSets, msigdbReleaseOf, resetMsigMemo } from './annotateMsigdb'
 import { emptyExtras, EXTRA_UNI, type ExtraKey, fetchUniprotChunk } from './annotateUniprot'
+import {
+  type AnnotProvenance,
+  type AnnotSource,
+  COG_RELEASE,
+  keggRelease,
+  KOG_RELEASE,
+  provenanceOf,
+  reactomeRelease,
+  resetReleaseMemo,
+  type SourceStamps,
+  today
+} from './annotateVersions'
 
 /** Requested field id → the UniProtKB REST return field to query and the DB column it fills. */
 const UNIPROT_FIELD: Record<string, { uni: string; col: string }> = {
@@ -82,15 +94,19 @@ export interface AnnotResult {
   /** pathway name → top-level KEGG category (BRITE), for grouping enrichment terms. Empty/omitted
    *  when KEGG wasn't fetched or nothing was newly fetched (caller keeps any prior map). */
   keggCategories?: Record<string, string>
+  /** each requested source's releases and fetch dates over these accessions (annotateVersions) */
+  provenance?: AnnotProvenance
   error?: string
 }
 
 /** Per-accession cache entry: which columns were fetched (`got`, so an empty value is still
- *  "covered"), the non-empty values, and the UniProt release they came from. */
+ *  "covered"), the non-empty values, the UniProt release they came from, and each source's release
+ *  and fetch date (absent on entries cached before they were kept). */
 interface UniEntry {
   got: string[]
   fields: Record<string, string>
   release: string
+  src?: SourceStamps
 }
 interface UniStore {
   byAcc: Record<string, UniEntry>
@@ -160,6 +176,7 @@ function resetReferenceMemos(): void {
   resetReactomeMemo()
   resetCogMemo()
   resetMsigMemo()
+  resetReleaseMemo()
 }
 
 export function registerAnnotate(): void {
@@ -222,6 +239,15 @@ export async function annotateAccessions(
     ...(withReactome ? [REACTOME_COL, REACTOME_GRP_COL, REACTOME_CAT_COL] : [])
   ]
   const resultFields = [...outFields, ...(withEssential ? [ESSENTIAL_COL] : [])]
+  // The sources this fetch reads, for their provenance: UniProt whenever anything is looked up.
+  const sources: AnnotSource[] = [
+    ...(outFields.length ? (['uniprot'] as const) : []),
+    ...(withKegg ? (['kegg'] as const) : []),
+    ...(withCog ? (['cog'] as const) : []),
+    ...(withKog ? (['kog'] as const) : []),
+    ...(withMsig ? (['msigdb'] as const) : []),
+    ...(withReactome ? (['reactome'] as const) : [])
+  ]
   // What a full fetch must have covered, for the cache test: the output columns, the internal
   // taxon / KEGG-org, and a version marker per source whose resolution has changed since.
   const requiredCols = [
@@ -314,9 +340,24 @@ export async function annotateAccessions(
       onProg(0, 0, 'Downloading the Reactome pathway map…')
       await addReactomePathways(accs, byId)
     }
+    // Each source's release, once per fetch (best-effort: '' leaves the date alone).
+    const fetched = today()
+    const [keggRel, reactomeRel] = await Promise.all([
+      withKegg ? keggRelease() : '',
+      withReactome ? reactomeRelease() : ''
+    ])
+    const stampOf = (version: string | undefined): { version?: string; fetched: string } =>
+      version ? { version, fetched } : { fetched }
     for (const acc of accs) {
       if (failed.has(acc)) continue
       const e = (store.byAcc[acc] ??= { got: [], fields: {}, release: meta.release })
+      const src: SourceStamps = (e.src ??= {})
+      src.uniprot = stampOf(meta.release)
+      if (withKegg) src.kegg = stampOf(keggRel)
+      if (withCog) src.cog = stampOf(COG_RELEASE)
+      if (withKog) src.kog = stampOf(KOG_RELEASE)
+      if (withMsig) src.msigdb = stampOf(await msigdbReleaseOf(extra.organism[acc] ?? ''))
+      if (withReactome) src.reactome = stampOf(reactomeRel)
       for (const c of requiredCols) if (!e.got.includes(c)) e.got.push(c)
       // This fetch REPLACES what it re-resolved: a value it no longer produces (a stale group
       // from an older resolver, a pathway since dropped) must not outlive it in the cache.
@@ -387,6 +428,11 @@ export async function annotateAccessions(
     }
   }
 
+  const provenance = provenanceOf(
+    uniq.flatMap((a) => store.byAcc[a] ?? []),
+    sources
+  )
+
   return {
     byId,
     fields: resultFields,
@@ -394,6 +440,7 @@ export async function annotateAccessions(
     taxon,
     keggOrg,
     ...(Object.keys(keggCategories).length ? { keggCategories } : {}),
+    ...(Object.keys(provenance).length ? { provenance } : {}),
     error
   }
 }

@@ -5,6 +5,7 @@ import {
   metaValue,
   type ConditionKey,
   type GeneBarData,
+  type GeneBarValue,
   type ValueScale
 } from '../../engine'
 import { condsOf } from '../../ui/plot/clusterPlan'
@@ -53,8 +54,11 @@ export function GeneBarView({
   categorical = CATEGORICAL,
   valuePalette = ROLE_DEFAULTS.data,
   condTitle = condLabel,
-  plainScale
+  plainScale,
+  condAxisTitle = 'condition'
 }: {
+  /** the category axis' title */
+  condAxisTitle?: string
   /** the values shown plain on a log value axis (ui/plot/quantityAxis): the logged scale they're on */
   plainScale?: ValueScale
   /** a condition's legend heading — with its unit for dose / time (default: its name) */
@@ -130,7 +134,10 @@ export function GeneBarView({
     // condition's error bar dims with its bar on a sample hover (Plotly's error bars take their
     // trace's opacity, not a bar's). Several genes' bars sit side by side, off their category's
     // centre, so a fixed colour's error bars then ride on the bars themselves.
-    const ownErrors = autoError || bar.genes.length === 1
+    // Several series (genes, a Contrast's two sides) sit side by side in a category, each its own
+    // offset group: their error bars ride on their bars, their dots over them (boxmode 'group').
+    const grouped = bar.genes.length > 1
+    const ownErrors = !grouped
     // Each condition slot's identity for its tooltip, one condition per line; the slot's label
     // when it carries no condition values.
     const tipConds = condsOf(Object.values(bar.condMeta))
@@ -199,10 +206,21 @@ export function GeneBarView({
           ...groupMeta({ pointGroups: conds.map(condGroups) })
         },
         hovertemplate: `${geneLine(g.label)}<br>%{text}<br>${valueLine('mean', valueAt)}<extra></extra>`,
-        // Drawn by `errorSets` below, unless several genes' bars share a category (see ownErrors).
-        ...(ownErrors ? {} : { [horizontal ? 'error_x' : 'error_y']: err(gb, errorColor) }),
+        // Drawn by `errorSets` below, unless several series share a category (see ownErrors):
+        // 'auto' then takes the series' own colour.
+        ...(ownErrors
+          ? {}
+          : {
+              [horizontal ? 'error_x' : 'error_y']: err(
+                gb,
+                autoError ? primaryOf(gb.find((b) => b.mean != null) ?? gb[0], i) : errorColor
+              ),
+              offsetgroup: g.uniqID
+            }),
         marker: {
-          color: gb.map((b) => (b.mean == null ? 'rgba(0,0,0,0)' : fillOf(b, i))),
+          // (grouped: a missing bar keeps its series' colour — it draws nothing, and the legend
+          // swatch takes the first bar's)
+          color: gb.map((b) => (b.mean == null && !grouped ? 'rgba(0,0,0,0)' : fillOf(b, i))),
           // A category colour's bars sit a little fainter than the colour itself, so the replicate
           // dots and error bars in that colour ('auto') stand out on them. Value colouring keeps
           // the viridis scale exact, matching the heatmap.
@@ -214,7 +232,7 @@ export function GeneBarView({
     })
     const condAxis = {
       ...axisBase(p),
-      title: 'condition',
+      title: condAxisTitle,
       automargin: true,
       ...(horizontal ? {} : { tickangle: -40 })
     }
@@ -268,11 +286,20 @@ export function GeneBarView({
     // Baseline where "NaN" labels sit. On a log axis Plotly wants annotation coords as log10 of
     // the value, so anchor at log10(min) (the bottom of the data); linear sits at 0.
     const valBase = logVal && range && range.min > 0 ? Math.log10(range.min) : (floor ?? 0)
-    // Missing conditions (mean null) draw no bar; label the empty slot "NaN" at the baseline.
+    // Missing conditions (mean null) draw no bar; label the empty slot "NaN" at the baseline —
+    // grouped, at its series' own place in the category (a category's index, offset by the
+    // series' share of the bars' width: bargap 0.2, as set below).
+    const slotOf = new Map(bar.conds.map((c, k) => [c, k]))
+    const seriesOf = new Map(bar.genes.map((g, k) => [g.uniqID, k]))
+    const share = 0.8 / bar.genes.length
+    const nanAt = (b: GeneBarValue): string | number =>
+      grouped
+        ? (slotOf.get(b.cond) ?? 0) - 0.4 + share * ((seriesOf.get(b.uniqID) ?? 0) + 0.5)
+        : b.cond
     const annotations = bar.bars
       .filter((b) => b.mean == null)
       .map((b) => ({
-        [horizontal ? 'y' : 'x']: b.cond,
+        [horizontal ? 'y' : 'x']: nanAt(b),
         [horizontal ? 'x' : 'y']: valBase,
         text: 'NaN',
         showarrow: false,
@@ -291,17 +318,26 @@ export function GeneBarView({
     // another sample is hovered (see sampleLink — a box's points take one trace-level opacity).
     const byColor = new Map<
       string,
-      { color: string; cond: string; cats: string[]; vals: number[]; tips: string[] }
+      {
+        color: string
+        cond: string
+        group?: string
+        cats: string[]
+        vals: number[]
+        tips: string[]
+      }
     >()
     if (rep)
       bar.genes.forEach((g, i) => {
         for (const b of bar.bars) {
           if (b.uniqID !== g.uniqID || b.values.length === 0) continue
           const c = auto ? primaryOf(b, i) : rep.color
-          const id = `${c}\u0000${b.cond}`
+          // (grouped: a series' own, over its bar)
+          const group = grouped ? g.uniqID : undefined
+          const id = `${c}\u0000${b.cond}\u0000${group ?? ''}`
           let grp = byColor.get(id)
           if (!grp)
-            byColor.set(id, (grp = { color: c, cond: b.cond, cats: [], vals: [], tips: [] }))
+            byColor.set(id, (grp = { color: c, cond: b.cond, group, cats: [], vals: [], tips: [] }))
           // the dot's gene, then its condition (several genes' dots share a condition's trace)
           const tip = `${geneLine(g.label)}<br>${identOf(b.cond)}`
           for (const v of b.values) {
@@ -313,9 +349,10 @@ export function GeneBarView({
       })
     const clear = 'rgba(0,0,0,0)'
     const dots = rep
-      ? [...byColor.values()].map(({ color, cond, cats, vals, tips }) => ({
+      ? [...byColor.values()].map(({ color, cond, group, cats, vals, tips }) => ({
           type: 'box',
           name: 'replicates',
+          ...(group ? { offsetgroup: group } : null),
           showlegend: false,
           orientation: horizontal ? 'h' : 'v',
           x: horizontal ? vals : cats,
@@ -346,11 +383,16 @@ export function GeneBarView({
     const lay: Record<string, unknown> = {
       ...plotBase(p),
       barmode: 'group',
+      // a series' dots over its own bar: the boxes grouped with the bars' gaps
+      ...(grouped
+        ? { bargap: 0.2, bargroupgap: 0, boxmode: 'group', boxgap: 0.2, boxgroupgap: 0 }
+        : {}),
       // A legend to tell several genes' bars apart, or to key the condition colours. One gene
       // coloured by value needs none — and Plotly would otherwise add one for the replicate dots.
       showlegend: bar.genes.length > 1 || byCondition,
-      // the condition key: a section per condition (see the keys below)
-      ...(byCondition ? { legend: { ...SECTIONED_LEGEND } } : {}),
+      // the condition key: a section per condition (see the keys below); else the genes' / sides'
+      // few entries, centred on the plot's height
+      legend: byCondition ? { ...SECTIONED_LEGEND } : { yanchor: 'middle', y: 0.5 },
       title: title ? { text: title, font: { size: PLOT_TEXT.heading } } : undefined,
       xaxis: horizontal ? valAxis : condAxis,
       yaxis: horizontal ? condAxis : valAxis,
@@ -419,7 +461,8 @@ export function GeneBarView({
     categorical,
     valuePalette,
     condTitle,
-    plainScale
+    plainScale,
+    condAxisTitle
   ])
 
   return <PlotlyChart controls="none" data={data} layout={layout} onGraphMount={bindSampleLink} />

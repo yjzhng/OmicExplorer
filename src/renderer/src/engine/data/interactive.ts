@@ -298,7 +298,8 @@ export function filterStep(min: number, max: number, whole = false): number {
   if (whole) return 1
   const raw = (max - min) / 100
   if (!(raw > 0) || !Number.isFinite(raw)) return 1
-  return 10 ** Math.floor(Math.log10(raw))
+  // Parse the decimal step directly so it matches the value entered in the filter box.
+  return Number(`1e${Math.floor(Math.log10(raw))}`)
 }
 
 /** `value` moved `dir` steps of `step`, rounded to the step's own decimals (no 0.30000000000000004). */

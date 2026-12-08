@@ -86,7 +86,7 @@ export function ClusterPanel({ config, update, edgeNodeId }: PlotPanelProps<Clus
           </Field>
           <Field label="normalize">
             <Select
-              value={config.center ?? 'median'}
+              value={config.center ?? 'none'}
               onChange={(v) => update({ center: v as ClusterConfig['center'] })}
               options={[
                 { value: 'median', label: 'median' },
@@ -98,7 +98,7 @@ export function ClusterPanel({ config, update, edgeNodeId }: PlotPanelProps<Clus
           </Field>
           <Field label="gene scaling">
             <Select
-              value={config.scale ?? 'unit'}
+              value={config.scale ?? 'none'}
               onChange={(v) => update({ scale: v as ClusterConfig['scale'] })}
               options={[
                 { value: 'unit', label: 'unit variance' },

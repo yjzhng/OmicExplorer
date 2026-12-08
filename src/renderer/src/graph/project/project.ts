@@ -14,6 +14,7 @@ import { MIGRATED_THROUGH, upgradeProjectFile, type RawProject } from './upgrade
 import { dropUnknownKinds } from './unknownKinds'
 import { SPECS } from '../../nodes/specs'
 import { emptyWorkflowDoc, type WorkflowDoc } from './workflowDoc'
+import type { MethodsSummary, RunIndex } from '../methods/summary'
 
 /** Re-exported from where they live now, for existing callers. */
 export { geneMaskKey } from './geneMask'
@@ -41,6 +42,9 @@ export interface ProjectWorkflow {
   /** the gene mask (see geneMaskKey) its results were last classified under; when the project's
    *  differs on opening the workflow, the mask is re-applied to them. Unset = not known. */
   mask?: string
+  /** its results' run records (graph/methods): synced from the results, saved with the file, so
+   *  the methods summary has them for a workflow whose results aren't in memory */
+  runs?: RunIndex
 }
 
 /** JSON text placed into a serialized project as is — a parked workflow's results, already
@@ -87,6 +91,10 @@ export interface ProjectFile {
    *  Optional (files before 0.3.7 don't carry it, and it's never guessed for them). */
   createdWith?: string
   name: string
+  /** the methods summary (graph/methods): every step that computes something, with the settings
+   *  its result was made under — written at each save, for reporting the analysis. Never read
+   *  back: the run records it's built from are each workflow's `runs`. */
+  methods?: MethodsSummary
   folders: ProjectFolder[]
   activeFolderId: string
   /** UI page to restore on open — the Workflow canvas or the Results dashboard. Optional (older
@@ -495,7 +503,8 @@ function coerceWorkflows(
           ...(packed ? { results: {}, stored: w.results } : { results: unpackResults(w.results) }),
           ...(typeof w.dir === 'string' && w.dir ? { dir: w.dir } : null),
           ...(w.outDirs && typeof w.outDirs === 'object' ? { outDirs: { ...w.outDirs } } : null),
-          ...(typeof w.mask === 'string' ? { mask: w.mask } : null)
+          ...(typeof w.mask === 'string' ? { mask: w.mask } : null),
+          ...(w.runs && typeof w.runs === 'object' ? { runs: w.runs } : null)
         }))
       : [emptyWorkflow()]
   const active = activeId && workflows.some((w) => w.id === activeId) ? activeId : workflows[0].id

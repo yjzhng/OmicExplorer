@@ -211,7 +211,7 @@ proteinName | Protein description
 taxon | NCBI taxon id; sets the STRING species
 GO_BP, GO_MF, GO_CC | GO terms by aspect
 KEGG, KEGG_cat, KEGG_grp | KEGG pathways, with each one's category and group
-Reactome, Reactome_grp, Reactome_cat | Reactome pathways (human), with level 2 and top level
+Reactome, Reactome_grp, Reactome_cat | Reactome pathways for the protein's species, at level 3, with level 2 and top level
 COG, COG_cat, COG_area | COG groups (prokaryotes); KOG_… the same for eukaryotes
 MSigDB | Hallmark gene sets
 stringId | STRING id
@@ -227,7 +227,8 @@ Paired columns (`_cat`, `_grp`, `_area`) list one entry per term, in the same or
 ### Annotations
 
 The import's **Metadata** step fetches annotations into the metadata file, cached on your machine.
-They drive enrichment, gene browsing and the STRING network. Enrichment tests the last level:
+They drive enrichment, gene browsing and the STRING network. Each source's release and the day it was
+fetched are shown under the fetch and saved with the project. Enrichment tests the last level:
 
 ```levels KEGG
 category | Metabolism
@@ -250,18 +251,25 @@ data.
 [[log-shapes]]
 
 **none** (default), **log10** or **log2**. Histograms show your values before and after, marked
-normal or non-normal. It only sets the scale tables and plots show; analyses give the same result
-either way.
+normal or non-normal. It sets the scale tables and plots show and the scale analyses run on:
+log10 and log2 give the same results, but **none** on raw intensities tests the linear values
+(a log₂FC is then the log₂ of the ratio of mean intensities).
 
 ### Settings
 
 Each is off until switched on:
 
-- **Clean-up:** drop genes measured in fewer than **Min. coverage** % of samples (50% to start).
-  With **Coverage per** a condition, a gene is kept if any one group clears the bar.
-- **Normalisation:** **Median** or **Distribution** (Perseus width adjustment), on common or all
-  genes. Or **Reference protein**: divide each sample by one chosen protein, so values are
-  fractions of it. The protein must be measured in every sample.
+- **Clean-up:** a **threshold**, as a % or a number (#) of samples, and a **mode** (groups are
+  set by the conditions under **groups by**):
+  - remove proteins below it **overall**;
+  - keep proteins above it in **at least one group**, or in **every group**;
+  - remove a protein's values only **within each group** where it falls below.
+- **Normalisation:** **Median** or **Distribution**, on common or all genes. Distribution also
+  evens out each sample's spread, as Perseus's width adjustment does, but brings each half-width
+  to the median across samples instead of to 1, so values stay abundances. Or **Reference
+  proteins**: divide each sample by one protein, or by a set's median or geometric mean, so values
+  are fractions of it. **If missing** from a sample: **stop**, **drop the sample**, or, with a
+  set, **use the references measured**.
 - **Batch correction:** removes each batch's offset while protecting your conditions. Fill batches
   from a condition or from **Merge inputs**, then adjust them by hand. It refuses a design where
   batches and conditions can't be told apart.
@@ -312,7 +320,7 @@ Puts two comparisons side by side: two groups within one dataset, or two dataset
 matched on shared conditions. Fed by Compare, Curve fit or Clean data.
 
 - **correlated** (default): calls genes outside a band around the fitted line (or y = x). Set the
-  % outside the band, down to 0.001%.
+  % outside the band on each side (0.5% to start), down to 0.001%.
 - **independent:** cuts each axis like a volcano, starting from each Compare's own cutoffs. Leave a
   box empty for no cutoff.
 - Drag the band or lines on the scatter to change them.
@@ -327,10 +335,15 @@ as a surface.
 - **method:** **4PL** (default, the CurveCurator method), **Hybrid** (a spline detects responses, a
   4PL describes them) or **custom** (pick the detector and description per axis).
 - **baseline:** the control (vehicle), or the axis's first point, e.g. for thermal melts.
-- Each axis is log or linear, from the spacing of its levels.
-- **Statistic:** CurveCurator's **Relevance score** (default, |log₂FC| ≥ 0.5) or a P-value. Call by
-  α or by a target FDR, estimated with decoy curves.
-- Results per gene: EC50 / pEC50, slope, plateaus, curve log₂FC, R², p and q.
+- Each axis is log or linear, from the spacing of its levels. When the spacing doesn't tell, the
+  axis is linear.
+- **Statistic:** a 1D 4PL fit starts on CurveCurator's **Relevance score** (|log₂FC| ≥ 0.5),
+  called by α or by a target FDR estimated with decoy curves. Hybrid and every 2D fit start on a
+  P-value with a hyperbolic boundary on q (q ≤ 5%, |log₂FC| ≥ 0.5). Hybrid's q is
+  Benjamini–Hochberg, scaled by the estimated share of non-responders (Storey's π₀) when there
+  are replicates; a 4PL surface's is Benjamini–Hochberg, and it can switch to the relevance score.
+- Results per gene: EC50 / pEC50, slope, plateaus, R², p and q. A 4PL curve's log₂FC is the fitted
+  change from the lowest to the highest level; a Hybrid curve's or a surface's is its peak.
 
 ## Plots
 
@@ -421,6 +434,12 @@ tab follows it.
 
 [[save]] **Save** and [[save-as]] **Save as…** are in the top bar; a dot on the project chip means unsaved
 changes. There's no autosave: you're asked before closing.
+
+Each save also writes a methods summary into the project file: every step's settings that change
+its results, defaults included, with the app version and date it ran. **Save as… → Methods
+summary** exports it as an .xlsx sheet for your methods section: per workflow, each step with its
+settings as Parameter / Value, grouped by section. A step whose settings changed since its last run
+shows both: as run, and now.
 
 ### Plots and tables
 

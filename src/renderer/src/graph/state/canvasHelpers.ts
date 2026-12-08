@@ -3,6 +3,7 @@
  *  names, and where a tile copy came from. */
 import type { Edge } from '@xyflow/react'
 import { groupedOrder } from '../canvas/frameOrder'
+import { plotId } from '../ids'
 import type { GraphState } from '../store'
 import type {
   CanvasFrame,
@@ -71,7 +72,7 @@ export function toChildren(
   startId: number
 ): PlotChild[] {
   return specs.map((s, i) => ({
-    id: `sub-${startId + i}`,
+    id: plotId(startId + i),
     kind: s.kind,
     config: structuredClone(s.config)
   }))

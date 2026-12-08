@@ -35,7 +35,7 @@ export function maView(v: ViewContext): ReactNode {
   const dm = upstream.displayMap
   // MA's fold-change lines are the SAME threshold volcano uses — the one the result's calls were
   // made with (see the volcano above) — so the two plots match and a drag on either updates the
-  // shared cutoff. Under a SAM (non-linear) threshold there's no fixed FC cutoff to draw, so hide
+  // shared cutoff. Under a hyperbolic ('non-linear') threshold there's no fixed FC cutoff to draw, so hide
   // the lines (colour still shows calls).
   const maCfg = upStep ? normalizeCompareConfig(upStep.data.config as CompareConfig) : undefined
   const threshold = upstream.cmp.threshold ?? maCfg?.threshold ?? DEFAULT_THRESHOLD

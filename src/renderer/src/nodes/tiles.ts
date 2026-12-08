@@ -57,6 +57,7 @@ export const TILES: Record<NodeKind, ((t: TileContext) => ReactNode) | null> = {
   enrichMap: null,
   setCompare: null,
   string: null,
+  pathwayMap: null,
   qc: null,
   corr: null,
   table: null,

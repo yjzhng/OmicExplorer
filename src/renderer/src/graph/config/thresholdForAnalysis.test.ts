@@ -18,7 +18,7 @@ describe('thresholdForAnalysis', () => {
     ] as const) {
       const next = thresholdForAnalysis(from, to, t({ type }))!
       expect(next.type).toBe('non-linear')
-      expect(next.statType).toBe('pQ')
+      expect(next.statType).toBe('pP')
     }
   })
   it('keeps a threshold the new analysis supports', () => {

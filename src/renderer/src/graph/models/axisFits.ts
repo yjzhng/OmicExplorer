@@ -1,5 +1,5 @@
 /**
- * A Curve fit's models per axis (docs/curve_fit_framework.md §4): each axis it runs over —
+ * A Curve fit's models per axis (local/docs/curve_fit_framework.md §4): each axis it runs over —
  * the one of a curve, the two of a surface — has its detector's shape, its descriptor's shape and,
  * on a surface, whether a 4PL's midpoint drifts along the other axis. Stored as overrides of the
  * method preset (CompareConfig.axisFits); this module resolves them, says which choices the engine

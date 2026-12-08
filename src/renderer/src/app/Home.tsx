@@ -9,31 +9,16 @@ import { placeMenu } from '../ui/controls/placeMenu'
 import { StatusNote } from '../ui/controls/StatusNote'
 import { NOTICE_MS, PALETTES, UI } from '../ui/app/theme'
 import { useUiTheme } from '../ui/app/useUiTheme'
+import { IconBulb } from '../ui/tutorial/IconBulb'
+import { useTutorial } from '../ui/tutorial/useTutorial'
 import { REPO_URL, type UpdateInfo } from '../ui/app/useUpdateCheck'
+import { ExamplePicker } from './examples/ExamplePicker'
 import { IconGuide } from './icons'
 import { UpdateTag } from './NavUpdate'
 import { ROW_MENU_W } from './shared'
 import { styles } from './styles'
 import { APP_VERSION } from './version'
 
-export function IconStart({ size = 17 }: { size?: number } = {}) {
-  // A flag on its pole — the tutorial.
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 21V4" />
-      <path d="M5 4h11l-2 4 2 4H5" />
-    </svg>
-  )
-}
 export function IconGlobe() {
   // Globe — the project website.
   return (
@@ -148,27 +133,29 @@ export function AppCitation() {
     </>
   )
 }
-/** The home page's Getting started section, under the namecard: Tutorial (a walkthrough — not
- *  ready yet, so shown disabled), Documentation (the user guide, as the nav's book button opens)
+/** The home page's Getting started section, under the namecard: Tutorial (the interactive tour on
+ *  example data, as the User Guide's button starts — what's open is set aside and back after),
+ *  Documentation (the user guide, as the nav's book button opens)
  *  and Publication (the paper, by the DOI in this version's citation — config/citation.ts —
  *  disabled until there is one). */
 export function HomeGuides({ onGuide }: { onGuide: () => void }) {
   const doi = __APP_CITATION__?.doi
+  const startTutorial = useTutorial((s) => s.start)
   return (
     <>
       <div style={styles.recentHead}>Getting started</div>
       <div style={styles.homeGuides}>
         <button
-          className="oe-press oe-guide-btn"
-          style={{ ...styles.homeSecondary, ...styles.homeGuideBtn, ...styles.homeGuideOff }}
-          disabled
-          title="Tutorial — coming soon"
+          className="oe-press oe-home-action oe-guide-btn"
+          style={{ ...styles.homeSecondary, ...styles.homeGuideBtn }}
+          onClick={() => void startTutorial()}
+          title="Interactive tutorial: a short guided tour on example data"
         >
-          <IconStart size={15} />
+          <IconBulb size={15} />
           Tutorial
         </button>
         <button
-          className="oe-press oe-guide-btn"
+          className="oe-press oe-home-action oe-guide-btn"
           style={{ ...styles.homeSecondary, ...styles.homeGuideBtn }}
           onClick={onGuide}
           title="User guide"
@@ -177,7 +164,7 @@ export function HomeGuides({ onGuide }: { onGuide: () => void }) {
           Documentation
         </button>
         <button
-          className="oe-press oe-guide-btn"
+          className="oe-press oe-home-action oe-guide-btn"
           style={{
             ...styles.homeSecondary,
             ...styles.homeGuideBtn,
@@ -404,36 +391,27 @@ export function Home({
           <p style={styles.homeSub}>Create or open a project to begin.</p>
           <div style={styles.homeActions}>
             <button
+              className="oe-press oe-home-action"
               style={{ ...styles.homePrimary, ...styles.homeAction }}
               onClick={() => void newProject()}
             >
               ＋ New project
             </button>
             <button
+              className="oe-press oe-home-action"
               style={{ ...styles.homeSecondary, ...styles.homeAction }}
               onClick={() => void openProject()}
             >
               Open project…
             </button>
             <button
+              className="oe-press oe-home-action"
               style={{ ...styles.homeSecondary, ...styles.homeAction }}
               onClick={() => void newFromTemplate()}
             >
               From template…
             </button>
-            {/* not wired up yet: shown so the home page's layout is final */}
-            <button
-              style={{
-                ...styles.homeSecondary,
-                ...styles.homeAction,
-                opacity: 0.45,
-                cursor: 'default'
-              }}
-              disabled
-              title="Coming soon"
-            >
-              Example project
-            </button>
+            <ExamplePicker style={{ ...styles.homeSecondary, ...styles.homeAction }} />
           </div>
           {openError && (
             <div style={styles.openError}>
@@ -448,6 +426,7 @@ export function Home({
               <div style={styles.homeCard}>
                 <div style={styles.recentRow}>
                   <button
+                    className="oe-home-row"
                     style={styles.recentItem}
                     title={
                       last.mode === 'resume'
@@ -525,6 +504,7 @@ export function Home({
                   style={{ ...styles.recentRow, ...(i > 0 ? styles.recentDivider : null) }}
                 >
                   <button
+                    className="oe-home-row"
                     style={styles.recentItem}
                     title={r.path}
                     onClick={() => void openProject(r.path)}

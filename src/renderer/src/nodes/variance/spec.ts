@@ -2,10 +2,12 @@
 import type { VarianceConfig } from '../../graph/config/anovaPlots'
 import { defineSpec } from '../contract'
 import { needsAnova } from '../kit/requirements'
+import { varianceRoles } from './roles'
 
 export const varianceSpec = defineSpec<'variance'>({
   kind: 'variance',
   label: 'Variance',
+  roles: varianceRoles,
   category: 'plotting',
   // An ANOVA's per-gene shares of variation, per factor (its model, kept with the result).
   input: { accepts: ['comparison'] },

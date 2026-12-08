@@ -251,7 +251,8 @@ export {
   type StdMatrixSample,
   type SampleQc
 } from './plot/qc'
-export { buildGeneBar } from './plot/geneBar'
+export { rowsOfGene } from './columns/geneIndex'
+export { buildContrastBar, buildGeneBar, contrastBarAxes, contrastBarAxis } from './plot/geneBar'
 export {
   buildCluster,
   buildResponseCluster,
@@ -342,6 +343,8 @@ export {
   CC_Q_MIN,
   SAM_PERMUTATIONS,
   SAM_S0,
+  samPermutationConditions,
+  validFilterOn,
   snapStatMin,
   normalPpf
 } from './stats/stats'

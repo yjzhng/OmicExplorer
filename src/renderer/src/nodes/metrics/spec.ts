@@ -2,10 +2,14 @@
 import type { MetricsConfig } from '../../graph/config/dr'
 import { contextOf } from '../../engine'
 import { defineSpec } from '../contract'
+import { metricsMethods } from './methods'
+import { metricsRoles } from './roles'
 
 export const metricsSpec = defineSpec<'metrics'>({
   kind: 'metrics',
   label: 'Curve metrics',
+  methods: metricsMethods,
+  roles: metricsRoles,
   category: 'plotting',
   // A curve fit's parameters per gene as bar charts (a surface's per slice level).
   input: { accepts: ['curves'] },

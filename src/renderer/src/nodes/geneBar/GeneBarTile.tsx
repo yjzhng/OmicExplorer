@@ -5,27 +5,24 @@
  *  and errors of those values — rather than guessing a log axis of their own. The look comes from
  *  the tile's BarConfig: the error type, the colouring, the replicate dots. */
 import { useMemo, type ReactNode } from 'react'
-import { CATEGORICAL_SCHEMES, toCategoricalId, type PaletteRef } from '../../ui/color/palettes'
-import { useAppSettings, useRolePalette } from '../../ui/app/useAppSettings'
-
+import { type PaletteRef } from '../../ui/color/palettes'
 import {
   quantityLabel,
   valueUnitOf,
   buildGeneBar,
   distinctOf,
-  numericOf,
   sampleIndex,
   type ConditionKey,
   type SampleOrder,
   type StandardizeResult,
   type ValueScale
 } from '../../engine'
-import { barColoring, primaryColorLevels, sampleOrderOf } from '../../graph/config/coloring'
+import { sampleOrderOf } from '../../graph/config/coloring'
 import type { BarConfig } from '../../graph/config/genePlots'
-import { colorerArgs } from '../../ui/color/condColor'
 import { type ValueRange } from '../../ui/color/colormap'
-import { pagerGenes, stdValueRange } from '../kit/views/helpers'
+import { pagerGenes } from '../kit/views/helpers'
 import { GeneBarView, type ReplicateLook } from './GeneBarView'
+import { useBarLook, useBarRange } from './barLook'
 import { GeneSwitch } from '../../dashboard/GeneSwitch'
 
 function GeneBarBody({
@@ -118,45 +115,11 @@ export function GeneBarTile({
   /** the tile's quick switches, on the gene switcher's row, before the gene */
   controls?: ReactNode
 }) {
-  // Its categorical palette: the plot's own, else the global one; colour by value on the
-  // data-values role.
-  const globalCat = useAppSettings((s) => s.categorical)
-  const categorical = CATEGORICAL_SCHEMES[toCategoricalId(config.categorical) ?? globalCat]
-  const valuePalette = useRolePalette('data')
+  const { categorical, valuePalette, colorCats, colorNum, look } = useBarLook(config, std)
   const present = useMemo(() => distinctOf(std, 'uniqID') as Set<string>, [std])
   // Every gene by default; the selected ones (those in this data) once any are selected.
   const pager = pagerGenes(genes, present)
-  // Global value range, for the bars' colour (shared with the Heatmap tile). Never a log axis of
-  // its own: the values already are on the scale Clean data presents them on.
-  // (the scan of every value kept by the result: stdValueRange)
-  const range = useMemo(() => ({ ...stdValueRange(std), log: false }), [std])
-  // Global axis scale: the whole dataset's values (from 0, as bars are), with headroom for the
-  // error bars — so paging genes keeps one scale.
-  const globalRange = useMemo((): [number, number] | undefined => {
-    const { min, max } = range
-    if (!Number.isFinite(min) || !Number.isFinite(max)) return undefined
-    const lo = Math.min(0, min)
-    const hi = Math.max(0, max)
-    const pad = (hi - lo) * 0.08 || 1
-    return [lo < 0 ? lo - pad : 0, hi + pad]
-  }, [range])
-  // Colour by condition: the colour conditions (every combination its own colour) and the fade.
-  const numeric = numericOf(std)
-  const { colorCats, colorNum } = colorerArgs(
-    barColoring(config, std.activeConditions, primaryColorLevels(std), numeric),
-    numeric
-  )
-  const { replicates, repSize, repOpacity, repColor, repJitter } = config
-  const look = useMemo(
-    (): ReplicateLook => ({
-      show: !!replicates,
-      size: repSize ?? 6,
-      opacity: repOpacity ?? 0.6,
-      color: repColor ?? 'auto',
-      jitter: repJitter ?? true
-    }),
-    [replicates, repSize, repOpacity, repColor, repJitter]
-  )
+  const { range, globalRange } = useBarRange(std)
   return (
     <GeneSwitch genes={pager} present={present} displayMap={std.displayMap} controls={controls}>
       {(gene) => (

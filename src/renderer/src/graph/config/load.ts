@@ -212,4 +212,16 @@ export interface AnnotationSet {
   keggOrg?: string
   /** pathway name → top-level KEGG category (BRITE), for grouping/colouring enrichment terms */
   keggCategories?: Record<string, string>
+  /** where each source's values came from: its releases and the first and last day they were
+   *  fetched (keyed by source: uniprot, kegg, cog, kog, msigdb, reactome). `unrecorded`: proteins
+   *  cached before this was kept. Absent on annotations fetched before 0.6.2. */
+  provenance?: Record<string, SourceProvenance>
+}
+
+/** One annotation source's provenance over a fetch's proteins (main's annotateVersions.ts). */
+export interface SourceProvenance {
+  versions: string[]
+  from?: string
+  to?: string
+  unrecorded?: number
 }

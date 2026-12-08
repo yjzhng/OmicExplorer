@@ -2,10 +2,12 @@
 import type { BubbleConfig } from '../../graph/config/genePlots'
 import { defineSpec } from '../contract'
 import { seriesIn } from '../kit/requirements'
+import { bubbleRoles } from './roles'
 
 export const bubbleSpec = defineSpec<'bubble'>({
   kind: 'bubble',
   label: 'Bubble',
+  roles: bubbleRoles,
   category: 'plotting',
   input: { accepts: ['comparison'] },
   output: null,

@@ -24,11 +24,25 @@ import type { CorrConfig, CurveMadConfig, QcConfig } from './config/qc'
 import type { ResponseConfig, TdrConfig } from './config/response'
 import type { BarConfig, BubbleConfig, DumbbellConfig, TableConfig } from './config/genePlots'
 import type { ClusterConfig, ClusterRun } from './config/cluster'
-import type { EnrichConfig, EnrichMapConfig, SetCompareConfig, StringConfig } from './config/enrich'
+import type {
+  EnrichConfig,
+  EnrichMapConfig,
+  PathwayMapConfig,
+  SetCompareConfig,
+  StringConfig
+} from './config/enrich'
 
 export type { StringAll }
 
 /** High-level node category — derived from the op, never stored (see `categoryOf`). */
+/** One map of a pathway source's catalogue (main/mapFetch's MapEntry): where it sits — category
+ *  and group — unset when the hierarchy couldn't be fetched. */
+export interface MapEntry {
+  id: string
+  name: string
+  places?: { cat: string; grp?: string }[]
+}
+
 export type NodeCategory = 'data' | 'processing' | 'plotting'
 /** The specific operation a node performs (its intrinsic, canonical type). */
 export type NodeKind =
@@ -59,6 +73,7 @@ export type NodeKind =
   | 'enrichMap'
   | 'setCompare'
   | 'string'
+  | 'pathwayMap'
   | 'qc'
   | 'corr'
   | 'table'
@@ -149,6 +164,7 @@ export interface NodeConfigMap {
   enrichMap: EnrichMapConfig
   setCompare: SetCompareConfig
   string: StringConfig
+  pathwayMap: PathwayMapConfig
   qc: QcConfig
   corr: CorrConfig
   table: TableConfig
@@ -214,7 +230,12 @@ export function isStep(n: GraphNode): n is StepNode {
 
 // ── computed results (kept out of React Flow node.data) ─────────────────────────
 
-export type NodeResult =
+export type NodeResult = NodeResultBody & {
+  /** the run that made it: the app, when, and the settings it ran under (graph/methods) — what
+   *  the project's methods summary reports as run. Absent on results from before 0.6.2. */
+  madeBy?: import('./methods/types').RunStamp
+}
+export type NodeResultBody =
   | { kind: 'standardize'; std: StandardizeResult }
   | {
       kind: 'compare'
@@ -248,6 +269,14 @@ export type NodeResult =
       goAncestors?: Record<string, string[]>
       /** why there's no nesting when GO was tested (the ontology couldn't be fetched) */
       goError?: string
+      /** the pathway map's KEGG organism and its maps (main/keggMap); unset for the other
+       *  enrichment plots' runs */
+      kegg?: { org: string; maps: MapEntry[] }
+      /** why there are no maps (KEGG couldn't be reached, or has none of these proteins) */
+      keggError?: string
+      /** the pathway map's Reactome species and its pathways (main/reactomeMap) */
+      reactome?: { species: string; maps: MapEntry[] }
+      reactomeError?: string
     }
   /** a set comparison's sets: a Clean data upstream's measured genes per sample (`quantity`), a
    *  Compare's significant genes per facet (`calls`), and — when it compares terms — the

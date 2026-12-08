@@ -4,16 +4,17 @@ import { GeneSwitch } from '../../dashboard/GeneSwitch'
 import { SwitchBar } from '../../dashboard/SwitchBar'
 import {
   type CompareResultRow,
+  comparisonOf,
   type ConditionKey,
-  type NumericConds,
+  contextOf,
+  ctxLabel,
   distinctOf,
   facetGroupsOf,
   hasResponseFits,
-  comparisonOf,
-  contextOf,
-  ctxLabel,
   holderWhereNested,
+  type NumericConds,
   rowsAt,
+  rowsOfGene,
   rowView,
   someNested
 } from '../../engine'
@@ -186,7 +187,7 @@ export function metricsView(v: ViewContext): ReactNode {
                 <FacetedPlot numeric={numeric} rows={{ of: fitted }} facetSel={facetSel}>
                   {(rows) => (
                     <MetricBarsView
-                      row={rows.find((r) => r.uniqID === gene)}
+                      row={rowsOfGene(rows, gene)[0]}
                       metric={metric}
                       ctx={{ ...ctx, delta: show === 'delta', ...flat }}
                       condTitle={condTitle}

@@ -6,22 +6,25 @@
 import {
   condPresent,
   condValue,
+  comparisonSample,
   finaliseCompare,
-  groupKey,
   groupRowsBy,
   log2Pos,
+  minimumCoverage,
+  replicateCoverage,
   type RawStatRow,
   setCond,
   valEq
 } from './compare'
 import { classifyCompareRow } from '../curves/curveRelevance'
 import { type SamGene, samTest } from './sam'
-import { blockedTTest } from '../data/batch'
+import { BATCH_COND, blockedTTest } from '../data/batch'
 import { sampleLabel } from '../data/sampleLabel'
 import {
   DEFAULT_THRESHOLD,
   SAM_PERMUTATIONS,
   SAM_S0,
+  samPermutationConditions,
   type ThresholdConfig,
   welchTTest
 } from '../stats/stats'
@@ -169,8 +172,22 @@ export function runCompare(input: CompareInput): CompareTableResult {
   const transformed = transform && method === 'ttest'
   const statValue = (r: StandardRow): number => (transformed ? log2Pos(r.value) : (r.value ?? NaN))
   // A sample within one comparison: its every condition value and replicate.
-  const sampleOf = (r: StandardRow): string =>
-    groupKey([...input.activeConditions.map((c) => condValue(r, c)), r.rep])
+  const sampleOf = (r: StandardRow): string => comparisonSample(r, input.activeConditions)
+  const groupConditions = sam ? samPermutationConditions(threshold) : []
+  const samValue = (r: StandardRow) => {
+    const values = groupConditions.map((condition) => {
+      const value = condValue(r, condition)
+      return condition === BATCH_COND && !value ? input.samBatches?.[sampleLabel(r)] : value
+    })
+    return {
+      uniqID: r.uniqID,
+      sample: sampleOf(r),
+      value: statValue(r),
+      ...(values.length > 0 && values.every((value) => value != null && value !== '')
+        ? { group: JSON.stringify(values) }
+        : null)
+    }
+  }
 
   // Each value's batch, where the data carries batches ('' = in none) — named once per row, as a
   // denominator slice is read again for every numerator group.
@@ -185,7 +202,10 @@ export function runCompare(input: CompareInput): CompareTableResult {
   const { slices, comparisons, cmpCond, contextDims } = compareSlices(input)
   const raw: RawStatRow[] = []
   const samStats: Array<SamGene | undefined> = []
+  const groupSizes = new Set<number>()
   slices.forEach(({ grp, denSlice, label, rep }, si) => {
+    const coverage = [grp, denSlice].map((group) => replicateCoverage(group, sampleOf, statValue))
+    for (const group of coverage) groupSizes.add(group.total)
     const numAgg = grp.map((r) => ({ uniqID: r.uniqID, value: statValue(r) }))
     const denAgg = denSlice.map((r) => ({ uniqID: r.uniqID, value: statValue(r) }))
     const welch = welchTTest(numAgg, denAgg, transformed)
@@ -199,21 +219,19 @@ export function runCompare(input: CompareInput): CompareTableResult {
         )
       : welch
     const samRes = sam
-      ? samTest(
-          grp.map((r) => ({ uniqID: r.uniqID, sample: sampleOf(r), value: statValue(r) })),
-          denSlice.map((r) => ({ uniqID: r.uniqID, sample: sampleOf(r), value: statValue(r) })),
-          {
-            s0: threshold.samS0 ?? SAM_S0,
-            permutations: threshold.permutations ?? SAM_PERMUTATIONS,
-            seed: si + 1
-          }
-        )
+      ? samTest(grp.map(samValue), denSlice.map(samValue), {
+          s0: threshold.samS0 ?? SAM_S0,
+          permutations: threshold.permutations ?? SAM_PERMUTATIONS,
+          byGroup: groupConditions.length > 0,
+          seed: si + 1
+        })
       : undefined
     for (const w of res) {
       const s = samRes?.get(w.uniqID)
       samStats.push(s)
       const row: RawStatRow = {
         uniqID: w.uniqID,
+        coverage: minimumCoverage(coverage, w.uniqID),
         cmp_cond: cmpCond,
         comparison: label,
         mean1: w.mean1,
@@ -231,7 +249,8 @@ export function runCompare(input: CompareInput): CompareTableResult {
   })
 
   const rows = finaliseCompare(raw, threshold)
-  if (!sam) return { rows, comparisons, threshold }
+  const replicateGroupSize = groupSizes.size === 1 ? [...groupSizes][0] : undefined
+  if (!sam) return { rows, comparisons, threshold, replicateGroupSize }
   // SAM: q is the permutation q-value (not BH), and the calls follow from it.
   return {
     rows: rows.map((r, i) => {
@@ -240,11 +259,27 @@ export function runCompare(input: CompareInput): CompareTableResult {
       const row: CompareResultRow = {
         ...r,
         pQ: q,
-        ...(s ? { sam: { d: s.d, df: s.df } } : null)
+        ...(s
+          ? {
+              sam: {
+                d: s.d,
+                df: s.df,
+                ...(s.incomplete
+                  ? {
+                      incomplete: true,
+                      rawPGate: Number.isFinite(s.rawPGate)
+                        ? -Math.log10(Math.max(s.rawPGate!, 1e-300))
+                        : null
+                    }
+                  : null)
+              }
+            }
+          : null)
       }
       return { ...row, ...classifyCompareRow(row, threshold) }
     }),
     comparisons,
-    threshold
+    threshold,
+    replicateGroupSize
   }
 }

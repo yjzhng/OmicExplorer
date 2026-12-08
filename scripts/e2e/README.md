@@ -15,7 +15,7 @@ port — on **copies** of the projects, so it never touches the app you use or y
 
 ```sh
 W=<a work folder>                                   # e.g. .worktrees/e2e (git-ignored)
-scripts/e2e/setup.sh <repo> $W/base                 # copies of test_examples' SynthData, Degrader, TPP
+scripts/e2e/setup.sh <repo> $W/base                 # copies of local/test_examples' SynthData, Degrader, TPP
 scripts/e2e/setup.sh <repo> $W/new
 scripts/e2e/launch.sh <reference worktree> $W/base 5698 9334 &
 scripts/e2e/launch.sh <this worktree>      $W/new  5699 9335 &

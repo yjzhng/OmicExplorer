@@ -1,10 +1,14 @@
 /** corr: its node contract (see nodes/contract.ts). */
 import type { CorrConfig } from '../../graph/config/qc'
 import { defineSpec } from '../contract'
+import { corrMethods } from './methods'
+import { corrRoles } from './roles'
 
 export const corrSpec = defineSpec<'corr'>({
   kind: 'corr',
   label: 'Correlation',
+  methods: corrMethods,
+  roles: corrRoles,
   category: 'plotting',
   input: { accepts: ['quantity'] },
   output: null,

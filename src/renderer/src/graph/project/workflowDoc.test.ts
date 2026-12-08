@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import type { Edge } from '@xyflow/react'
 import { describe, expect, it } from 'vitest'
 
@@ -28,7 +28,7 @@ const edge = (source: string, target: string): Edge => ({
 const NODES: GraphNode[] = [step('standardize-1', 'standardize'), step('heatmap-2', 'heatmap')]
 // The lone heatmap loads as a plot group of one (every visualisation tile is a group), its subcard
 // minted from nextId (3) — so its results tile's panel id moves to the subcard's.
-const HEAT_PANEL = childPanelId('heatmap-2', 'sub-3')
+const HEAT_PANEL = childPanelId('heatmap-2', 'plot-3')
 const EDGES = [edge('standardize-1', 'heatmap-2')]
 const LAYOUT: Record<string, PanelLayoutItem[]> = {
   'standardize-1': [
@@ -55,7 +55,7 @@ describe('lone plots load as plot groups', () => {
     expect(g.type === 'step' && g.data.kind).toBe('plotGroup')
     expect(g.type === 'step' && g.data.name).toBe('my heat')
     const kids = g.type === 'step' ? (g.data.config as PlotGroupConfig).children : []
-    expect(kids).toEqual([{ id: 'sub-3', kind: 'heatmap', config: { topN: 50 } }])
+    expect(kids).toEqual([{ id: 'plot-3', kind: 'heatmap', config: { topN: 50 } }])
     expect(back.nextId).toBe(4)
     // the wiring is untouched
     expect(back.edges).toEqual(EDGES)
@@ -187,9 +187,10 @@ describe('workflow v2 serialization', () => {
     expect(back.groupLayouts).toEqual({})
   })
 
-  it('parses the workflow docs embedded in the example project', () => {
-    // Use the committed synthetic project (real-data projects are gitignored).
-    const proj = JSON.parse(readFileSync('test_examples/dummy_data/example.omicexplorer', 'utf8'))
+  // The synthetic demo project is local only (local/ is gitignored): skipped where absent.
+  const DEMO = 'local/test_examples/dummy_data/example.omicexplorer'
+  it.skipIf(!existsSync(DEMO))('parses the workflow docs embedded in the example project', () => {
+    const proj = JSON.parse(readFileSync(DEMO, 'utf8'))
     const docs = proj.folders.flatMap((f: { workflows: { doc: unknown }[] }) =>
       f.workflows.map((w) => w.doc)
     )

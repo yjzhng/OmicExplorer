@@ -29,6 +29,10 @@ export interface TidyEdge {
 export const TIDY_COL = 310
 export const TIDY_GAP = 30
 
+/** A tile's height before it's drawn (made in the form, or by an example project): a plot group
+ *  grows a row per plot. */
+export const estimatedTileHeight = (plotRows: number): number => 120 + plotRows * 30
+
 export function tidyLayout(
   nodes: TidyNode[],
   edges: TidyEdge[]

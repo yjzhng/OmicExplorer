@@ -190,9 +190,9 @@ function embedMatrix(
       if (!Number.isFinite(row[s])) missCnt++
     }
   const missingPct = cellCnt ? (100 * missCnt) / cellCnt : 0
-  // 'complete' (Spectronaut-style): drop any gene with a gap in any item, so PCA runs on fully
-  // quantified proteins with no imputation. 'impute' (default): keep every gene (gaps filled with
-  // the gene mean below).
+  // 'complete' (default, Spectronaut-style): drop any gene with a gap in any item, so PCA runs on
+  // fully quantified proteins with no imputation. 'impute': keep every gene (gaps filled with the
+  // gene mean below).
   // Both filters below select INDICES rather than rows, so `geneLabels` can be narrowed the same
   // way and a loading stays attached to the gene it came from.
   // With many samples, few genes (often none) are quantified in every one of them — 'complete'

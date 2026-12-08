@@ -1,4 +1,4 @@
-/** The dashboard's packing: gravity up, with swaps along a row (designed in mockup/resize-logic.html).
+/** The dashboard's packing: gravity up, with swaps along a row (designed in local/mockup/resize-logic.html).
  *
  *  - Every tile floats up as far as it can; sideways gaps stay where they are.
  *  - The tile being dragged or resized sits exactly where it's held, and whatever it overlaps is

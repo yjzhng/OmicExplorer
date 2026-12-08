@@ -9,14 +9,14 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 // Matches the fleet's ESLint stack (autumnLab), extended for OneProduction's
 // main (Node) + preload (Node) + renderer (browser/React) split.
 export default defineConfig([
-  // bench/ (local benchmarks) and .worktrees/ (git worktrees) are gitignored, never shipped
+  // local/ (work folders) and .worktrees/ (git worktrees) are gitignored, never shipped
   globalIgnores([
     'dist',
     'out',
     'node_modules',
     '**/*.app',
     'build-resources',
-    'bench',
+    'local',
     '.worktrees'
   ]),
 

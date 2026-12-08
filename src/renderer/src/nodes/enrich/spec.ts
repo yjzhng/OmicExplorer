@@ -8,6 +8,8 @@ import {
   ENRICH_SOURCE_LABEL
 } from '../../engine'
 import { defineSpec } from '../contract'
+import { enrichMethods } from './methods'
+import { enrichRoles } from './roles'
 
 /** enrichSourcesPresent of a result's annotations, kept by the map (and its KEGG categories): the
  *  gate is asked on every canvas render and walks every gene's annotations. A result's maps are
@@ -29,6 +31,8 @@ export function resultEnrichSources(
 export const enrichSpec = defineSpec<'enrich'>({
   kind: 'enrich',
   label: 'Enrichment',
+  methods: enrichMethods,
+  roles: enrichRoles,
   category: 'plotting',
   input: { accepts: ['comparison', 'curves'] },
   output: null,

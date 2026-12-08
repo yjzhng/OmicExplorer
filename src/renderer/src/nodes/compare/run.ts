@@ -18,6 +18,7 @@ import {
   batchSplittable,
   BATCH_COND,
   batchCondOf,
+  samPermutationConditions,
   numericConds
 } from '../../engine'
 import type { StepRunContext } from '../runContext'
@@ -140,6 +141,10 @@ export async function run(ctx: StepRunContext): Promise<void> {
     cmp = await engine.compare({
       rows: rowsArg(std),
       ...(split && batchKey === BATCH_COND ? { batchOf: batchesOf(std) } : null),
+      ...(cfg.threshold.type === 'sam_fdr' &&
+      samPermutationConditions(cfg.threshold).includes(BATCH_COND)
+        ? { samBatches: batchesOf(std) }
+        : null),
       num: cfg.num,
       den: cfg.den,
       match: split ? [...cfg.match, batchKey] : cfg.match,

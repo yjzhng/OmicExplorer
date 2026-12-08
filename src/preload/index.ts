@@ -135,6 +135,20 @@ export interface TableItem {
   sheetName: string
   columns: string[]
   rows: Array<Array<string | number | null>>
+  /** fonts and column widths, for a laid-out sheet (xlsx only) — main/xlsx's SheetLayout */
+  layout?: {
+    header?: 'title' | 'bold' | 'italic' | null
+    rows?: Array<'title' | 'bold' | 'italic' | null>
+    widths?: number[]
+  }
+}
+
+/** One map of a pathway source's catalogue, and where it sits (category › group; unset when the
+ *  hierarchy couldn't be fetched) — main/mapFetch's MapEntry. */
+interface MapCatalogueEntry {
+  id: string
+  name: string
+  places?: { cat: string; grp?: string }[]
 }
 
 const api = {
@@ -315,6 +329,75 @@ const api = {
     names: string[]
   ): Promise<{ ancestors: Record<string, string[]>; version?: string; error?: string }> =>
     ipcRenderer.invoke('go:ancestors', names),
+  /** The KEGG organism these accessions are, and its pathway maps (id, bare name) — for the
+   *  pathway map plot (KEGG's list, cached after the first time). */
+  keggPathways: (
+    accessions: string[]
+  ): Promise<{ org?: string; maps?: MapCatalogueEntry[]; error?: string }> =>
+    ipcRenderer.invoke('kegg:pathways', accessions),
+  /** A species' Reactome pathways (stable id, name), by NCBI taxon (Reactome's list, cached). */
+  reactomePathways: (
+    taxon: number
+  ): Promise<{ species?: string; maps?: MapCatalogueEntry[]; error?: string }> =>
+    ipcRenderer.invoke('reactome:pathways', taxon),
+  /** One Reactome pathway's diagram, cut down to what the pathway map draws (its own, else its
+   *  nearest ancestor's with it named as `focus`; fetched the first time, then cached). */
+  reactomeMap: (
+    stId: string
+  ): Promise<{
+    diagram?: string
+    title?: string
+    compartments?: { name: string; x: number; y: number; w: number; h: number }[]
+    nodes?: {
+      id: number
+      kind: 'gene' | 'compound' | 'map'
+      label: string
+      x: number
+      y: number
+      w: number
+      h: number
+      accs: string[]
+    }[]
+    reactions?: {
+      rid: number
+      name: string
+      x: number
+      y: number
+      inputs: number[]
+      outputs: number[]
+      catalysts: number[]
+      activators: number[]
+      inhibitors: number[]
+    }[]
+    processes?: { id: string; name: string; reactions: number[] }[]
+    focus?: string
+    error?: string
+  }> => ipcRenderer.invoke('reactome:map', stId),
+  /** One KEGG map's named processes — its KEGG NETWORK elements (human) and MODULEs, each with
+   *  its genes in `org` (fetched the first time, then cached). */
+  keggProcesses: (
+    org: string,
+    id: string
+  ): Promise<{
+    processes?: {
+      id: string
+      name: string
+      kind: 'network' | 'module'
+      genes: string[]
+    }[]
+    error?: string
+  }> => ipcRenderer.invoke('kegg:processes', org, id),
+  /** One KEGG map's topology: its KGML, its genes' UniProt accessions and its compounds' names
+   *  (fetched the first time, then cached). */
+  keggMap: (
+    org: string,
+    id: string
+  ): Promise<{
+    kgml?: string
+    uniprot?: Record<string, string[]>
+    compounds?: Record<string, string>
+    error?: string
+  }> => ipcRenderer.invoke('kegg:map', org, id),
   /** Fetch UniProt annotations for a list of accessions; returns {byId, fields, found, taxon, error?}.
    *  `refresh` bypasses the app-wide accession cache and re-queries every source. */
   fetchUniprot: (
@@ -328,6 +411,11 @@ const api = {
     taxon?: number
     keggOrg?: string
     keggCategories?: Record<string, string>
+    /** per source: the releases and fetch dates the values came from */
+    provenance?: Record<
+      string,
+      { versions: string[]; from?: string; to?: string; unrecorded?: number }
+    >
     error?: string
   }> => ipcRenderer.invoke('annot:uniprot', accessions, fields, opts),
 

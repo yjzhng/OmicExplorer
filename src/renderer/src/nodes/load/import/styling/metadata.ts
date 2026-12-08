@@ -94,6 +94,8 @@ export const metadataStyles: Record<string, CSSProperties> = {
   annSoon: { marginLeft: 'auto', fontSize: 10, color: UI.textMuted, fontStyle: 'italic' },
   // beside the buttons, taking the rest of the row and wrapping within it
   annNote: { flex: '1 1 0', minWidth: 0, marginTop: 0 },
+  // the releases the annotations came from, a row of their own under the buttons
+  annSources: { flex: '1 1 100%', fontSize: 11, color: UI.textMuted },
   dbSearchToggle: {
     display: 'inline-flex',
     alignItems: 'center',

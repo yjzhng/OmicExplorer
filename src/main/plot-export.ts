@@ -7,7 +7,7 @@ import { promisify } from 'node:util'
 import { BrowserWindow, clipboard, ipcMain, nativeImage, shell } from 'electron'
 
 import { pngDpiFor, pngWithDpi } from './png-dpi'
-import { buildCsv, buildXlsx } from './xlsx'
+import { buildCsv, buildXlsx, type SheetLayout } from './xlsx'
 
 /** One plot to write: a base64 PNG (produced in the renderer via Plotly.toImage) — or, for
  *  `svg`, the base64 SVG markup — plus the physical page size to use when wrapping it into a
@@ -44,6 +44,8 @@ export interface TableItem {
   sheetName: string
   columns: string[]
   rows: Cell[][]
+  /** fonts and column widths, for a laid-out sheet (xlsx only) */
+  layout?: SheetLayout
 }
 
 export interface TablePayload {
@@ -305,7 +307,7 @@ export function registerPlotExport(): void {
         const abs = resolveOut(baseDir, it.relPath)
         await mkdir(dirname(abs), { recursive: true })
         if (format === 'xlsx') {
-          await writeFile(abs, buildXlsx(it.sheetName, it.columns, it.rows))
+          await writeFile(abs, buildXlsx(it.sheetName, it.columns, it.rows, it.layout))
         } else {
           // BOM so Excel opens UTF-8 CSV with the right encoding.
           await writeFile(abs, '﻿' + buildCsv(it.columns, it.rows), 'utf8')

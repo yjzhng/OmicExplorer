@@ -1,5 +1,17 @@
 import { type ReactNode, useContext, useState } from 'react'
-import { CC_Q_MIN, type FdrMethod, SAM_PERMUTATIONS, SAM_S0, someNested } from '../../../engine'
+import {
+  batchesOf,
+  BATCH_COND,
+  CC_Q_MIN,
+  condLabel,
+  type ConditionKey,
+  type FdrMethod,
+  SAM_PERMUTATIONS,
+  SAM_S0,
+  samPermutationConditions,
+  someNested,
+  validFilterOn
+} from '../../../engine'
 import { ApplyStageContext } from '../../../graph/dialogs/applyStage'
 import { fitOf } from '../../../graph/models/axisFits'
 import { useGraph } from '../../../graph/store'
@@ -7,6 +19,7 @@ import { type CompareConfig, curveMethodOf, effectLabelsOf } from '../../../grap
 import { isStep } from '../../../graph/types'
 import { StatusNote } from '../../../ui/controls/StatusNote'
 import { OnOffSwitch, ToggleSwitch } from '../../../ui/controls/ToggleSwitch'
+import { ValueMultiSelect } from '../../../ui/controls/ValueMultiSelect'
 import { EffectLabelInput, Field, NumberInput, PValueInput, Section, Select } from './controls'
 import { styles } from './styles'
 
@@ -37,8 +50,9 @@ export function CompareStatisticSection({
     ('fdrMethod' in staged ||
       'samS0' in staged ||
       'permutations' in staged ||
+      'samPermutationGroups' in staged ||
       ('type' in staged && (staged.type === 'sam_fdr') !== (config.threshold.type === 'sam_fdr')))
-  // The significance statistic the FDR switch selects — names both the switch and the cutoff row.
+  // The significance statistic the FDR dropdown selects — names the cutoff row.
   // Shown as the plain P/Q value; the stored threshold (and every plot) stays −log10.
   const statLabel = t.statType === 'pQ' ? 'Q-value' : 'P-value'
   // Cutoff edits re-classify the stored result live (like dragging a volcano guide) — only the
@@ -49,6 +63,7 @@ export function CompareStatisticSection({
     'fdrMethod' in partial ||
     'samS0' in partial ||
     'permutations' in partial ||
+    'samPermutationGroups' in partial ||
     ('type' in partial && (partial.type === 'sam_fdr') !== (t.type === 'sam_fdr'))
   const setT = (partial: Partial<CompareConfig['threshold']>): void => {
     // In a plot's settings window every statistic edit waits for Apply — re-calling the genes
@@ -67,6 +82,7 @@ export function CompareStatisticSection({
           'fdrMethod' in next ||
           'samS0' in next ||
           'permutations' in next ||
+          'samPermutationGroups' in next ||
           ('type' in next && (next.type === 'sam_fdr') !== (cur.type === 'sam_fdr'))
         if (rerun) {
           g.updateConfig(id, { threshold: { ...cur, ...next } })
@@ -111,6 +127,35 @@ export function CompareStatisticSection({
     return fitOf(own, pair, pair.indexOf(resp), det).detect === '4pl'
   })()
   const sam = t.type === 'sam_fdr'
+  const samGroupConditions = useGraph((s) =>
+    sam
+      ? [
+          ...new Set(
+            s.upstreamIds(id).flatMap((u) => {
+              const result = s.results[u]
+              if (result?.kind !== 'standardize') return []
+              return batchesOf(result.std)
+                ? [...result.std.activeConditions, BATCH_COND]
+                : result.std.activeConditions
+            })
+          )
+        ].join('\u0000')
+      : ''
+  )
+  const replicateGroupSize = useGraph((s) => {
+    const r = s.results[id]
+    return r?.kind === 'compare' ? r.cmp.replicateGroupSize : undefined
+  })
+  const needsReplicateCoverage = useGraph((s) => {
+    const r = s.results[id]
+    return (
+      config.analysis !== 'curve_fit' &&
+      validFilterOn(t) &&
+      r?.kind === 'compare' &&
+      r.cmp.rows.length > 0 &&
+      !someNested(r.cmp, 'coverage', 'fraction', (has) => has)
+    )
+  })
   // The run's target–decoy FDR for CurveCurator's calls (follows its cutoffs live).
   const curveFdr = useGraph((s) => {
     const r = s.results[id]
@@ -128,6 +173,7 @@ export function CompareStatisticSection({
     )
   })
   const method = sam ? 'sam' : curveCurator ? 'curvecurator' : 'pvalue'
+  const fixedCorrection = config.detection === 'spline' || config.surface
   // The methods this analysis offers: SAM needs the t-test's per-sample values, CurveCurator a
   // curve fit's per-curve F; a two-way ANOVA has the p-value route only.
   const methods: Array<{ value: typeof method; label: string; title: string }> = [
@@ -161,11 +207,13 @@ export function CompareStatisticSection({
   ]
   return (
     <Section title="Statistic" subtitle={subtitle}>
-      {staged && (
+      {(staged || needsReplicateCoverage) && (
         <StatusNote kind="info">
           {stagedRerun
             ? 'Changes the statistic — re-runs the Compare on Apply.'
-            : 'Applies on Apply.'}
+            : needsReplicateCoverage
+              ? 'Rerun Compare to apply a count or percentage to older results.'
+              : 'Applies on Apply.'}
         </StatusNote>
       )}
       {/* The significance method first: the per-gene test's p (with or without an FDR correction,
@@ -187,7 +235,7 @@ export function CompareStatisticSection({
                   <br />
                   <b>SAM</b> — a moderated t (a fudge factor s0 added to every gene’s error, so tiny
                   variances can’t make tiny effects significant), with the FDR estimated by
-                  shuffling the sample labels (as in Perseus).
+                  shuffling the sample labels.
                 </>
               )}
               {methods.some((m) => m.value === 'curvecurator') && (
@@ -216,10 +264,81 @@ export function CompareStatisticSection({
                   : m === 'curvecurator'
                     ? // CurveCurator works on raw p (its FDR is estimated separately, not by BH).
                       { type: 'curvecurator', statType: 'pP' }
-                    : { type: 'non-linear', statType: 'pQ' }
+                    : { type: 'non-linear', statType: 'pP' }
               )
             }
           />
+        </Field>
+      )}
+      {config.analysis !== 'curve_fit' && (
+        <Field
+          label="valid filter"
+          info="Require a minimum number or percentage of valid replicates in each group before a protein can be called significant. This does not change the test statistics, FDR or plotted cutoff."
+        >
+          <div style={{ ...styles.cutoffRow, minHeight: 25 }}>
+            <OnOffSwitch
+              on={validFilterOn(t)}
+              label="Valid filter"
+              onChange={(on) =>
+                setT(
+                  on
+                    ? { validFilter: true, validFilterCount: undefined, validFilterPct: undefined }
+                    : { validFilter: false }
+                )
+              }
+            />
+            {validFilterOn(t) && (
+              <div style={styles.cutoffRow}>
+                <div style={{ flex: '0 1 48px', minWidth: 38 }}>
+                  {t.validFilterUnit === 'count' ? (
+                    <NumberInput
+                      optional
+                      value={t.validFilterCount ?? replicateGroupSize}
+                      min={1}
+                      max={replicateGroupSize}
+                      step={1}
+                      placeholder="All"
+                      style={{ height: 23, padding: '2px 5px' }}
+                      title="Minimum valid replicates per group"
+                      onChange={(v) =>
+                        setT({
+                          validFilterCount:
+                            v == null
+                              ? undefined
+                              : Math.min(replicateGroupSize ?? Infinity, Math.max(1, Math.round(v)))
+                        })
+                      }
+                    />
+                  ) : (
+                    <NumberInput
+                      value={t.validFilterPct ?? 100}
+                      min={0}
+                      max={100}
+                      step={5}
+                      style={{ height: 23, padding: '2px 5px' }}
+                      title="Minimum percentage of valid replicates per group"
+                      onChange={(v) => setT({ validFilterPct: Math.min(100, Math.max(0, v)) })}
+                    />
+                  )}
+                </div>
+                {t.validFilterUnit === 'count' && replicateGroupSize != null && (
+                  <span style={styles.inlineTag}>/ {replicateGroupSize}</span>
+                )}
+                <div style={{ flex: '0 0 auto', display: 'flex' }}>
+                  <ToggleSwitch
+                    label="Valid filter unit"
+                    size="sm"
+                    value={t.validFilterUnit ?? 'pct'}
+                    options={[
+                      { value: 'pct', label: '%' },
+                      { value: 'count', label: '#' }
+                    ]}
+                    onChange={(validFilterUnit) => setT({ validFilterUnit })}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         </Field>
       )}
       {changesNull && (
@@ -303,45 +422,51 @@ export function CompareStatisticSection({
       )}
       {method === 'pvalue' && (
         <>
-          {/* Which statistic drives the calls: raw p (off), or the adjusted q (on). Where the q is
-                        fixed by the method — the response surface method's BH × Storey's π₀ over every
-                        curve, a 4PL surface's BH over every surface — the info says which. */}
           <Field
             label="FDR control"
             info={
               <>
-                Off: calls by each gene’s raw p. On: by its q, the p corrected for testing many
-                genes.
-                {(config.detection === 'spline' || config.surface) && (
+                <b>None</b> uses raw p-values. <b>BH</b> controls the false discovery rate.
+                {!fixedCorrection && (
                   <>
-                    <br />
-                    {config.detection === 'spline'
-                      ? 'q: Benjamini–Hochberg × π₀ over every curve (Hybrid model).'
-                      : 'q: Benjamini–Hochberg over every surface (4PL surface, adjusted F).'}
+                    {' '}
+                    <b>Bonferroni</b> controls the chance of any false positive across the tests.
                   </>
                 )}
+                {config.detection === 'spline' && <> The Hybrid model uses BH scaled by π₀.</>}
               </>
             }
           >
-            <OnOffSwitch
-              on={t.statType === 'pQ'}
-              label="FDR control"
-              onChange={(on) => setT({ statType: on ? 'pQ' : 'pP' })}
+            <Select
+              value={t.statType === 'pP' ? 'none' : fixedCorrection ? 'bh' : (t.fdrMethod ?? 'bh')}
+              onChange={(v) => {
+                if (v === 'none') setT({ statType: 'pP' })
+                else if (fixedCorrection) setT({ statType: 'pQ' })
+                else setT({ statType: 'pQ', fdrMethod: v as Exclude<FdrMethod, 'none'> })
+              }}
+              options={[
+                { value: 'none', label: 'None' },
+                {
+                  value: 'bh',
+                  label: config.detection === 'spline' ? 'BH × π₀' : 'BH (Benjamini–Hochberg)'
+                },
+                ...(!fixedCorrection ? [{ value: 'bonferroni', label: 'Bonferroni' }] : [])
+              ]}
             />
           </Field>
-          {t.statType === 'pQ' && config.detection !== 'spline' && !config.surface && (
-            <Field label="correction">
-              <Select
-                value={t.fdrMethod ?? 'bh'}
-                onChange={(v) => setT({ fdrMethod: v as Exclude<FdrMethod, 'none'> })}
-                options={[
-                  { value: 'bh', label: 'Benjamini–Hochberg (FDR)' },
-                  { value: 'bonferroni', label: 'Bonferroni (FWER)' }
-                ]}
-              />
-            </Field>
-          )}
-          <Field label="boundary">
+          <Field
+            label="boundary"
+            info={
+              <>
+                <b>Linear cutoff:</b> the fold-change and p- or q-value cutoffs are independent. A
+                point must pass both.
+                <br />
+                <b>Hyperbolic:</b> excludes marginally significant points near the fold-change
+                limit. The curves approach the fold-change limits vertically and the p- or q-value
+                limit horizontally. A point must lie above its curve to pass.
+              </>
+            }
+          >
             <Select
               value={t.type}
               onChange={(v) => setT({ type: v as 'linear' | 'non-linear' })}
@@ -377,13 +502,36 @@ export function CompareStatisticSection({
               />
             </div>
           </Field>
-          <Field label="permutations">
-            <div style={styles.cutoffBox}>
-              <NumberInput
-                value={t.permutations ?? SAM_PERMUTATIONS}
-                step={50}
-                onChange={(v) => setT({ permutations: Math.max(10, Math.round(v)) })}
-              />
+          <Field
+            label="permutations"
+            info="Select conditions to shuffle labels only within groups that share that combination of values. Leave the selection empty to shuffle across the comparison."
+          >
+            <div style={styles.cutoffRow}>
+              <div style={styles.cutoffBox}>
+                <NumberInput
+                  value={t.permutations ?? SAM_PERMUTATIONS}
+                  step={50}
+                  onChange={(v) => setT({ permutations: Math.max(10, Math.round(v)) })}
+                />
+              </div>
+              <span style={styles.inlineTag}>by group</span>
+              <div style={{ flex: '1 1 0', minWidth: 0 }}>
+                <ValueMultiSelect
+                  members
+                  values={samGroupConditions.split('\u0000').filter(Boolean)}
+                  selected={samPermutationConditions(t)}
+                  noun="condition"
+                  labelOf={(key) =>
+                    key === BATCH_COND ? 'Batch (upstream)' : condLabel(key as ConditionKey)
+                  }
+                  onChange={(keys) =>
+                    setT({
+                      samPermutationGroups: keys as ConditionKey[],
+                      samPermuteByGroup: undefined
+                    })
+                  }
+                />
+              </div>
             </div>
           </Field>
           <Field label="labels" top>
@@ -476,7 +624,7 @@ export function CompareStatisticSection({
         </>
       ) : (
         <>
-          {/* SAM hyperbola stat = P_lim + b/(|FC| − FC_lim); stored as s0 = −FC_lim, with an
+          {/* Hyperbolic boundary: stat = P_lim + b/(|FC| − FC_lim); stored as s0 = −FC_lim, with an
                         optional down-side asymptote s0Down (asymmetric mode; otherwise mirrors s0). */}
           <Field label="effect size" top>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

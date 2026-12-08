@@ -9,6 +9,7 @@ import { loadCheckInfo, type LoadTone } from '../run/loadCheck'
 import { loadAbove, NODE_SPECS, plotLabel, runsIn } from '../registry'
 import { unmetRequirement } from '../run/requirements'
 import { useGraph } from '../store'
+import { isQueuedRun } from '../state/run'
 import { resolveLoadMode, unconfiguredLoad } from '../config/load'
 import type { LoadConfig } from '../config/load'
 import type { NodeData, NodeKind, PlotGroupConfig, StepStatus } from '../types'
@@ -37,9 +38,13 @@ export interface StatusInfo {
 export function plotStatusInfo(
   status: StepStatus,
   error: string | undefined,
-  block: string | null
+  block: string | null,
+  queued = false
 ): StatusInfo {
-  if (status === 'running') return runStatusInfo(status)
+  if (status === 'running') {
+    const info = runStatusInfo(status)
+    return queued ? { ...info, label: 'Waiting to run…' } : info
+  }
   if (status === 'done') return { color: '#3fae5a', label: 'Ready to view', pulse: false, ok: true }
   if (status === 'error') return { color: '#e5484d', label: error ?? 'Error', pulse: false }
   return block ? { color: UI.textMuted, label: block, pulse: false } : runStatusInfo('idle')
@@ -129,7 +134,7 @@ export function useStepStatus(id: string, data: NodeData): StatusInfo {
     if (!facts.result) return 'Run the step it reads from first'
     return null
   })()
-  if (isPlot) return plotStatusInfo(data.status, data.error, block)
+  if (isPlot) return plotStatusInfo(data.status, data.error, block, isQueuedRun(id))
   return block
     ? { color: UI.textMuted, label: block, pulse: false }
     : { color: '#3fae5a', label: 'Ready', pulse: false, ok: true }

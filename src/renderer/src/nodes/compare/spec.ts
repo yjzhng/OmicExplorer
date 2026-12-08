@@ -2,10 +2,14 @@
 import type { CompareConfig } from '../../graph/config/compare'
 import { DEFAULT_THRESHOLD } from '../../engine'
 import { defineSpec } from '../contract'
+import { compareMethods } from './methods'
+import { compareRoles } from './roles'
 
 export const compareSpec = defineSpec<'compare'>({
   kind: 'compare',
   label: 'Compare',
+  methods: compareMethods,
+  roles: compareRoles,
   subtitle: 'fold change of A | B',
   category: 'processing',
   input: { accepts: ['quantity'], max: 2 },

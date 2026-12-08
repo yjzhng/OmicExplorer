@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { runCompare } from './compareExplicit'
+import { BATCH_COND } from '../data/batch'
+import { sampleLabel } from '../data/sampleLabel'
 import { samBoundary, samTest, type SamValue } from './sam'
+import { buildVolcano } from '../plot/volcano'
+import { classifyCompareRow } from '../curves/curveRelevance'
 import { DEFAULT_THRESHOLD, studentTTwoSided } from '../stats/stats'
-import type { StandardRow } from '../types'
+import type { ConditionKey, StandardRow } from '../types'
 
 /** A seeded normal draw, for reproducible noise. */
 function gaussian(seed: number): () => number {
@@ -62,14 +66,52 @@ describe('samTest', () => {
     for (let i = 1; i < byD.length; i++) expect(byD[i].q).toBeGreaterThanOrEqual(byD[i - 1].q)
   })
 
-  it('leaves out genes with fewer than two values on a side', () => {
-    const res = samTest(
-      [...values('a', 'n', [1, 2, 3]), ...values('b', 'n', [1])],
-      [...values('a', 'd', [0, 1, 2]), ...values('b', 'd', [0, 1, 2])],
-      { s0: 0.1, permutations: 50 }
+  it('scores incomplete genes without letting them change complete-case calibration', () => {
+    const num = values('a', 'n', [1, 2, 3])
+    const den = values('a', 'd', [0, 1, 2])
+    const opts = { s0: 0.1, permutations: 50 }
+    const complete = samTest(num, den, opts)
+    expect(complete.has('a')).toBe(true)
+    const mixed = samTest(
+      [...num, ...values('b', 'n', [4, 5]), ...values('c', 'n', [1, 2, 3])],
+      [...den, ...values('b', 'd', [0, 1, 2]), ...values('c', 'd', [0, 1, NaN])],
+      opts
     )
-    expect(res.has('a')).toBe(true)
-    expect(res.has('b')).toBe(false)
+    expect(mixed.get('a')).toEqual(complete.get('a'))
+    expect(mixed.get('b')).toMatchObject({ incomplete: true, df: 3, q: complete.get('a')!.q })
+    expect(mixed.get('c')).toMatchObject({ incomplete: true })
+  })
+
+  it('excludes the reversed observed split from the two-sided null', () => {
+    const num = values('g', 'n', [4, 5])
+    const den = values('g', 'd', [0, 1])
+
+    // The only two distinct mixed splits both have smaller |d| than the observed split.
+    const repeated = samTest(num, den, { s0: 0.1, permutations: 250 }).get('g')!
+    const sampled = samTest(num, den, { s0: 0.1, permutations: 1 }).get('g')!
+    expect(repeated.q).toBe(0)
+    expect(sampled.q).toBe(0)
+    expect(samTest(den, num, { s0: 0.1, permutations: 250 }).get('g')!.q).toBe(repeated.q)
+  })
+
+  it('shuffles labels within groups without changing the observed test', () => {
+    const num = values('g', 'n', [4, 1]).map((v, i) => ({ ...v, group: String(i) }))
+    const den = values('g', 'd', [3, 0]).map((v, i) => ({ ...v, group: String(i) }))
+    const opts = { s0: 0.1, permutations: 250 }
+    const unrestricted = samTest(num, den, opts).get('g')!
+    const grouped = samTest(num, den, { ...opts, byGroup: true }).get('g')!
+    // The grouped null can't split the high and low pairs onto opposite sides.
+    expect(unrestricted.q).toBeGreaterThan(0)
+    expect(grouped).toEqual({ ...unrestricted, q: 0 })
+    expect(samTest(num, den, { ...opts, byGroup: false }).get('g')).toEqual(unrestricted)
+  })
+
+  it('does not report permutation significance when no group can exchange labels', () => {
+    const num = values('g', 'n', [4, 5]).map((v) => ({ ...v, group: 'treated' }))
+    const den = values('g', 'd', [0, 1]).map((v) => ({ ...v, group: 'control' }))
+    const result = samTest(num, den, { s0: 0.1, permutations: 250, byGroup: true }).get('g')!
+    expect(result.pVal).toBeLessThan(0.05)
+    expect(result.q).toBeNaN()
   })
 })
 
@@ -90,6 +132,40 @@ describe('samBoundary', () => {
 })
 
 describe('runCompare with SAM', () => {
+  it('uses the full selected condition combination for permutation groups', () => {
+    const rows: StandardRow[] = [
+      { cmpd: 'drug', cell: 'A', time: 1, value: 32 },
+      { cmpd: 'drug', cell: 'B', time: 2, value: 16 },
+      { cmpd: 'dmso', cell: 'A', time: 2, value: 2 },
+      { cmpd: 'dmso', cell: 'B', time: 1, value: 1 }
+    ].map((r) => ({ ...r, uniqID: 'g', dose: null, rep: 1 }))
+    const test = (groups: ConditionKey[], samBatches?: Record<string, string>) =>
+      runCompare({
+        rows,
+        samBatches,
+        num: { cmpd: ['drug'] },
+        den: { cmpd: ['dmso'] },
+        match: [],
+        pool: ['cell', 'time'],
+        activeConditions: ['cmpd', 'cell', 'time'],
+        numericConditions: [],
+        threshold: {
+          ...DEFAULT_THRESHOLD,
+          type: 'sam_fdr',
+          samPermutationGroups: groups
+        }
+      }).rows[0]
+    // Each single condition allows swaps; their combined values separate all four samples.
+    expect(test(['cell']).pQ).not.toBeNull()
+    expect(test(['time']).pQ).not.toBeNull()
+    expect(test(['cell', 'time'])).toMatchObject({ pP: test(['cell']).pP, pQ: null, signf: false })
+    expect(test([]).pQ).not.toBeNull()
+    // Separately assigned upstream batches are equivalent to a condition carrying their labels.
+    const batches = Object.fromEntries(rows.map((r) => [sampleLabel(r), String(r.time)]))
+    expect(test([BATCH_COND], batches)).toEqual(test(['time']))
+    expect(test(['cell', BATCH_COND], batches)).toEqual(test(['cell', 'time']))
+  })
+
   it('reports the permutation q as pQ and calls from it', () => {
     const z = gaussian(3)
     const rows: StandardRow[] = []
@@ -108,15 +184,16 @@ describe('runCompare with SAM', () => {
             rep,
             value: 2 ** (10 + shift + 0.2 * z())
           })
-    const res = runCompare({
+    const input = {
       rows,
       num: { cmpd: ['drug'] },
       den: { cmpd: ['dmso'] },
       match: [],
       activeConditions: ['cmpd'],
       numericConditions: [],
-      threshold: { ...DEFAULT_THRESHOLD, type: 'sam_fdr', statMin: -Math.log10(0.05) }
-    })
+      threshold: { ...DEFAULT_THRESHOLD, type: 'sam_fdr' as const, statMin: -Math.log10(0.05) }
+    }
+    const res = runCompare(input)
     // Every planted change called; a 5% FDR allows the odd null gene just past the cutoff.
     const called = new Set(res.rows.filter((r) => r.signf).map((r) => r.uniqID))
     for (let g = 0; g < 10; g++) expect(called.has(`g${g}`)).toBe(true)
@@ -125,5 +202,37 @@ describe('runCompare with SAM', () => {
       expect(r.sam).toBeDefined()
       expect(r.signf).toBe((r.pQ ?? 0) >= -Math.log10(0.05))
     }
+
+    const incomplete = {
+      ...input,
+      rows: rows.filter((r) => !(r.uniqID === 'g0' && r.cmpd === 'drug' && r.rep === 4))
+    }
+    const filtered = runCompare(incomplete).rows
+    const unfiltered = runCompare({
+      ...incomplete,
+      threshold: { ...input.threshold, samCompleteCases: false }
+    }).rows
+    expect(filtered.map((r) => r.pQ)).toEqual(unfiltered.map((r) => r.pQ))
+    expect(filtered.find((r) => r.uniqID === 'g0')).toMatchObject({
+      signf: false,
+      sam: { df: 5, incomplete: true }
+    })
+    expect(unfiltered.find((r) => r.uniqID === 'g0')?.signf).toBe(true)
+    const at75 = runCompare({
+      ...incomplete,
+      threshold: { ...input.threshold, validFilter: true, validFilterPct: 75 }
+    }).rows
+    expect(at75).toEqual(unfiltered)
+
+    // The volcano retains raw p even when an incomplete point is vetoed by the curve.
+    const hit = unfiltered.find((r) => r.uniqID === 'g0')!
+    const blocked = { ...hit, sam: { ...hit.sam!, rawPGate: 0 } }
+    const t = { ...input.threshold, statType: 'pP' as const, samCompleteCases: false }
+    const call = classifyCompareRow(blocked, t)
+    expect(call.signf).toBe(false)
+    expect(buildVolcano([{ ...blocked, ...call }], t).points[0]).toMatchObject({
+      y: hit.pP,
+      effect: 'none'
+    })
   })
 })

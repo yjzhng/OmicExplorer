@@ -1,5 +1,5 @@
 /**
- * SAM with a permutation-based FDR (Tusher et al., PNAS 2001; as Perseus runs it): each gene's
+ * SAM with a permutation-based FDR: each gene's
  * difference over its pooled standard error plus a fudge factor s0,
  *
  *   d = (m₁ − m₂) / (s + s0),   s = √((1/n₁ + 1/n₂) · pooled variance)
@@ -13,13 +13,15 @@
  * sits. The p-value reported alongside is the matching pooled (Student) t-test, so the hyperbola
  * and the volcano agree.
  */
-import { studentTTwoSided } from '../stats/stats'
+import { studentTppf, studentTTwoSided } from '../stats/stats'
 
 /** One value of one gene in one sample. */
 export interface SamValue {
   uniqID: string
   /** the sample it was measured in (any key unique within the comparison) */
   sample: string
+  /** Exchangeability block for grouped permutations. */
+  group?: string
   value: number
 }
 
@@ -29,15 +31,19 @@ export interface SamGene {
   /** the pooled t-test's p-value (s0 = 0), and its degrees of freedom n₁ + n₂ − 2 */
   pVal: number
   df: number
-  /** permutation q-value of |d| */
+  /** permutation q-value of |d|, projected from the complete-case reference for incomplete genes */
   q: number
+  incomplete?: true
+  /** FDR level at which the raw p-value clears the complete-case curve. Not a q-value. */
+  rawPGate?: number
 }
 
 export interface SamOptions {
   /** the fudge factor added to every gene's standard error (Perseus default 0.1) */
   s0: number
-  /** how many label shuffles; every distinct one is used instead when there are fewer */
+  /** how many label shuffles to sample, with replacement */
   permutations: number
+  byGroup?: boolean
   /** seed for the shuffles, so a re-run reproduces the same q-values */
   seed?: number
 }
@@ -54,58 +60,47 @@ export function rng(seed: number): () => number {
   }
 }
 
-/** n choose k (as a float; only compared against small limits). */
-function choose(n: number, k: number): number {
-  let r = 1
-  for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i
-  return r
-}
-
-/** Every k-subset of 0…n−1, as boolean masks. */
-function allSubsets(n: number, k: number): boolean[][] {
-  const out: boolean[][] = []
-  const pick: number[] = []
-  const rec = (start: number): void => {
-    if (pick.length === k) {
-      const m = new Array<boolean>(n).fill(false)
-      for (const i of pick) m[i] = true
-      out.push(m)
-      return
-    }
-    for (let i = start; i <= n - (k - pick.length); i++) {
-      pick.push(i)
-      rec(i + 1)
-      pick.pop()
-    }
-  }
-  rec(0)
-  return out
-}
-
-/** The label assignments to test under the null: every distinct relabelling when there are no
- *  more than `want` (the observed one excluded), otherwise `want` random ones. */
-function relabellings(n: number, k: number, want: number, seed: number): boolean[][] {
+/** For equal group sizes, swapping the two groups only flips the sign of d. Keep one orientation
+ *  per split and exclude the observed split in either orientation. Sample with replacement
+ *  so the requested count also applies to small comparisons. */
+function relabellings(
+  n: number,
+  k: number,
+  want: number,
+  seed: number,
+  groups?: Map<string | number, number[]>
+): boolean[][] {
+  const blocks = [...(groups?.values() ?? [Array.from({ length: n }, (_, i) => i)])].map((idx) => ({
+    idx,
+    take: idx.filter((i) => i < k).length
+  }))
+  const movable = blocks.filter(({ idx, take }) => take > 0 && take < idx.length)
+  const balanced = blocks.every(({ idx, take }) => idx.length === 2 * take)
+  // No alternative split, or the only alternative is the equivalent global label reversal.
+  if (!movable.length || (balanced && movable.length === 1 && movable[0].idx.length === 2))
+    return []
   const observed = (m: boolean[]): boolean => m.every((v, i) => v === i < k)
-  if (choose(n, k) - 1 <= want) return allSubsets(n, k).filter((m) => !observed(m))
   const rand = rng(seed)
   const out: boolean[][] = []
-  const idx = Array.from({ length: n }, (_, i) => i)
   while (out.length < want) {
-    for (let i = n - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1))
-      ;[idx[i], idx[j]] = [idx[j], idx[i]]
+    const m = Array.from({ length: n }, (_, i) => i < k)
+    for (const { idx, take } of movable) {
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1))
+        ;[idx[i], idx[j]] = [idx[j], idx[i]]
+      }
+      idx.forEach((col, i) => (m[col] = i < take))
     }
-    const m = new Array<boolean>(n).fill(false)
-    for (let i = 0; i < k; i++) m[idx[i]] = true
-    if (!observed(m)) out.push(m)
+    const split = balanced && !m[0] ? m.map((inNum) => !inNum) : m
+    if (!observed(split)) out.push(split)
   }
   return out
 }
 
 /**
  * SAM over one comparison: `num` against `den`, values already on the scale to test (log₂).
- * Genes need two values on each side; the rest are left out. A sample measured more than once for
- * a gene counts once, at its mean.
+ * Complete genes calibrate the permutation FDR. Genes with at least two values per group can
+ * be scored against that reference without moving it. Duplicate measurements are averaged.
  */
 export function samTest(num: SamValue[], den: SamValue[], opts: SamOptions): Map<string, SamGene> {
   // Columns: the numerator's samples, then the denominator's.
@@ -141,7 +136,10 @@ export function samTest(num: SamValue[], den: SamValue[], opts: SamOptions): Map
   const X = sums.map((s, r) => s.map((x, c) => (counts[r][c] ? x / counts[r][c] : NaN)))
 
   // d (and the pooled t's pieces) for one gene under one labelling.
-  const stat = (x: Float64Array, isNum: boolean[]): { d: number; t: number; df: number } | null => {
+  const stat = (
+    x: Float64Array,
+    isNum: boolean[]
+  ): { d: number; t: number; df: number; delta: number } | null => {
     let n1 = 0
     let n2 = 0
     let s1 = 0
@@ -170,18 +168,39 @@ export function samTest(num: SamValue[], den: SamValue[], opts: SamOptions): Map
     const df = n1 + n2 - 2
     const s = Math.sqrt((1 / n1 + 1 / n2) * (ss / df))
     const diff = m1 - m2
-    return { d: diff / (s + opts.s0), t: s > 0 ? diff / s : NaN, df }
+    return { d: diff / (s + opts.s0), t: s > 0 ? diff / s : NaN, df, delta: diff }
   }
 
   const observedLabels = Array.from({ length: nCols }, (_, c) => c < k)
-  const obs: Array<{ g: number; d: number; t: number; df: number }> = []
+  const obs: Array<{ g: number; d: number; t: number; df: number; delta: number }> = []
+  const incomplete: typeof obs = []
   X.forEach((x, g) => {
     const r = stat(x, observedLabels)
-    if (r && Number.isFinite(r.d)) obs.push({ g, ...r })
+    if (r && Number.isFinite(r.d)) {
+      const cohort = r.df === nCols - 2 ? obs : incomplete
+      cohort.push({ g, ...r })
+    }
   })
 
   // Null: |d| of every gene under every relabelling, pooled and sorted.
-  const perms = relabellings(nCols, k, opts.permutations, opts.seed ?? 1)
+  const groups = opts.byGroup ? new Map<string | number, number[]>() : undefined
+  if (groups) {
+    const collect = (samples: string[], values: SamValue[], offset: number): void => {
+      const bySample = new Map<string, string>()
+      for (const { sample, group } of values) if (group != null) bySample.set(sample, group)
+      samples.forEach((sample, i) => {
+        const column = i + offset
+        // An unlabeled sample isn't implicitly exchangeable with any other sample.
+        const key = bySample.get(sample) ?? column
+        const block = groups.get(key)
+        if (block) block.push(column)
+        else groups.set(key, [column])
+      })
+    }
+    collect(numSamples, num, 0)
+    collect(denSamples, den, k)
+  }
+  const perms = obs.length ? relabellings(nCols, k, opts.permutations, opts.seed ?? 1, groups) : []
   const nullD: number[] = []
   for (const m of perms)
     for (const { g } of obs) {
@@ -221,6 +240,38 @@ export function samTest(num: SamValue[], den: SamValue[], opts: SamOptions): Map
       pVal: Number.isFinite(o.t) ? studentTTwoSided(Math.abs(o.t), o.df) : NaN,
       df: o.df,
       q: runMin
+    })
+  }
+  // Use the nearest complete score, with boundaries halfway between scores (as in the volcano
+  // guide). Do not extrapolate below the range of calibrated scores.
+  const referenceLevel = (score: number): number => {
+    let lo = 0
+    let hi = order.length
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1
+      if (Math.abs(order[mid].d) > score) lo = mid + 1
+      else hi = mid
+    }
+    if (lo === order.length) return NaN
+    const lower = Math.abs(order[lo].d)
+    const upper = lo > 0 ? Math.abs(order[lo - 1].d) : Infinity
+    const index = lo > 0 && score >= lower + (upper - lower) / 2 ? lo - 1 : lo
+    return out.get(genes[order[index].g])!.q
+  }
+  for (const o of incomplete) {
+    const pVal = Number.isFinite(o.t) ? studentTTwoSided(Math.abs(o.t), o.df) : NaN
+    // Invert the guide at the actual raw p-value: what SAM cutoff would pass this point?
+    // Keep this independently of the permutation q-value so FDR edits can re-call in place.
+    const absFC = Math.abs(o.delta)
+    const guideT = studentTppf(Math.max(pVal, 1e-300), nCols - 2)
+    const guideScore = absFC / (absFC / guideT + opts.s0)
+    out.set(genes[o.g], {
+      d: o.d,
+      pVal,
+      df: o.df,
+      q: referenceLevel(Math.abs(o.d)),
+      incomplete: true,
+      rawPGate: Number.isFinite(guideScore) ? referenceLevel(guideScore) : NaN
     })
   }
   return out

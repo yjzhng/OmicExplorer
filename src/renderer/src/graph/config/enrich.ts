@@ -1,6 +1,6 @@
 /**
- * The enrichment plots' settings: Enrichment, Enrichment map, Venn & UpSet plot and the STRING
- * network.
+ * The enrichment plots' settings: Enrichment, Enrichment map, Venn & UpSet plot, the STRING
+ * network and the pathway map.
  */
 import type { EnrichSource } from '../../engine'
 import type { FcPaletteConfig, PlotAxes, PlotEffectColors, QuickAccess } from './plotStyle'
@@ -149,3 +149,19 @@ export interface StringConfig extends FcPaletteConfig {
 
 /** A STRING node's default outline width, px — query genes and interactors alike. */
 export const STRING_OUTLINE = 0.5
+
+/** Pathway map (compare): a KEGG map or a Reactome diagram with each gene box coloured by its genes' log₂FC — one
+ *  stripe per measured gene, grey where not called. The maps offered are the KEGG pathways
+ *  enriched among the significant genes, else every map holding one (nodes/pathwayMap/maps.ts). */
+export interface PathwayMapConfig extends FcPaletteConfig {
+  /** the map shown, by its KEGG id (hsa04010); unset, or not among a facet's maps = its first */
+  map?: string
+  /** a map on its source's own coordinates (KEGG's, Reactome's curated diagram: 'source', unset),
+   *  or laid out afresh by ELK, each molecule once ('auto') */
+  layout?: 'source' | 'auto'
+  /** whose maps: KEGG's or Reactome's; unset = the first the genes carry */
+  source?: 'kegg' | 'reactome'
+  /** the process lit on it (a KEGG network or module id); unset = none */
+  process?: string
+  quick?: QuickAccess
+}

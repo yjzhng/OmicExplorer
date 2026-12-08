@@ -153,6 +153,9 @@ beforeEach(() => {
           'R-HSA-6\tTP53 regulates G1/S\tHomo sapiens'
         ].join('\n')
       )
+    // The releases the provenance records.
+    if (url.includes('rest.kegg.jp/info/kegg')) return ok('kg   Release 116.0+/12-03, Dec 25')
+    if (url.includes('data/database/version')) return ok('95')
     if (url.includes('rest.kegg.jp/link/pathway')) return ok('eco:b3932\tpath:eco03050')
     if (url.includes('rest.kegg.jp/list/pathway'))
       return ok(
@@ -173,6 +176,23 @@ beforeEach(() => {
 
 const run = (fields: string[]): Promise<AnnotOut> =>
   handlers['annot:uniprot']({ sender: { send: () => {} } }, Object.keys(UNIPROT_ROWS), fields)
+
+describe('annot:uniprot — provenance', () => {
+  it("records each source's release and today's date, in the result and the cache", async () => {
+    const res = (await run(['protein_name', 'kegg', 'cog', 'reactome'])) as AnnotOut & {
+      provenance?: Record<string, { versions: string[]; from?: string; to?: string }>
+    }
+    const day = new Date().toISOString().slice(0, 10)
+    expect(res.provenance).toEqual({
+      uniprot: { versions: ['2026_01'], from: day, to: day },
+      kegg: { versions: ['116.0+/12-03'], from: day, to: day },
+      cog: { versions: ['COG2020 (categories COG2024)'], from: day, to: day },
+      reactome: { versions: ['95'], from: day, to: day }
+    })
+    const e = written?.byAcc['P04637'] as UniEntry & { src?: Record<string, unknown> }
+    expect(e.src?.reactome).toEqual({ version: '95', fetched: day })
+  })
+})
 
 describe('annot:uniprot — locus', () => {
   it('fills locus from the ordered locus name, absent where UniProt has none', async () => {

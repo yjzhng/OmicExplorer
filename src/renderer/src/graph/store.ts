@@ -316,6 +316,9 @@ export interface GraphState {
   /** Save a template of the project (see graph/project/project/template.ts) keeping `sections`, at a path picked
    *  in the save window; true once written. The project itself is untouched. */
   saveTemplate: (sections: TemplateSections) => Promise<boolean>
+  /** Export the methods summary (graph/methods) as an .xlsx table, through the save window. False
+   *  when cancelled or it failed (saveError says why). */
+  exportMethods: () => Promise<boolean>
   /** Start a new (unsaved) project from a template picked in the open window. */
   newFromTemplate: () => Promise<void>
   refreshDataFiles: () => Promise<void>

@@ -21,6 +21,9 @@ function cmpRows(n: number): Record<string, unknown>[] {
       extra: i % 4 ? { temp: `${37 + (i % 3)}` } : null
     }
     if (i % 53 === 0) delete r.pQ
+    if (i % 7 === 0) r.incomplete = true
+    if (i % 5 === 0) r.coverage = { count: 2 + (i % 3), fraction: (2 + (i % 3)) / 4 }
+    if (i % 11 === 0) r.sam = { incomplete: true, rawPGate: i % 2 ? 0.5 : 2 }
     return r
   })
 }
@@ -52,9 +55,13 @@ describe('recallTable', () => {
   it("gives each row's call, the rest of the table untouched", () => {
     for (const t of [
       base,
+      { ...base, validFilter: true },
+      { ...base, validFilter: true, validFilterPct: 75 },
+      { ...base, validFilter: true, validFilterUnit: 'count' as const, validFilterCount: 3 },
       { ...base, statType: 'pP' as const, statMin: 2 },
       { ...base, type: 'non-linear' as const, s0: 0.5, b: 1 },
-      { ...base, type: 'sam_fdr' as const, statMin: 1 }
+      { ...base, type: 'sam_fdr' as const, statMin: 1 },
+      { ...base, type: 'sam_fdr' as const, statMin: 1, validFilter: false }
     ])
       for (const hidden of [new Set<string>(), new Set(['g3', 'g40'])]) {
         const tab = recallTable(holder, t, hidden)

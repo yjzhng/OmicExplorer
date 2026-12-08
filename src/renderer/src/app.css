@@ -401,6 +401,25 @@
   }
 }
 
+/* The home page's project buttons: a tint under the pointer, and while the button's menu is open
+   (tinted by the button's own text colour, so the accent button lightens as the others darken). */
+.oe-home-action:not(:disabled):hover,
+.oe-home-action[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* The home page's project rows (Last / Recent): a tint under the pointer, a deeper one pressed (a
+   row in a card doesn't shrink as a button does). */
+.oe-home-row {
+  transition: box-shadow var(--motion-hover) var(--ease-move);
+}
+.oe-home-row:hover {
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--text) 6%, transparent);
+}
+.oe-home-row:active {
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--text) 12%, transparent);
+}
+
 /* The home page's Getting started buttons: the icon keeps its size when a third of the column is
    tight for the label (it would otherwise be squeezed away first). */
 .oe-guide-btn svg {

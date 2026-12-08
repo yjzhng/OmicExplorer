@@ -1,9 +1,11 @@
 /** Project templates (`.omicexplorer-template`): a project's structure — its folders' workflows —
  *  without its data, to start new projects from (see the store's newFromTemplate). What else it
- *  keeps is chosen per section when it's saved (TEMPLATE_SECTIONS). A template never holds
+ *  keeps is chosen per section when it's saved (TEMPLATE_SECTIONS): every tile's settings by their
+ *  role (graph/config/roles.ts) — analysis, look, import — wherever the tile is. A template never holds
  *  results, folder paths, input file names or fetched annotations: those belong to the data. */
 import { deserializeProject, PROJECT_VERSION, type ProjectFile } from './project'
-import { categoryOf, NODE_SPECS } from '../registry'
+import { NODE_SPECS } from '../registry'
+import { keepRoles, type SettingRole } from '../config/roles'
 import type { InteractiveImport, LoadConfig } from '../config/load'
 import type { NodeConfig, NodeKind, PlotGroupConfig } from '../types'
 import type { WorkflowDoc } from './workflowDoc'
@@ -19,7 +21,7 @@ export const TEMPLATE_SECTIONS: Array<{ key: TemplateSection; label: string }> =
   { key: 'analysis', label: 'Analysis settings' },
   { key: 'importMapping', label: 'Import mapping' },
   { key: 'plotLayout', label: 'Plot layout' },
-  { key: 'plotSettings', label: 'Plot settings' },
+  { key: 'plotSettings', label: 'Display settings' },
   { key: 'geneSets', label: 'Genesets' }
 ]
 
@@ -53,37 +55,48 @@ function templateSpec(spec: InteractiveImport): InteractiveImport {
   return out
 }
 
-function loadConfig(cfg: LoadConfig, keepMapping: boolean): LoadConfig {
-  const out: LoadConfig = { ...cfg, data: null, samplesheet: null, db: null, matrix: null }
-  // what the files were when read: a template has none
-  delete out.convertedFrom
-  delete out.readStamps
-  if (keepMapping && cfg.interactive) out.interactive = templateSpec(cfg.interactive)
-  else delete out.interactive
-  if (!keepMapping) {
-    delete out.units
-    delete out.numericConditions
-  }
-  return out
+/** What a template keeps of a setting with role `role`, given the sections chosen: the tile's
+ *  structure always, its data never. */
+const keeps =
+  (s: TemplateSections) =>
+  (role: SettingRole): boolean =>
+    role === 'structure'
+      ? true
+      : role === 'analysis'
+        ? s.analysis
+        : role === 'look'
+          ? s.plotSettings
+          : role === 'import'
+            ? s.importMapping
+            : false
+
+/** A tile's settings as a template keeps them: each by its role (nodes/<kind>/roles.ts), the rest
+ *  a fresh tile's. */
+function keptConfig(kind: NodeKind, cfg: NodeConfig, s: TemplateSections): NodeConfig {
+  const spec = NODE_SPECS[kind]
+  return keepRoles(cfg, spec.defaultConfig(), spec.roles, keeps(s))
 }
 
-function plotGroupConfig(cfg: PlotGroupConfig, keepSettings: boolean): PlotGroupConfig {
+function plotGroupConfig(cfg: PlotGroupConfig, s: TemplateSections): PlotGroupConfig {
   return {
-    ...cfg,
+    ...(keptConfig('plotGroup', cfg, s) as PlotGroupConfig),
     // a child's run state is the data's, not the template's
     children: cfg.children.map((c) => ({
       id: c.id,
       kind: c.kind,
-      config: keepSettings ? c.config : NODE_SPECS[c.kind].defaultConfig()
+      config: keptConfig(c.kind, c.config, s)
     }))
   }
 }
 
 function nodeConfig(kind: NodeKind, cfg: NodeConfig, s: TemplateSections): NodeConfig {
-  if (kind === 'load') return loadConfig(cfg as LoadConfig, s.importMapping)
-  if (kind === 'plotGroup') return plotGroupConfig(cfg as PlotGroupConfig, s.plotSettings)
-  const keep = categoryOf(kind) === 'plotting' ? s.plotSettings : s.analysis
-  return keep ? cfg : NODE_SPECS[kind].defaultConfig()
+  if (kind === 'plotGroup') return plotGroupConfig(cfg as PlotGroupConfig, s)
+  const out = keptConfig(kind, cfg, s)
+  if (kind === 'load') {
+    const load = out as LoadConfig
+    if (load.interactive) load.interactive = templateSpec(load.interactive)
+  }
+  return out
 }
 
 function templateDoc(doc: WorkflowDoc, s: TemplateSections): WorkflowDoc {

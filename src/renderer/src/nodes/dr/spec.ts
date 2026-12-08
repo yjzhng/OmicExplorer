@@ -4,10 +4,12 @@ import { type ConditionKey, condLabel, contextOf } from '../../engine'
 import { defineSpec } from '../contract'
 import { responseAxisVariants } from '../kit/variants'
 import { SURFACES, needSeries } from '../kit/requirements'
+import { drRoles } from './roles'
 
 export const drSpec = defineSpec<'dr'>({
   kind: 'dr',
   label: 'Dose/time-response',
+  roles: drRoles,
   category: 'plotting',
   // From a Compare: every gene's response over the levels; from a Curve fit: its fitted curves.
   // From a Contrast: the hovered gene's response on

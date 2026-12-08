@@ -26,6 +26,7 @@ export function projectSlice(
   | 'saveProjectAs'
   | 'saveTemplate'
   | 'newFromTemplate'
+  | 'exportMethods'
   | 'refreshDataFiles'
   | 'forgetRecent'
   | 'pruneMissingRecents'

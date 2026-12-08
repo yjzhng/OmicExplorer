@@ -450,6 +450,18 @@ function refProteinRerun(raw: RawProject): void {
     }
 }
 
+// ── 0.6.2: a plot's dashboard panel by its address ─────────────────────────────────────────
+
+/** A plot in a plot tile has one address, `tile/plot` — the key of its result — and its dashboard
+ *  panel takes it too: a layout saved before wrote the panel `tile::plot`. */
+function panelIdsAsAddresses(raw: RawProject): void {
+  for (const f of raw.folders ?? [])
+    for (const w of f.workflows ?? [])
+      for (const items of Object.values(w.doc?.groupLayouts ?? {}))
+        for (const it of items ?? [])
+          if (typeof it?.i === 'string' && it.i.includes('::')) it.i = it.i.replace('::', '/')
+}
+
 // ── the list ────────────────────────────────────────────────────────────────────────────────
 
 /** Every upgrade, in release order. APPEND new ones; never edit or remove one (see top). */
@@ -473,6 +485,11 @@ export const UPGRADES: readonly Upgrade[] = [
     since: '0.5.0',
     what: 'a reference protein divides: re-run its Clean data',
     run: refProteinRerun
+  },
+  {
+    since: '0.6.2',
+    what: "a plot's dashboard panel is keyed by its address (tile/plot)",
+    run: panelIdsAsAddresses
   }
 ]
 

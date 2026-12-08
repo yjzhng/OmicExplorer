@@ -24,7 +24,7 @@ export interface ScaleEvidence {
 }
 
 /**
- * Guess the scale values arrive on. A heuristic — the user confirms it beside a histogram:
+ * Guess the scale values arrive on. A heuristic, shown beside a histogram (not overridable):
  *  - any value < 0 → logged (raw intensities are never negative; log values / log-ratios can be);
  *  - otherwise a maximum above 60 → linear (log intensities stay small);
  *  - otherwise by SHAPE: raw intensities are strongly right-skewed (a pile near zero, a long

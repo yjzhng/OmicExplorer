@@ -1,6 +1,8 @@
 /** string: its node contract (see nodes/contract.ts). */
 import type { StringConfig } from '../../graph/config/enrich'
 import { defineSpec } from '../contract'
+import { stringMethods } from './methods'
+import { stringRoles } from './roles'
 import { resultStringTaxon } from '../kit/requirements'
 
 const NO_ANN: Record<string, Record<string, string>> = {}
@@ -8,6 +10,8 @@ const NO_ANN: Record<string, Record<string, string>> = {}
 export const stringSpec = defineSpec<'string'>({
   kind: 'string',
   label: 'STRING network',
+  methods: stringMethods,
+  roles: stringRoles,
   category: 'plotting',
   input: { accepts: ['comparison', 'curves'] },
   output: null,

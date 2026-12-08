@@ -14,7 +14,8 @@ export function SwitchBar({
   optionLabel,
   onChange,
   inline,
-  optionDisabled
+  optionDisabled,
+  stepper = false
 }: {
   label: string
   value: string
@@ -27,6 +28,9 @@ export function SwitchBar({
   inline?: boolean
   /** an option that can't be picked (greyed): the reason, shown as its tooltip; else undefined */
   optionDisabled?: (o: string) => string | undefined
+  /** options of one kind to step through (a pathway map's maps): always the searchable dropdown,
+   *  with its ‹ › and n/m readout */
+  stepper?: boolean
 }): ReactNode {
   return (
     <div
@@ -49,9 +53,10 @@ export function SwitchBar({
             }
           })}
           onChange={onChange}
-          fit
+          fit={!stepper}
           // a plot's own settings: different things, no ‹ › to step through them
-          pager={false}
+          pager={stepper}
+          {...(stepper ? { cap: 0, counter: true } : null)}
         />
       </div>
     </div>

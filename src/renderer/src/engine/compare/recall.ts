@@ -4,6 +4,7 @@
  *  the one re-calling each row gives (graph/state/shared.ts reclassify). */
 import { classifyCompareRow } from '../curves/curveRelevance'
 import { holderTable } from '../columns/lazyRows'
+import { nestedCol } from '../columns/rowView'
 import { thresholdLabel, type ThresholdConfig } from '../stats/stats'
 import { encodeColumn, tableColumn, type Pool, type Table } from '../columns/wire'
 
@@ -25,16 +26,31 @@ export function recallTable(
   const fc = read('log2FC')
   const pP = read('pP')
   const pQ = read('pQ')
+  const missing = read('incomplete')
+  const validCount = nestedCol(holder, 'coverage', 'count')
+  const validFraction = nestedCol(holder, 'coverage', 'fraction')
+  const incomplete = nestedCol(holder, 'sam', 'incomplete')
+  const rawPGate = nestedCol(holder, 'sam', 'rawPGate')
   const id = read('uniqID')
   const n = tab.n
   const signf: boolean[] = new Array(n)
   const effect: string[] = new Array(n)
   for (let i = 0; i < n; i++) {
+    const count = validCount(i)
+    const fraction = validFraction(i)
     const cls = classifyCompareRow(
       {
         log2FC: fc(i) as number | null,
         pP: pP(i) as number | null,
-        pQ: pQ(i) as number | null
+        pQ: pQ(i) as number | null,
+        incomplete: missing(i) === true,
+        coverage:
+          typeof count === 'number' && typeof fraction === 'number'
+            ? { count, fraction }
+            : undefined,
+        sam: incomplete(i)
+          ? { incomplete: true, rawPGate: rawPGate(i) as number | null }
+          : undefined
       },
       t
     )

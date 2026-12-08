@@ -65,6 +65,13 @@ export function resetMsigMemo(): void {
   for (const sp of Object.keys(msigCache) as ('Hs' | 'Mm')[]) delete msigCache[sp]
 }
 
+/** The MSigDB release an accession's hallmark sets come from, by its taxon ("2026.1.Hs");
+ *  undefined for a species with no hallmark collection. */
+export async function msigdbReleaseOf(taxon: string): Promise<string | undefined> {
+  const species = MSIG_SPECIES[parseInt(taxon, 10)]
+  return species ? msigVersion(species.sp) : undefined
+}
+
 /** Tag each accession with the hallmark sets its gene symbol belongs to. Set names are kept verbatim
  *  (`HALLMARK_APOPTOSIS`) — that's the identifier people match against MSigDB. `namesOf` is the raw
  *  UniProt gene-names cell, primary symbol first: every synonym is tried, because UniProt and MGI

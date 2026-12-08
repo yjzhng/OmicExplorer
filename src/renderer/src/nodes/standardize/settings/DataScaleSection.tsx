@@ -124,7 +124,8 @@ export function DataScaleSection({
             { value: 'log10' as const, label: scaleName('log10') },
             { value: 'log2' as const, label: scaleName('log2') }
           ]}
-          // Display-only (analyses read linear rows) — so no re-run, the table just re-presents.
+          // The rows stay linear, so no re-run here: the table re-presents. The Compares below go
+          // stale, since they test on this scale.
           onChange={(v) => setLogTransform(id, v as LogTransform)}
         />
       }

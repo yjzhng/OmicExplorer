@@ -1,4 +1,6 @@
 import type { Edge } from '@xyflow/react'
+import { rethresholded } from '../methods/stamp'
+import { runsOf } from '../methods/summary'
 import {
   type ThresholdConfig,
   applyCurveFdr,
@@ -53,7 +55,8 @@ export function reclassify(
   // Off the columns when it's columnar and its calls need only fold change and p-values (recall.ts)
   const tab = recallTable(res.cmp, threshold, hidden)
   const fast = tab && lazyCopy(res.cmp, { threshold, curveFdr: undefined, ccAlpha: undefined }, tab)
-  if (fast) return { ...res, cmp: fast }
+  const madeBy = rethresholded(res.madeBy, threshold)
+  if (fast) return { ...res, cmp: fast, madeBy }
   const label = thresholdLabel(threshold)
   // A curve fit's target–decoy q-values and FDR follow CurveCurator's alpha and fold-change
   // limits — re-derived from the decoys kept with the result (absent under other thresholds)
@@ -72,7 +75,8 @@ export function reclassify(
   })
   return {
     ...res,
-    cmp: { ...res.cmp, rows, threshold, curveFdr: withQ.fdr, ccAlpha: withQ.alphas }
+    cmp: { ...res.cmp, rows, threshold, curveFdr: withQ.fdr, ccAlpha: withQ.alphas },
+    madeBy
   }
 }
 /** The results behind undo/redo: replaced versions spill to session files (see historyCache.ts).
@@ -217,7 +221,9 @@ export function syncActiveSlot(get: Getter, set: Setter): void {
         : {
             ...f,
             workflows: f.workflows.map((w) =>
-              w.id === s.activeWorkflowId ? { ...w, doc, results: s.results, mask: liveMask } : w
+              w.id === s.activeWorkflowId
+                ? { ...w, doc, results: s.results, mask: liveMask, runs: runsOf(s.results) }
+                : w
             )
           }
     )

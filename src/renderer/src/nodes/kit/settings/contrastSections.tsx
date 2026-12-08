@@ -9,7 +9,7 @@ import {
   upperOnly
 } from '../../../engine'
 import { ApplyStageContext } from '../../../graph/dialogs/applyStage'
-import { tailStep } from '../../../graph/models/contrastModel'
+import { confOfSideTail, sideTailPct, tailStep } from '../../../graph/models/contrastModel'
 import { useGraph } from '../../../graph/store'
 import { type ContrastConfig, resolveContrastSource } from '../../../graph/config/contrast'
 import { isStep } from '../../../graph/types'
@@ -83,11 +83,10 @@ export function ContrastStatPanel({
   const inputCount = useGraph((s) => s.edges.filter((e) => e.target === id).length)
   const sideWord = resolveContrastSource(config, inputCount) === 'pair' ? 'dataset' : 'group'
   const asym = config.stat?.asymmetric ?? false
-  // Shown as the TAIL — the % called on that side (1 − confidence): "top 1%" reads more
-  // directly than "99% confidence". Stored as confidence as before.
-  // To 0.001% (confidence 0.99999), the finest tail.
-  const pctOf = (c: number): number => Math.round((1 - c) * 1e5) / 1e3
-  const clamp = (v: number): number => Math.min(0.99999, Math.max(0.5, 1 - v / 100))
+  // Shown as the TAIL on that side — half of 1 − confidence (sideTailPct): "top 0.5%" reads more
+  // directly than "99% band". Stored as the band's confidence.
+  const pctOf = sideTailPct
+  const clamp = confOfSideTail
   const confRow = (
     tag: string,
     value: number,
@@ -102,7 +101,7 @@ export function ContrastStatPanel({
           step={0.001}
           ladder={tailStep}
           min={0.001}
-          max={50}
+          max={25}
           disabled={disabled}
           title={disabled ? 'Mirrors the top tail — switch on asymmetric to edit' : undefined}
           onChange={onChange}
@@ -145,7 +144,7 @@ export function ContrastStatPanel({
         />
       </Field>
       {correlated ? (
-        // The prediction band's level, entered as the tail called (top 1% = 99% confidence).
+        // The prediction band's level, entered as the tail called on each side (top 0.5% = a 99% band).
         // Asymmetric: the band below the line has its own; mirrored, its box is disabled, like
         // Compare's effect-size cutoffs.
         <Field label="cutoff" top>

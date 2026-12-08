@@ -11,6 +11,8 @@ import { registerCloseGuard } from './close-guard'
 import { registerPlotExport } from './plot-export'
 import { registerAnnotate } from './annotate'
 import { registerGoHierarchy } from './goHierarchy'
+import { registerKeggMap } from './keggMap'
+import { registerReactomeMap } from './reactomeMap'
 import { registerStringNet } from './string-net'
 import { registerPark } from './park'
 import { registerRefCache } from './ref-cache'
@@ -120,6 +122,8 @@ if (shoot) {
     registerPlotExport() // renderer ↔ main plot-image writing (Export plots)
     registerAnnotate() // renderer ↔ main external-annotation fetch (UniProt)
     registerGoHierarchy() // renderer ↔ main GO's hierarchy (the enrichment map's nesting)
+    registerKeggMap() // renderer ↔ main KEGG pathway maps (the pathway map plot)
+    registerReactomeMap() // renderer ↔ main Reactome diagrams (the pathway map plot)
     registerStringNet() // renderer ↔ main STRING network fetch
     registerPark() // inactive workflows' results parked on disk (renderer memory)
     registerRefCache() // Settings › Database: the UniProt / STRING cache's contents

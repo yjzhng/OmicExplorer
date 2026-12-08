@@ -155,7 +155,7 @@ export interface ClusterConfig {
   markersUnderArrows?: boolean
   /** Per-gene scaling before embedding. 'unit' z-scores each gene to unit variance
    *  (correlation PCA — every gene weighted equally); 'none' only mean-centers, letting
-   *  high-variance genes dominate (covariance PCA — matches Spectronaut). Defaults to 'unit'. */
+   *  high-variance genes dominate (covariance PCA — matches Spectronaut). Defaults to 'none'. */
   scale?: 'unit' | 'none'
   /** Missing-value policy. 'impute' fills gaps with the gene mean (keeps every gene); 'complete'
    *  drops any gene missing in any sample (Spectronaut-style, no imputation) — imputing instead when that
@@ -163,7 +163,7 @@ export interface ClusterConfig {
   missing?: 'impute' | 'complete'
   /** Per-sample normalization. 'median' removes each sample's offset; 'zscore' also removes its
    *  scale (per-sample standardization, like Pearson); 'quantile' forces a common distribution;
-   *  'none' leaves the log2 values as-is. Defaults to 'median'. */
+   *  'none' leaves the log2 values as-is. Defaults to 'none'. */
   center?: 'median' | 'zscore' | 'quantile' | 'none'
   /** Feature selection: embed only the N most-variable genes (0 / undefined = all). Restricting to
    *  the most variable proteins stops p ≫ n dilution from flattening PC1. */

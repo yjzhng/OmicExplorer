@@ -28,6 +28,7 @@ import {
 } from '../graph/types'
 import type { LegendConfig, PlotAxes } from '../graph/config/plotStyle'
 import { Spinner } from '../ui/controls/Spinner'
+import { StatusIcon } from '../ui/controls/StatusNote'
 import { SUBSET_TOGGLE_KINDS } from './subset'
 import { PanelBody } from './PanelBody'
 import { TILE_BUTTON_STYLE } from './tileButton'
@@ -148,7 +149,10 @@ export const PanelTile = memo(function PanelTile({
   // text: nothing to pace or veil, so it takes the new state at once — a spinner over "Not run
   // yet" read as a draw that never came.
   const runState = child ? (child.status ?? 'idle') : node.data.status
-  const charted = !isPlot || (runState === 'done' && !!results[plotResultKey(node.id, child?.id)])
+  const resultKey = plotResultKey(node.id, child?.id)
+  const charted = !isPlot || (runState === 'done' && !!results[resultKey])
+  const pendingDraw = behind && charted
+  const firstDraw = pendingDraw && isPlot && !applied.results[resultKey]
   if (behind && !charted) setApplied({ facetSel, results })
   useEffect(() => {
     if (!behind || !charted) return
@@ -333,32 +337,39 @@ export const PanelTile = memo(function PanelTile({
           // Built on screen first, then — in the background — the tiles further down the page.
           <DeferredMount urgent={near} draw={draw}>
             {/* The tile's axis overrides reach every PlotlyChart inside (faceted plots too). */}
-            <PlotAxesContext.Provider value={axesCtx}>
-              {/* One tile that throws must not blank the whole Results page: it reports itself
-                  in place, and the other tiles still draw. */}
-              <PanelErrorBoundary
-                label={`${label} · ${child ? `${node.id}/${child.id}` : node.id}`}
-                nodeId={child ? `${node.id}/${child.id}` : node.id}
-                kind={child ? child.kind : node.data.kind}
-                resetKey={applied}
-              >
-                <PlotBody
-                  key={`${categorical}|${customKey}|${plotFont}`}
-                  node={node}
-                  edges={edges}
-                  results={applied.results}
-                  child={child}
-                  selectedOnly={selectedOnly}
-                  facetSel={applied.facetSel}
-                />
-              </PanelErrorBoundary>
-            </PlotAxesContext.Provider>
+            {firstDraw ? (
+              <div role="status" style={styles.drawStatus}>
+                <StatusIcon kind="progress" />
+                Drawing plot…
+              </div>
+            ) : (
+              <PlotAxesContext.Provider value={axesCtx}>
+                {/* One tile that throws must not blank the whole Results page: it reports itself
+                    in place, and the other tiles still draw. */}
+                <PanelErrorBoundary
+                  label={node.data.name ? `${node.data.name} · ${label}` : label}
+                  nodeId={plotResultKey(node.id, child?.id)}
+                  kind={child ? child.kind : node.data.kind}
+                  resetKey={applied}
+                >
+                  <PlotBody
+                    key={`${categorical}|${customKey}|${plotFont}`}
+                    node={node}
+                    edges={edges}
+                    results={applied.results}
+                    child={child}
+                    selectedOnly={selectedOnly}
+                    facetSel={applied.facetSel}
+                  />
+                </PanelErrorBoundary>
+              </PlotAxesContext.Provider>
+            )}
           </DeferredMount>
         }
         {/* Waiting its turn to show the new condition / results (see `applied`): the old plot
             dimmed, with a spinner, so it doesn't read as the new one. */}
-        {behind && charted && <div style={styles.staleVeil} />}
-        {behind && charted && near && <Spinner size={20} />}
+        {pendingDraw && !firstDraw && <div style={styles.staleVeil} />}
+        {pendingDraw && !firstDraw && near && <Spinner size={20} />}
       </PlotScroll>
     </div>
   )
@@ -406,6 +417,15 @@ const styles: Record<string, CSSProperties> = {
   btnFail: { background: '#e0678f', color: '#fff', border: '1px solid #e0678f' },
   // the plot's area: it scrolls (and fades) where the plot needs more room (PlotScroll)
   body: { flex: 1, minHeight: 0 },
+  drawStatus: {
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    color: UI.textMuted
+  },
   // Over a plot that's waiting to update: the panel colour, half see-through.
   staleVeil: {
     position: 'absolute',

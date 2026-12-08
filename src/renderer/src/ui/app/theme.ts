@@ -194,6 +194,8 @@ export const HIGHLIGHT = '#ff2d95'
 /** QC colour — the logo's blue (sampled from build-resources/icon.png), distinct from the
  *  greyscale accent so the violins/boxes/bars read clearly in both themes. */
 export const QC_FILL = '#7780fc'
+/** The tutorial's colour: its light bulb, and the button that starts it in the User Guide. */
+export const TUTORIAL_AMBER = '#e2b93b'
 
 /** A hex (#rgb / #rrggbb) or rgb() colour at an opacity, as rgba — for the Plotly parts that take
  *  no opacity of their own (error bars, fills). Any other colour string passes through unchanged. */

@@ -7,43 +7,49 @@ import { fetchT, KEGG_CAT_COL, KEGG_COL, KEGG_GRP_COL } from './annotateShared'
 
 /** map number (5 digits) → its pathway category and pathway group, parsed from the br08901 BRITE
  *  hierarchy. Organism-independent (keyed by the shared map number), so it's fetched + memoised once. */
-interface BriteLevels {
+export interface BriteLevels {
   cat: string
   grp: string
 }
+
+/** br08901's htext → map number → its levels. A = pathway category, B = pathway group, C =
+ *  "<mapNumber>  <pathway name>"; A/B lines may be "A<b>Metabolism</b>" or "A09100 Metabolism" —
+ *  markup and any code stripped. */
+export function parseBrite(text: string): Record<string, BriteLevels> {
+  const out: Record<string, BriteLevels> = {}
+  let cat = ''
+  let grp = ''
+  const label = (line: string): string =>
+    line
+      .slice(1)
+      .replace(/<[^>]+>/g, '')
+      .trim()
+      .replace(/^\d+\s+/, '')
+      .trim()
+  for (const line of text.split('\n')) {
+    if (!line) continue
+    if (line[0] === 'A') {
+      cat = label(line)
+      grp = ''
+    } else if (line[0] === 'B') grp = label(line)
+    else if (line[0] === 'C') {
+      const m = line
+        .slice(1)
+        .trim()
+        .match(/^(\d{5})\s+(.*)$/)
+      if (m && cat) out[m[1]] = { cat, grp }
+    }
+  }
+  return out
+}
+
 let briteCache: Record<string, BriteLevels> | null = null
 async function loadBrite(): Promise<Record<string, BriteLevels>> {
   if (briteCache) return briteCache
-  const out: Record<string, BriteLevels> = {}
+  let out: Record<string, BriteLevels> = {}
   try {
     const res = await fetchT('https://rest.kegg.jp/get/br:br08901')
-    if (res.ok) {
-      let cat = ''
-      let grp = ''
-      // htext levels: A = pathway category, B = pathway group, C = "<mapNumber>  <pathway name>".
-      // A/B lines may be "A<b>Metabolism</b>" or "A09100 Metabolism" — strip markup + any code.
-      const label = (line: string): string =>
-        line
-          .slice(1)
-          .replace(/<[^>]+>/g, '')
-          .trim()
-          .replace(/^\d+\s+/, '')
-          .trim()
-      for (const line of (await res.text()).split('\n')) {
-        if (!line) continue
-        if (line[0] === 'A') {
-          cat = label(line)
-          grp = ''
-        } else if (line[0] === 'B') grp = label(line)
-        else if (line[0] === 'C') {
-          const m = line
-            .slice(1)
-            .trim()
-            .match(/^(\d{5})\s+(.*)$/)
-          if (m && cat) out[m[1]] = { cat, grp }
-        }
-      }
-    }
+    if (res.ok) out = parseBrite(await res.text())
   } catch {
     /* best-effort — no levels just means ungrouped pathways */
   }

@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { fSurvival } from '../curves/curveFit'
-import { studentTTwoSided } from '../stats/stats'
+import { DEFAULT_THRESHOLD, studentTTwoSided } from '../stats/stats'
 import {
   missingCombinations,
   previewFactorAnova,
@@ -69,6 +69,40 @@ describe('runFactorAnova — symmetric (cell × time)', () => {
 
   it('computes the interaction log2FC', () => {
     expect(Math.abs((res.rows[0].log2FC as number) - 1.5)).toBeLessThan(1e-9)
+  })
+
+  it('applies the valid filter to both model terms and fitted contrasts', () => {
+    const input = {
+      rows: [...rows, ...rows.slice(0, -1).map((row) => ({ ...row, uniqID: 'partial' }))],
+      factors: [
+        { condition: 'cell', pairs: [['M', 'W']] },
+        { condition: 'time', pairs: [['1', '2']] }
+      ] as AnovaFactorPick[],
+      activeConditions: ['cell', 'time'] as ConditionKey[],
+      variance: 'plain' as const
+    }
+    const threshold = {
+      ...DEFAULT_THRESHOLD,
+      type: 'linear' as const,
+      statType: 'pP' as const,
+      statMin: 0,
+      fcLow: 0,
+      fcHigh: 0
+    }
+    const off = runFactorAnova({ ...input, threshold }).rows
+    const on = runFactorAnova({ ...input, threshold: { ...threshold, validFilter: true } }).rows
+    const hits = off.filter((r) => r.uniqID === 'partial' && r.signf)
+    expect(hits.some(isTermRow)).toBe(true)
+    expect(hits.some((row) => !isTermRow(row))).toBe(true)
+    expect(on).toEqual(
+      off.map((r) => (r.uniqID === 'partial' ? { ...r, signf: false, effect: 'none' } : r))
+    )
+    expect(
+      runFactorAnova({
+        ...input,
+        threshold: { ...threshold, validFilter: true, validFilterPct: 50 }
+      }).rows
+    ).toEqual(off)
   })
 
   it('matches the exact df=1 (Cauchy) two-sided p-value under the former Welch test', () => {

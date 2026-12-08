@@ -4,7 +4,7 @@
  * the requested contrasts — and what a saved result keeps of a run (anovaResult).
  */
 import { benjaminiHochberg, studentTTwoSided } from '../stats/stats'
-import { condValue } from './compare'
+import { comparisonSample, condValue, minimumCoverage, replicateCoverage } from './compare'
 import { fSurvival } from '../curves/curveFit'
 import { fitPrior } from '../curves/splineCurve'
 import type { ConditionKey } from '../types'
@@ -57,9 +57,18 @@ export function runAnova(input: AnovaInput): AnovaRun {
   const { slices: raw, context, fixed } = slicesOf(input)
   const logScale = input.logScale ?? true
   const valueOf = logScale ? log2v : linv
+  const groupSizes = new Set<number>()
 
   // Fit every gene of every slice; bases are shared by genes measured in the same cells.
   const fitted = raw.map(({ rep, cellRows }) => {
+    const coverage = [...cellRows.values()].map((rows) =>
+      replicateCoverage(
+        rows,
+        (r) => comparisonSample(r, input.activeConditions),
+        (r) => valueOf(r.value)
+      )
+    )
+    for (const group of coverage) groupSizes.add(group.total)
     const cells = [...cellRows.keys()].map((k) => k.split(',').map(Number))
     const cellIndex = new Map([...cellRows.keys()].map((k, i) => [k, i]))
     const byGene = new Map<string, { y: number[]; cell: number[] }>()
@@ -96,7 +105,7 @@ export function runAnova(input: AnovaInput): AnovaRun {
       })
       genes.push({ uniqID, y: g.y, cell: g.cell, full, ss, df })
     }
-    return { rep, cellRows, cells, cellRow, genes }
+    return { rep, cellRows, cells, cellRow, genes, coverage }
   })
 
   // The residual variance's prior: across every gene of every slice, by abundance.
@@ -171,6 +180,7 @@ export function runAnova(input: AnovaInput): AnovaRun {
       )
       return {
         uniqID: g.uniqID,
+        coverage: minimumCoverage(s.coverage, g.uniqID),
         n: g.y.length,
         dfResid: d,
         s2,
@@ -245,7 +255,17 @@ export function runAnova(input: AnovaInput): AnovaRun {
             fcSE = NaN
           }
         }
-        out.push({ uniqID: g.uniqID, estimate, se, log2FC, fcSE, t, df: gene.dfTest, p })
+        out.push({
+          uniqID: g.uniqID,
+          coverage: gene.coverage,
+          estimate,
+          se,
+          log2FC,
+          fcSE,
+          t,
+          df: gene.dfTest,
+          p
+        })
       })
       return { genes: out, context: ctxOf }
     })
@@ -259,6 +279,7 @@ export function runAnova(input: AnovaInput): AnovaRun {
     }
   })
   return {
+    replicateGroupSize: groupSizes.size === 1 ? [...groupSizes][0] : undefined,
     scale: logScale ? 'log2' : 'linear',
     factors,
     ...(shared ? { sharedBaseline: shared } : null),

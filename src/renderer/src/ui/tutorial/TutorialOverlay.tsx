@@ -8,7 +8,17 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { useGraph } from '../../graph/store'
-import { CATEGORICAL, EASE, LOOP_MS, motion, MOTION_MS, NOTICE_MS, UI } from '../app/theme'
+import {
+  CATEGORICAL,
+  EASE,
+  LOOP_MS,
+  motion,
+  MOTION_MS,
+  NOTICE_MS,
+  TUTORIAL_AMBER,
+  UI
+} from '../app/theme'
+import { IconBulb } from './IconBulb'
 import { canvasNav } from './canvasNav'
 import { tutorialOffered } from './firstRun'
 import { STOPS, type TourStop } from './stops'
@@ -103,26 +113,6 @@ function Offer(): ReactNode {
         </div>
       </div>
     </div>
-  )
-}
-
-/** A light bulb, drawn like the app's other icons (24 grid, round 1.8 strokes). */
-function IconBulb(): ReactNode {
-  return (
-    <svg
-      width={18}
-      height={18}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M9 18h6" />
-      <path d="M10 21h4" />
-      <path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" />
-    </svg>
   )
 }
 
@@ -751,7 +741,7 @@ const styles: Record<string, CSSProperties> = {
     padding: '12px 14px',
     boxShadow: '0 8px 24px rgba(0,0,0,0.14)'
   },
-  bulb: { color: '#e2b93b', display: 'inline-flex', flex: '0 0 auto', marginTop: 1 },
+  bulb: { color: TUTORIAL_AMBER, display: 'inline-flex', flex: '0 0 auto', marginTop: 1 },
   offerTitle: { fontSize: 13, fontWeight: 700, marginBottom: 3 },
   offerText: { fontSize: 12, color: UI.textMuted, lineHeight: 1.45 },
   offerBtns: { display: 'flex', justifyContent: 'flex-end', gap: 6, marginTop: 10 },

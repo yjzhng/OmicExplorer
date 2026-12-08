@@ -10,6 +10,7 @@ import {
 } from '../../engine'
 import { DEFAULT_EFFECT_LABELS, type EffectLabels } from '../../graph/config/compare'
 import type { EffectColors, PointStyle } from '../../graph/config/plotStyle'
+import { MAX_BAND_CONF, sideTailPct } from '../../graph/models/contrastModel'
 import { useGraph } from '../../graph/store'
 import { tooltip } from '../../ui/plot/condTooltip'
 import { plainRows, plainTicks } from '../../ui/plot/quantityAxis'
@@ -323,8 +324,8 @@ export function ScatterView({
     // Draggable guides (only when editing is wired), indexed into `guideShapes` above. A band edge
     // is grabbed anywhere and passes through the cursor (its confidence solved from the point); an
     // axis line slides along its axis, its q read off where it lands.
-    // (to 0.001%, as the Statistic panel's finest tail)
-    const pctOf = (c: number): string => `${Math.round(Math.max(0, 1 - c) * 1e5) / 1e3}%`
+    // the % outside the band on that side, as the Statistic panel shows it (to 0.001%)
+    const pctOf = (c: number): string => `${sideTailPct(c)}%`
     const bandGuide = (i: 0 | 1): GuideDrag => {
       const side = i === 0 ? 1 : -1
       return {
@@ -335,7 +336,7 @@ export function ScatterView({
         cursor: 'nwse-resize',
         key: i === 0 ? 'bandUp' : 'bandDown',
         value: i === 0 ? conf.confUp : conf.confDown,
-        solve: (mx, my) => Math.min(0.99999, Math.max(0.5, bandConfAt(band!, mx, my))),
+        solve: (mx, my) => Math.min(MAX_BAND_CONF, Math.max(0.5, bandConfAt(band!, mx, my))),
         render: (c) => bandEdgePath(band!, c, side),
         // symmetric: the other edge mirrors it live
         ...(asymmetric

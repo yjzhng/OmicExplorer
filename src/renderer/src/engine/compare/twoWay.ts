@@ -38,11 +38,14 @@ import { contrastRuns } from './anovaContrasts'
 import type { AxisScale } from '../curves/axisModel'
 import type { CompareTableResult } from './direct'
 import {
+  comparisonSample,
   condPresent,
   condValue,
   finaliseCompare,
   groupRowsBy,
   log2Pos,
+  minimumCoverage,
+  replicateCoverage,
   setCond,
   valEq,
   type RawStatRow
@@ -193,6 +196,7 @@ function twoWayCells(input: FactorAnovaInput): {
 
 interface InteractionRow {
   uniqID: string
+  coverage?: RawStatRow['coverage']
   log2FC: number
   pVal: number
   /** SE of the interaction term (the t-test denominator) — the two-way FC's uncertainty. */
@@ -257,6 +261,7 @@ function rawFrom(
 ): RawStatRow {
   const row: RawStatRow = {
     uniqID: w.uniqID,
+    coverage: w.coverage,
     cmp_cond: cmpCond,
     comparison,
     mean1: NaN,
@@ -429,7 +434,13 @@ export function runFactorAnova(input: FactorAnovaInput): CompareTableResult {
       for (const g of ct.genes) {
         raw.push(
           rawFrom(
-            { uniqID: g.uniqID, log2FC: g.log2FC, pVal: g.p, fcSE: g.fcSE > 0 ? g.fcSE : NaN },
+            {
+              uniqID: g.uniqID,
+              coverage: g.coverage,
+              log2FC: g.log2FC,
+              pVal: g.p,
+              fcSE: g.fcSE > 0 ? g.fcSE : NaN
+            },
             cmpCond,
             label,
             ctx
@@ -452,7 +463,13 @@ export function runFactorAnova(input: FactorAnovaInput): CompareTableResult {
       for (const g of genes) {
         raw.push(
           rawFrom(
-            { uniqID: g.uniqID, log2FC: g.rmsLog2[ti], pVal: g.p[ti], fcSE: NaN },
+            {
+              uniqID: g.uniqID,
+              coverage: g.coverage,
+              log2FC: g.rmsLog2[ti],
+              pVal: g.p[ti],
+              fcSE: NaN
+            },
             cmpCond,
             t.label,
             slice.context
@@ -473,6 +490,7 @@ export function runFactorAnova(input: FactorAnovaInput): CompareTableResult {
     })),
     comparisons,
     threshold,
+    replicateGroupSize: run.replicateGroupSize,
     anova: anovaResult(run, variance, maxOrder)
   }
 }
@@ -485,6 +503,7 @@ function runTwoWayWelch(input: FactorAnovaInput): CompareTableResult {
   const raw: RawStatRow[] = []
   const comparisons: string[] = []
   const { cells } = twoWayCells(input)
+  const groupSizes = new Set<number>()
   for (const cell of cells) {
     const [n1, d1] = cell.pair1
     const [n2, d2] = cell.pair2
@@ -495,11 +514,22 @@ function runTwoWayWelch(input: FactorAnovaInput): CompareTableResult {
       [f2.condition, n2],
       ...cell.context
     ]
-    for (const w of interactionTTest(cell.c11, cell.c10, cell.c01, cell.c00)) {
+    const groups = [cell.c11, cell.c10, cell.c01, cell.c00] as const
+    const coverage = groups.map((rows) =>
+      replicateCoverage(
+        rows,
+        (r) => comparisonSample(r, input.activeConditions),
+        (r) => log2Pos(r.value)
+      )
+    )
+    for (const group of coverage) groupSizes.add(group.total)
+    for (const w of interactionTTest(...groups)) {
+      w.coverage = minimumCoverage(coverage, w.uniqID)
       raw.push(rawFrom(w, `${f1.condition}:${f2.condition}`, cmpStr, ctx))
     }
   }
-  return { rows: finaliseCompare(raw, threshold), comparisons, threshold }
+  const replicateGroupSize = groupSizes.size === 1 ? [...groupSizes][0] : undefined
+  return { rows: finaliseCompare(raw, threshold), comparisons, threshold, replicateGroupSize }
 }
 
 /** A dry-run of the ANOVA for the Compare window, on the run's own layout (anovaLayout): the

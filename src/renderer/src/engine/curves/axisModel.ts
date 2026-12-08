@@ -1,6 +1,6 @@
 /**
  * The axis model: how a numeric condition's levels become a curve's x, and what its ratios are
- * taken against (docs/curve_fit_framework.md). A curve-fit matter, not a property of the condition:
+ * taken against (local/docs/curve_fit_framework.md). A curve-fit matter, not a property of the condition:
  * the fits never branch on the axis's name, only on its model, and dose and time are two presets of
  * it.
  *

@@ -80,6 +80,26 @@ describe('buildXlsx', () => {
     const m = wb.match(/name="(x+)"/)
     expect(m?.[1].length).toBe(31)
   })
+
+  it('a laid-out sheet: row fonts through styles.xml, column widths; plain without a layout', () => {
+    const parts = unzip(
+      buildXlsx('t', ['Title'], [['a', 'b'], ['c']], {
+        header: 'title',
+        rows: [null, 'italic'],
+        widths: [30, 50]
+      })
+    )
+    expect(parts.get('[Content_Types].xml')).toContain('/xl/styles.xml')
+    expect(parts.get('xl/_rels/workbook.xml.rels')).toContain('Target="styles.xml"')
+    expect(parts.get('xl/styles.xml')).toContain('<cellXfs count="4">')
+    const sheet = parts.get('xl/worksheets/sheet1.xml') ?? ''
+    expect(sheet).toContain('<c r="A1" s="3" t="inlineStr">') // title
+    expect(sheet).toContain('<c r="A2" t="inlineStr">') // plain
+    expect(sheet).toContain('<c r="A3" s="2" t="inlineStr">') // italic
+    expect(sheet).toContain('<col min="2" max="2" width="50" customWidth="1"/>')
+    expect(sheet.indexOf('<cols>')).toBeLessThan(sheet.indexOf('<sheetData>'))
+    expect(unzip(buildXlsx('t', ['a'], [[1]])).has('xl/styles.xml')).toBe(false)
+  })
 })
 
 describe('readXlsx', () => {

@@ -10,6 +10,7 @@ import { TableSearch } from '../../../ui/table/TableSearch'
 import type { AnnotationSet } from '../../../graph/config/load'
 import { ANN_DEFAULT, ANN_GROUPS, UNIPROT_FIELDS } from './annotationFields'
 import { AnnCategory } from './annotations'
+import { provenanceText } from './provenance'
 import { styles } from './styles'
 import { COL_PAD } from './fields'
 
@@ -61,6 +62,7 @@ export function Step4Metadata({
     if (annotations) onSelectFields([...next])
   }
   const annCols = useMemo(() => annotations?.fields ?? [], [annotations])
+  const sources = useMemo(() => provenanceText(annotations), [annotations])
   // The DB exactly as it will be written (buildStandardInputs): one row per PROTEIN, keyed by its
   // canonical accession — a protein group's members each get their own row, with that protein's
   // own gene name and annotation; a protein named by two groups appears once.
@@ -222,6 +224,12 @@ export function Step4Metadata({
             </StatusNote>
           )}
         </span>
+        {/* The releases the annotations came from, and when: saved with the project. */}
+        {sources && (
+          <span style={styles.annSources} title={sources.title}>
+            {sources.line}
+          </span>
+        )}
       </div>
       <ScrollFade
         title="Metadata DB"

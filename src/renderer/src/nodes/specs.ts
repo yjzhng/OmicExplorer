@@ -32,6 +32,7 @@ import { enrichSpec } from './enrich/spec'
 import { enrichMapSpec } from './enrichMap/spec'
 import { setCompareSpec } from './setCompare/spec'
 import { stringSpec } from './string/spec'
+import { pathwayMapSpec } from './pathwayMap/spec'
 import { qcSpec } from './qc/spec'
 import { corrSpec } from './corr/spec'
 import { tableSpec } from './table/spec'
@@ -65,6 +66,7 @@ export const SPECS: { readonly [K in NodeKind]: NodeSpec<K> } = {
   enrichMap: enrichMapSpec,
   setCompare: setCompareSpec,
   string: stringSpec,
+  pathwayMap: pathwayMapSpec,
   qc: qcSpec,
   corr: corrSpec,
   table: tableSpec,

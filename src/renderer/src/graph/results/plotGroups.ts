@@ -2,6 +2,7 @@
  *  plot is just adding to the group, never a change of tile type. These helpers wrap a lone plot
  *  in a group of one, for new tiles and for projects saved before the rule. */
 import type { PanelLayoutItem } from '../types'
+import { plotId } from '../ids'
 import { childPanelId } from './groups'
 import { categoryOf } from '../registry'
 import { type GraphNode, isStep, type PlotGroupConfig, type StepNode } from '../types'
@@ -37,7 +38,7 @@ export function wrapLonePlots(
   let id = nextId
   const out = nodes.map((n) => {
     if (!isLonePlot(n)) return n
-    const childId = `sub-${id++}`
+    const childId = plotId(id++)
     remap.set(n.id, childPanelId(n.id, childId))
     return wrapPlot(n, childId)
   })

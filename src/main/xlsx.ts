@@ -1,10 +1,48 @@
 /** Minimal, dependency-free XLSX (OOXML) writer: one sheet, inline strings, DEFLATE-zipped
- *  with Node's zlib. Enough to write a data table Excel opens cleanly — no styles, no shared
- *  strings, no formulas. Cells are string | number | null (null → blank). And a reader of the same
- *  scope: a workbook's first sheet as a table of text (readXlsx). */
+ *  with Node's zlib. Enough to write a data table Excel opens cleanly — no shared strings, no
+ *  formulas; styling only as whole-row fonts and column widths (SheetLayout), for a laid-out sheet
+ *  such as the methods summary. Cells are string | number | null (null → blank). And a reader of
+ *  the same scope: a workbook's first sheet as a table of text (readXlsx). */
 import { deflateRawSync, inflateRawSync } from 'node:zlib'
 
 type Cell = string | number | null
+
+/** A row's font: a sheet title, a bold heading or an italic sub-heading. */
+export type RowStyle = 'title' | 'bold' | 'italic'
+
+/** How a laid-out sheet looks: each row's font (the columns row's, then one per data row; null or
+ *  absent is plain) and each column's width in characters. */
+export interface SheetLayout {
+  header?: RowStyle | null
+  rows?: Array<RowStyle | null>
+  widths?: number[]
+}
+
+/** The cell format (index into styles.xml's cellXfs) of each RowStyle; 0 is plain. */
+const STYLE_XF: Record<RowStyle, number> = { bold: 1, italic: 2, title: 3 }
+
+const STYLES_XML =
+  `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+  `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+  `<fonts count="4">` +
+  `<font><sz val="11"/><name val="Calibri"/></font>` +
+  `<font><b/><sz val="11"/><name val="Calibri"/></font>` +
+  `<font><i/><sz val="11"/><name val="Calibri"/></font>` +
+  `<font><b/><sz val="14"/><name val="Calibri"/></font>` +
+  `</fonts>` +
+  `<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>` +
+  `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>` +
+  `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+  `<cellXfs count="4">` +
+  [0, 1, 2, 3]
+    .map(
+      (f) =>
+        `<xf numFmtId="0" fontId="${f}" fillId="0" borderId="0" xfId="0"${f ? ' applyFont="1"' : ''}/>`
+    )
+    .join('') +
+  `</cellXfs>` +
+  `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>` +
+  `</styleSheet>`
 
 function xmlEscape(s: string): string {
   return s
@@ -31,24 +69,32 @@ function sheetName(name: string): string {
   return cleaned || 'Sheet1'
 }
 
-function cellXml(ref: string, v: Cell): string {
+function cellXml(ref: string, v: Cell, xf = 0): string {
   if (v == null || v === '') return ''
-  if (typeof v === 'number' && Number.isFinite(v)) return `<c r="${ref}"><v>${v}</v></c>`
-  return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(String(v))}</t></is></c>`
+  const s = xf ? ` s="${xf}"` : ''
+  if (typeof v === 'number' && Number.isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`
+  return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEscape(String(v))}</t></is></c>`
 }
 
-function sheetXml(columns: string[], rows: Cell[][]): string {
+function sheetXml(columns: string[], rows: Cell[][], layout?: SheetLayout): string {
   const allRows = [columns, ...rows]
   const body = allRows
     .map((cells, ri) => {
-      const cellStr = cells.map((v, ci) => cellXml(`${colLetter(ci)}${ri + 1}`, v)).join('')
+      const st = ri === 0 ? layout?.header : layout?.rows?.[ri - 1]
+      const xf = st ? STYLE_XF[st] : 0
+      const cellStr = cells.map((v, ci) => cellXml(`${colLetter(ci)}${ri + 1}`, v, xf)).join('')
       return `<row r="${ri + 1}">${cellStr}</row>`
     })
     .join('')
+  const cols = layout?.widths?.length
+    ? `<cols>${layout.widths
+        .map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`)
+        .join('')}</cols>`
+    : ''
   return (
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
     `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
-    `<sheetData>${body}</sheetData></worksheet>`
+    `${cols}<sheetData>${body}</sheetData></worksheet>`
   )
 }
 
@@ -141,9 +187,15 @@ function zip(parts: Array<{ name: string; content: string }>): Buffer {
   return Buffer.concat([...chunks, ...central, eocd])
 }
 
-/** Build a single-sheet .xlsx workbook as a Buffer. */
-export function buildXlsx(name: string, columns: string[], rows: Cell[][]): Buffer {
+/** Build a single-sheet .xlsx workbook as a Buffer; laid out (fonts, widths) when `layout` is given. */
+export function buildXlsx(
+  name: string,
+  columns: string[],
+  rows: Cell[][],
+  layout?: SheetLayout
+): Buffer {
   const sheet = sheetName(name)
+  const styled = !!layout
   return zip([
     {
       name: '[Content_Types].xml',
@@ -154,6 +206,9 @@ export function buildXlsx(name: string, columns: string[], rows: Cell[][]): Buff
         `<Default Extension="xml" ContentType="application/xml"/>` +
         `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
         `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+        (styled
+          ? `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`
+          : '') +
         `</Types>`
     },
     {
@@ -177,9 +232,13 @@ export function buildXlsx(name: string, columns: string[], rows: Cell[][]): Buff
         `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
         `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
         `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
+        (styled
+          ? `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
+          : '') +
         `</Relationships>`
     },
-    { name: 'xl/worksheets/sheet1.xml', content: sheetXml(columns, rows) }
+    { name: 'xl/worksheets/sheet1.xml', content: sheetXml(columns, rows, layout) },
+    ...(styled ? [{ name: 'xl/styles.xml', content: STYLES_XML }] : [])
   ])
 }
 

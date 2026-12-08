@@ -16,6 +16,7 @@ import { run as heatmapRun } from './heatmap/run'
 import { run as enrichMapRun } from './enrichMap/run'
 import { run as setCompareRun } from './setCompare/run'
 import { run as stringRun } from './string/run'
+import { run as pathwayMapRun } from './pathwayMap/run'
 import { run as standardize } from './standardize/run'
 import { run as subset } from './subset/run'
 
@@ -47,6 +48,7 @@ export const STEP_RUNS: Record<NodeKind, StepRun | null> = {
   enrichMap: null,
   setCompare: null,
   string: null,
+  pathwayMap: null,
   qc: null,
   corr: null,
   table: null,
@@ -62,5 +64,6 @@ export const PLOT_RUNS: Partial<Record<NodeKind, PlotRun>> = {
   enrich: { run: enrichRun },
   enrichMap: { run: enrichMapRun },
   setCompare: { run: setCompareRun },
-  string: { run: stringRun, afterRequirement: true }
+  string: { run: stringRun, afterRequirement: true },
+  pathwayMap: { run: pathwayMapRun, afterRequirement: true }
 }

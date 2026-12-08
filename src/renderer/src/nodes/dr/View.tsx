@@ -4,9 +4,6 @@ import { FacetedPlot } from '../../dashboard/FacetedPlot'
 import { GeneSwitch } from '../../dashboard/GeneSwitch'
 import { SwitchBar, SwitchStrip } from '../../dashboard/SwitchBar'
 import {
-  quantityLabel,
-  drBase,
-  drPick,
   type CompareResultRow,
   type ConditionKey,
   condLabel,
@@ -17,6 +14,10 @@ import {
   contrastYRangeOf,
   ctxNum,
   distinctOf,
+  drBase,
+  drPick,
+  quantityLabel,
+  rowsOfGene,
   stdLookupOf
 } from '../../engine'
 import { firstRow } from '../../engine/columns/lazyRows'
@@ -39,10 +40,6 @@ import { StackBody } from '../kit/views/StackBody'
 
 /** A rows array as a result (one per array, so a memo keyed on it holds across renders). */
 export const holders = new WeakMap<readonly object[], { rows: readonly object[] }>()
-/** A facet's rows of one gene, kept by the rows (ui/plot/plotCache): the same array render to render,
- *  so a focused view isn't rebuilt and redrawn on every render (a pin anywhere). */
-const geneRows = <T extends { uniqID: string }>(rows: T[], gene: string): T[] =>
-  plotCached('geneRows', [rows, gene], () => rows.filter((r) => r.uniqID === gene))
 export function asHolder<T extends object>(rows: readonly T[]): { rows: readonly T[] } {
   let h = holders.get(rows)
   if (!h) holders.set(rows, (h = { rows }))
@@ -149,7 +146,7 @@ export function drView(v: ViewContext): ReactNode {
                 >
                   {(rows) => (
                     <DRFocusView
-                      rows={geneRows(rows, gene)}
+                      rows={rowsOfGene(rows, gene)}
                       axis={axis}
                       axisLabel={axisTitle(axis, units)}
                       gene={gene}
@@ -354,7 +351,7 @@ export function drView(v: ViewContext): ReactNode {
                 >
                   {levelled((rows) => (
                     <DRFocusView
-                      rows={geneRows(rows, gene)}
+                      rows={rowsOfGene(rows, gene)}
                       axis={axis}
                       axisLabel={axisTitle(axis, units)}
                       gene={gene}

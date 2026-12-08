@@ -76,6 +76,7 @@ export const CATEGORIES: Record<NodeCategory, CategorySpec> = {
       'enrichMap',
       'setCompare',
       'string',
+      'pathwayMap',
       'qc',
       'corr',
       'table'
@@ -96,7 +97,7 @@ export const PLOT_SECTIONS: { label: string; kinds: NodeKind[] }[] = [
   { label: 'Factors', kinds: ['variance', 'interaction'] },
   { label: 'Conditions', kinds: ['bubble', 'dr', 'response', 'potency', 'metrics', 'tdr'] },
   { label: 'Contrast', kinds: ['scatter', 'dumbbell'] },
-  { label: 'Function', kinds: ['enrich', 'enrichMap', 'string'] },
+  { label: 'Function', kinds: ['enrich', 'enrichMap', 'string', 'pathwayMap'] },
   { label: 'Overlap', kinds: ['setCompare'] }
 ]
 export const ALL_OPS: NodeKind[] = [
@@ -127,6 +128,7 @@ export const ALL_OPS: NodeKind[] = [
   'enrichMap',
   'setCompare',
   'string',
+  'pathwayMap',
   'qc',
   'corr',
   'table',

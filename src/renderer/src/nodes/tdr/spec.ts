@@ -4,11 +4,13 @@ import { condLabel } from '../../engine'
 import { defineSpec } from '../contract'
 import { tdrVariants } from '../kit/variants'
 import { needSeries } from '../kit/requirements'
+import { tdrRoles } from './roles'
 
 export const tdrSpec = defineSpec<'tdr'>({
   kind: 'tdr',
   // The same name as the Curve fit's (response) — see there.
   label: 'Dose & Time response',
+  roles: tdrRoles,
   category: 'plotting',
   input: { accepts: ['comparison'] },
   output: null,
