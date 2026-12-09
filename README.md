@@ -4,6 +4,9 @@
 
 <h1 align="center">OmicExplorer</h1>
 
+> **Deprecated (December 9, 2026):** OmicExplorer has been succeeded by [ProteomeFlow](https://github.com/yjzhng/ProteomeFlow).
+> Please use the new repository for ongoing development and the latest releases.
+
 <p align="center">
   Open-source desktop app for exploring proteomics and other omic data: build an analysis as a workflow of
   steps, then explore linked, interactive plots instantly.
